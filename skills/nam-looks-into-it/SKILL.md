@@ -1,7 +1,7 @@
 ---
 disable-model-invocation: true
 name: nam-looks-into-it
-description: Produce a ~60-second vertical (1080x1920) Nam Looks Into It episode from a finished city-investigations brief and Nam's own recording. One city, one verified finding, built around a globe-to-city satellite zoom, one hero map, chart or before-and-after, and public records on screen, each with a source tag in the corner naming the publisher, record, period and link. Ships a 60s beat template, a vertical style guide, a 13-move motion library, a public-domain map fetcher (NASA Blue Marble, USGS imagery, Census TIGER boundaries), brief and production-sheet templates and Remotion tokens. Times the edit to Nam's take, builds on the motion-studio pipeline and renders an MP4. Use when Nam has a city story script and wants the video made, or asks to produce, edit or render a Nam Looks Into It episode. Not for finding or researching the story (city-investigations does that), product launch films (product-demo-video) or studying a reference video (video-study).
+description: Produce a ~60-second vertical (1080x1920) Nam Looks Into It episode from a finished city-investigations brief and Nam's own recording. One city, one verified finding, built around a globe-to-city satellite zoom, one hero map, chart or before-and-after, and public records on screen, each with a source tag in the corner naming the publisher, record, period and link. Ships a 60s beat template, a vertical style guide, a 14-move motion library, a public-domain map fetcher (NASA Blue Marble, USGS imagery, Census TIGER boundaries), brief and production-sheet templates and Remotion tokens. Times the edit to Nam's take, builds on the motion-studio pipeline and renders an MP4. Use when Nam has a city story script and wants the video made, or asks to produce, edit or render a Nam Looks Into It episode. Not for finding or researching the story (city-investigations does that), product launch films (product-demo-video) or studying a reference video (video-study).
 ---
 
 # Nam Looks Into It
@@ -17,9 +17,9 @@ The style in one paragraph: calm, credible and fast enough for a feed. It opens 
 | `assets/templates/brief.md` | Step 1, intake |
 | `references/story_template.md` | Steps 1 and 2: intake checks, 60s beats, word budgets |
 | `references/style_guide.md` | Step 2: vertical layout, pace, palette, type, source tags, asset rules |
-| `references/motion_library.md` | Step 2 (move IDs C1 to C13) and step 6 (specs) |
+| `references/motion_library.md` | Step 2 (move IDs C1 to C14) and step 6 (specs) |
 | `assets/templates/shotlist.md` | Step 2, the production sheet |
-| `references/toolchain.md` | Steps 3 to 9: recording, word timing, map fetch, evidence capture, layout, render |
+| `references/toolchain.md` | Steps 2 to 9: studio tools and lanes, recording, word timing, map and elevation data, evidence capture, layout, render |
 | `scripts/city_zoom.mjs` | Step 4, globe-to-city zoom data |
 | `assets/remotion/tokens.ts` | Step 5, copy into the project |
 
@@ -33,12 +33,12 @@ Copy `assets/templates/brief.md` into the project as `brief.md` and fill it from
 Run the intake checks in `references/story_template.md`. In short: every number and named fact in the script maps to a row in the sources list, open claims stay out of the hook and the takeaway, and the visual's place, period and units are stated. Report any gap to Nam with the exact line. Never fix a gap by adding a fact of your own. You may open a listed source to capture it as evidence.
 
 ### 2. Production sheet, then stop
-Fill `assets/templates/shotlist.md` into `docs/shotlist.md`: one row per spoken line with the exact line, the source it rests on, base visual and overlays (move IDs), the source tag text, labels (place, period, units), the asset and its license, and estimated seconds (words ÷ 2.2). The C1 zoom goes in the first 3 to 5 seconds. List every asset with its source and license per the style guide's asset rules, and list any Getty search or generated image as a request, not a done deal.
+Fill `assets/templates/shotlist.md` into `docs/shotlist.md`: one row per spoken line with the exact line, the source it rests on, base visual and overlays (move IDs), the source tag text, labels (place, period, units), the asset and its license, the lane (2D, R3F or Blender, with one line of why for anything not 2D, per the Studio tools table in `references/toolchain.md`), and estimated seconds (words ÷ 2.2). The C1 zoom goes in the first 3 to 5 seconds. List every asset with its source and license per the style guide's asset rules, and list any Getty search or generated image as a request, not a done deal.
 
 Show Nam the production sheet and asset list, then **stop and wait for approval**.
 
 ### 3. Recording
-Nam records the final script; never use TTS or a voice clone for this channel. Give Nam a recording sheet: the numbered lines, the target pace (~130 wpm, about 60s), and, if on camera, 9:16 framing with eyes about a third down the frame. Wait for the file (`public/nam.mp4` for on-camera, `public/vo.wav` for voice only). Then follow `references/toolchain.md`: extract audio, transcribe with word timestamps through genmedia-assets, align to the script, write `docs/vo_words.json`. If Nam changed a factual word while recording (a number, a name, a period), flag it before building. Real durations replace the estimates.
+Nam records the final script; never use TTS or a voice clone for this channel. Give Nam a recording sheet: the numbered lines, the target pace (~130 wpm, about 60s), and, if on camera, 9:16 framing with eyes about a third down the frame. Wait for the file (`public/nam.mp4` for on-camera, `public/vo.wav` for voice only). If the take has room echo or phone-mic hiss, clean it with Adobe `media_enhance_speech` and keep the original for comparison. Then follow `references/toolchain.md`: extract audio, transcribe with word timestamps through genmedia-assets, align to the script, write `docs/vo_words.json`. If Nam changed a factual word while recording (a number, a name, a period), flag it before building. Real durations replace the estimates.
 
 ### 4. Assets (gate)
 - Run `scripts/city_zoom.mjs` for the city (public domain, no key, no gate needed).
@@ -50,7 +50,7 @@ Nam records the final script; never use TTS or a voice clone for this channel. G
 Log everything in `docs/assets.md`. List what you have and what's missing, and **wait for the OK**.
 
 ### 5. Scaffold
-Set up per `references/toolchain.md` (motion-studio 2D lane plus `@remotion/three` for the globe). Check current Remotion APIs with context7 before writing framework code. Copy this skill's `tokens.ts` and set the channel skin.
+Set up per `references/toolchain.md`: the 2D lane, `@remotion/three` for the globe, and only the other lanes the lane plan uses (GSAP, Blender plates). Check which MCP tools are connected and name the fallback for any that aren't. Check current Remotion APIs with context7 before writing framework code. Copy this skill's `tokens.ts` and set the channel skin.
 
 ### 6. Build, one section at a time
 Build the C1 zoom first, then the moves the sheet uses, then each beat (hook, why it matters, what the records show, takeaway). Cuts and overlays key to word timings from `docs/vo_words.json`, never to hand-typed frames. After each beat, render stills at every cut and check: the source tag is present and readable on every evidence shot, labels sit inside the 9:16 safe zone and clear of the caption band, the finding reveals on its word, and nothing important sits under a platform overlay.

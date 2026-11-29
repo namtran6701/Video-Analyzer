@@ -80,6 +80,8 @@ In priority order. Log every file in `docs/assets.md` with source URL, owner, li
 5. **Getty.** Through motion-studio's `references/stock.md` and the `getty-images` notes. Editorial images of real local places and events suit news and commentary; creative images suit generic b-roll. Nam decides and confirms each license.
 6. **Generated images (genmedia-assets).** Last resort, for abstract or generic illustration only (a generic commute, a concept). Never a real place, person, event, document or satellite view, never presented as evidence, always tagged "Illustration".
 
+Real photos, records and satellite imagery are never generatively expanded, filled or upscaled; reframe with a blurred backing, a crop or a split (`toolchain.md`, Studio tools).
+
 Never use Google Maps or Google Earth imagery: the Map Tiles API only allows short promotional videos about your own app.
 
 ## Audio

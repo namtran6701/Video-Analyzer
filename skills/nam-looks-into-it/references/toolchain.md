@@ -1,10 +1,10 @@
 # Toolchain
 
-Remotion is the whole pipeline: motion-studio's 2D lane, plus `@remotion/three` for the globe in C1. Production basics (setup, determinism, sound, critique loop, delivery) follow **`motion-studio`**; transcription, music and any generated image follow **`genmedia-assets`**. This file adds what's specific here: Nam's recording drives the timeline, the map comes from public data, and every asset carries its source.
+Remotion is the whole pipeline: motion-studio's 2D lane, `@remotion/three` for the globe in C1, and any other lane or connected tool the lane plan calls for (see Studio tools). Production basics (setup, determinism, sound, critique loop, delivery) follow **`motion-studio`**; transcription, music and any generated image follow **`genmedia-assets`**. This file adds what's specific here: Nam's recording drives the timeline, the map comes from public data, and every asset carries its source.
 
 ## Setup
 
-Per motion-studio and the repo CLAUDE.md: a project in `projects/YYYY-MM-DD_news_<city-slug>/`, `npx create-video@latest` (blank), workspace install from the repo root, `npm i -E @remotion/media @remotion/three three @react-three/fiber` pinned to the project's Remotion. Copy motion-studio's `scripts/motion.ts`, `camera.ts`, `camera3d.tsx`, `kit.tsx`, `captions.tsx` and `finish.tsx` → `src/lib/`, and this skill's `tokens.ts` → `src/`. No GSAP or Blender.
+Per motion-studio and the repo CLAUDE.md: a project in `projects/YYYY-MM-DD_news_<city-slug>/`, `npx create-video@latest` (blank), workspace install from the repo root, `npm i -E @remotion/media @remotion/three three @react-three/fiber` pinned to the project's Remotion, plus `gsap @remotion/gsap` when the lane plan uses GSAP. Copy motion-studio's `scripts/motion.ts`, `camera.ts`, `camera3d.tsx`, `kit.tsx`, `captions.tsx` and `finish.tsx` → `src/lib/`, and this skill's `tokens.ts` → `src/`.
 
 ## Who does what
 
@@ -20,6 +20,28 @@ Per motion-studio and the repo CLAUDE.md: a project in `projects/YYYY-MM-DD_news
 | Illustration | genmedia-assets image generation | Last resort, tagged "Illustration" |
 | Bed + SFX | motion-studio sound section, Lyria via genmedia-assets | Quiet bed, few SFX |
 | Checks | ffprobe, loudness per motion-studio | 1080x1920, 30fps, -14 LUFS |
+
+## Studio tools
+
+Reach for a tool when it makes the shot clearly better, not by default. The lane plan (motion-studio step 4, the Lane column in the production sheet) names every shot outside plain 2D with one line of why. At the start of step 5, check what's connected: Blender (`get_addon_status`), Adobe (`adobe_mandatory_init`, once per conversation; if it asks for sign-in, tell Nam to authorize it via `/mcp`), Getty, genmedia. A tool that isn't connected means the fallback, said out loud, never a stalled build.
+
+| Tool | Lane | Use it here for | Fallback |
+|---|---|---|---|
+| GSAP via `@remotion/gsap` (`DrawSVGPlugin`, `MotionPathPlugin`, `SplitText`) | 2D | C2 boundary draw, C3 points staggering along a route, tracing a bus line or commute, C4 lines drawing, C9 arrows | stroke-dashoffset with `kit.tsx` |
+| `motion.ts` springs | 2D | Label, pin and card pops | none needed |
+| React Three Fiber | 3D real-time | C1 globe; a tilted map with data columns rising from the satellite image (counts per tract or intersection) | flat C3 |
+| Blender MCP (0 to 3 plates, per motion-studio `references/blender.md`) | 3D offline | A premium C1 globe (atmosphere glow, clouds, night lights); C14 terrain tilt for flooding, drainage or hills; a water level tied to a sourced flood elevation | R3F globe; C3 on flat imagery |
+| Adobe `media_enhance_speech` | audio | Cleaning Nam's take (room echo, phone mic) before transcription; keep the original and compare | ffmpeg high-pass plus loudness |
+| Adobe `image_remove_background` | asset | Nam cutout (C10); layering public photos for parallax | split layout |
+| Adobe `image_vectorize` | asset | Icons and simple map symbols to animatable SVG. City seals and logos only with the city's permission | hand-drawn SVG |
+| Adobe `font_recommend` | type | Choosing the display face in `tokens.ts` | the tokens defaults |
+| Adobe Stock (free only), Getty | asset | B-roll per motion-studio `references/stock.md` | public images, illustration |
+| genmedia-assets | audio, asset | `gemini_transcribe` word timings, the Lyria bed, illustrations | a licensed track |
+
+Integrity rules that override motion-studio for this channel:
+- No generative expand, generative fill or AI upscaling on real photos, records or satellite imagery; they invent pixels. Reframe a horizontal real photo to 9:16 with a blurred copy of itself behind it, a crop or a split layout.
+- Looks (halftone, color, grain) on illustration and b-roll only, never on a record or an evidence photo.
+- 3D data (columns, water levels, terrain) comes from the sourced numbers. Show any vertical exaggeration on screen ("Elevation ×3") and tag the source.
 
 ## Recording pipeline
 
@@ -56,6 +78,15 @@ node ~/.claude/skills/nam-looks-into-it/scripts/city_zoom.mjs "Raleigh" NC publi
 - Writes `globe.jpg`, `z00.jpg…` (NASA, 6000 km down to ~200 km) and `…zNN.png` (USGS, transparent where there's no data) down to the end width in km (default 12), plus `place.geojson` and `manifest.json` with level bboxes in Web Mercator and the credit line. About 1 minute and ~55 MB; keep `public/map/` out of version control.
 - USGS imagery covers the U.S. only. For a city outside it, stop at the NASA levels and say so.
 
+Elevation for C14 (USGS 3DEP, public domain, U.S. only): export a float GeoTIFF for the last zoom level's bbox from `manifest.json`, at the plate's resolution.
+
+```bash
+curl -A "Mozilla/5.0 (compatible; city-zoom)" -o public/map/dem.tif \
+  "https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer/exportImage?bbox=<minx>,<miny>,<maxx>,<maxy>&bboxSR=3857&imageSR=3857&size=1080,1920&format=tiff&pixelType=F32&interpolation=RSP_BilinearInterpolation&f=image"
+```
+
+Values are meters. Flood zones come from FEMA's National Flood Hazard Layer, logged in `docs/sources.md` like any dataset.
+
 Data layers: download from the portal's export or API (prefer GeoJSON), save to `data/`, and record the dataset URL, download date, filters and resulting count in `docs/sources.md`. Charts are built from the brief's verified figures, never from numbers read off a screenshot.
 
 ## Evidence capture
@@ -84,7 +115,8 @@ await page.locator(selector).screenshot({ path: "public/evidence/r05-311-table.p
   docs/  shotlist.md  script.txt  vo_words.json  sources.md  assets.md  review_log.md
   public/
     nam.mp4  vo.wav  bed.wav  mix.wav
-    map/               # city_zoom.mjs output
+    map/               # city_zoom.mjs output, dem.tif
+    plates/            # Blender renders, <shot>/####.png
     evidence/          # rNN-<slug>.png, named by production-sheet row
     photos/            # public and licensed images
     stock/             # Getty comps and licensed files
