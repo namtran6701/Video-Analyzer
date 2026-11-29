@@ -1,0 +1,79 @@
+# Motion Library
+
+Reusable moves, each a Remotion component built once per project. Frame counts at 30fps. Everything keys to a spoken word: `wordStart(i)` from `docs/vo_words.json` (see `toolchain.md`), so a move's frame 0 is the start of its word. Overlay pops use motion-studio's `motion.ts` `snappy` preset; camera moves use its `camera.ts` with the `cubic` ease (no overshoot). Labels and cards come from motion-studio's `kit.tsx` primitives where they fit. Nothing animates out.
+
+| # | Move | Used in |
+|---|---|---|
+| C1 | Globe-to-city zoom | Hook, every episode |
+| C2 | City lock (boundary, pin, name) | End of C1; reusable for a neighborhood or street |
+| C3 | Map layer reveal | Hero visual: where it happens |
+| C4 | Chart reveal | Hero visual: how much, compared to what |
+| C5 | Before-and-after wipe | Hero visual: what changed |
+| C6 | Record callout | Evidence for every fact |
+| C7 | Big number | The key figure |
+| C8 | Place label | Streets, neighborhoods, agencies, people |
+| C9 | Arrow | Pointing at a place or from cause to effect |
+| C10 | Nam layouts | On-camera episodes |
+| C11 | Source tag | Every sourced shot |
+| C12 | Takeaway card | Takeaway |
+| C13 | Illustration tag | Every generated image |
+
+## Specs
+
+### C1 Globe-to-city zoom
+Data from `scripts/city_zoom.mjs` in `public/map/`: `globe.jpg`, `z00…zNN` (each a 9:16 frame centered on the city, half the width of the one before), `place.geojson`, `manifest.json`. 2.5 to 4s total, usually under the hook line, landing as the city's name is spoken.
+
+1. **Globe (0 to ~40%).** `<ThreeCanvas>` with a sphere textured by `globe.jpg` on `bg`. Three's default `SphereGeometry` UVs put longitude -90° facing the camera, so face the city with `mesh.rotation.set(lat°, -(lon° + 90°), 0)` in radians (default XYZ order applies the Y turn first). Start with the globe at ~70% of frame width, rotated ~25° west of the city, and turn plus dolly in with `cameraAt3d` until the city region fills the frame. Check one still that the city sits at the center.
+2. **Handoff.** When the globe's visible width matches `levels[0].widthMeters`, cross-fade 6 frames into the flat stack. Only cross-fade in the video.
+3. **Flat zoom (~40 to 100%).** Interpolate the view width `w` in log space from `levels[0].widthMeters` to the last level's width with the `cubic` ease. Each frame, find the coarsest level `k` with `widthMeters ≥ w` (it covers the frame) and draw it scaled by `levels[k].widthMeters / w` around the frame center. Draw level `k+1` on top at its own scale (it covers the center; transparent PNG holes show `k` underneath), its opacity ramping 0 → 1 as `w` falls from `2 × levels[k+1].widthMeters` to `levels[k+1].widthMeters`. All levels share the center, so they line up with no offsets.
+4. Push 2% more on the final level while C2 plays. C11 tag: "Imagery: NASA, USGS".
+
+Coastal cities: USGS ends in blocky steps over open water. Check the coast in stills; if the steps show, tint the ocean area or end the zoom tighter.
+
+### C2 City lock
+- Project `place.geojson` into the frame: for Web Mercator `(X, Y)`, `px = (X - cx) / w × W + W/2`, `py = (cy - Y) / w × W + H/2`, with `(cx, cy)` from `manifest.center3857` and `w` the current view width. Convert lon/lat to Mercator with `X = R·lon`, `Y = R·ln(tan(π/4 + lat/2))`, R = 6378137.
+- The outline draws as an SVG stroke reveal over 12 frames in `boundary`, 4px, with a soft dark outer stroke so it reads on any imagery. The area outside dims 35% over the same frames.
+- Pin at the centroid pops in with `snappy`; C8 label with the city name and state on the name's word.
+- Reuse for a neighborhood, corridor or intersection with its own GeoJSON (from the city's GIS portal, logged in sources).
+
+### C3 Map layer reveal
+- Base: the last C1 level, or a calm flat map built from the same imagery dimmed 40%.
+- Data from the downloaded dataset (GeoJSON or CSV with lat/lon), filtered exactly as `docs/sources.md` says. Points draw in time order over 1.5 to 3s (seeded jitter only for overlapping points), with a running count in C7 style ticking to the verified total on its word.
+- The finding (a cluster, a corridor, a tract) gets a `finding` ring or fill plus a C8 label on its word; everything else stays `context`.
+- Legend only if two layers; otherwise label directly. C11 tag names the dataset and period.
+
+### C4 Chart reveal
+- Bars or a line on `bg`, built in SVG from the verified figures in the brief, never eyeballed from a screenshot.
+- Axes and context bars appear first (8 frames), then values grow in order; the finding bar or point lands last, in `finding`, on its spoken word, with its value labeled directly.
+- Title is the takeaway in plain words; units on the axis; place and period in the subtitle. C11 tag names the source table.
+- Holds 4 to 8s. The `dataviz` skill's rules for spacing and color apply where this file is silent.
+
+### C5 Before-and-after wipe
+- Two dated images of the same view (two years of imagery, a project photo before and after, two versions of a record). Same framing; align them by eye on a still before building.
+- A vertical divider wipes left → right over 18 frames starting on the "now" word; dates sit in C8 labels on each side. Each side keeps its own C11 tag if the sources differ.
+
+### C6 Record callout
+- Screenshot of the record (fit to width, `bg` letterbox) with a slow linear push 2 to 4% toward the part being read; tall pages scroll linearly instead.
+- Highlight bars in `finding` at 45% opacity behind the quoted phrase, wiping left → right over 6 frames per line on its word. A 4px `alert` or `finding` box draws around the exact number over 4 frames.
+- Always with C11.
+
+### C7 Big number
+- The figure in the display face, ~14% of frame height, with unit and period in smaller type under it ("412 crashes", "2023–2025"). Counts up over 12 frames to the verified value, landing on its spoken word; changes use old value struck through, C9 arrow, new value in `finding`.
+
+### C8 Place label
+- Display face caps on a `bg` pill with a 3px `finding` or `boundary` left rule, ~3% of frame height, pops on with `snappy` (~5 frames) on the name's first syllable. Sits next to the thing it names with a short leader line, never covering it.
+
+### C9 Arrow
+- Clean curved SVG path in `text`, 5px, arrowhead drawn last. Stroke draws over 7 frames, head over 3, on the word it points to.
+
+### C10 Nam layouts
+- Full frame, split (visual top 58% / Nam bottom 42%, hard edge, no gutter) or cutout (lower-left, ~45% of frame height) per the style guide's layout table. Cut between layouts on sentence boundaries. Nam's footage plays in sync with `public/nam.mp4` audio; the mix's voice track comes from the same file.
+
+### C11 Source tag
+- Spec in the style guide (Source tags). Present on every shot that shows sourced material; the text comes from the production sheet's tag column and must match `docs/sources.md`. Appears and cuts with its shot.
+
+### C12 Takeaway card
+- `bg` fill, one sentence in the display face, ~6% of frame height, max 3 lines, the key phrase in `finding`. Optional question for viewers underneath in the UI face. Hard cut in, held to the end.
+
+### C13 Illustration tag
+- Same slot and style as C11 with the text "Illustration". Mandatory on every generated image.

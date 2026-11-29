@@ -18,4 +18,4 @@ Only when the user said yes to a voiceover for this film; skip this whole sectio
   - 16:9 and 1:1: bottom band 80 to 92% of height, top band 6 to 18%.
   - 9:16: bottom band 62 to 78% (above the platform overlay zone), top band 11 to 24%.
 - Nothing important goes in the active band: product UI, key type, logos, faces, the cursor, demo moments. Lay scenes out around it from the start. When a shot needs the bottom of the frame, its phrase's caption is `top`. When the same words are on screen as type, it's `off`.
-- news-explainer-video and app-tutorial-video time the picture to the voice instead of the voice to a beat grid; they keep their own alignment steps and don't use `vo.py`.
+- nam-looks-into-it and app-tutorial-video time the picture to the voice instead of the voice to a beat grid; they keep their own alignment steps and don't use `vo.py`.
