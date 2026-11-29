@@ -30,7 +30,7 @@ Reach for a tool when it makes the shot clearly better, not by default. The lane
 | GSAP via `@remotion/gsap` (`DrawSVGPlugin`, `MotionPathPlugin`, `SplitText`) | 2D | C2 boundary draw, C3 points staggering along a route, tracing a bus line or commute, C4 lines drawing, C9 arrows | stroke-dashoffset with `kit.tsx` |
 | `motion.ts` springs | 2D | Label, pin and card pops | none needed |
 | React Three Fiber | 3D real-time | C1 globe; a tilted map with data columns rising from the satellite image (counts per tract or intersection) | flat C3 |
-| Blender MCP (0 to 3 plates, per motion-studio `references/blender.md`) | 3D offline | A premium C1 globe (atmosphere glow, clouds, night lights); C14 terrain tilt for flooding, drainage or hills; a water level tied to a sourced flood elevation | R3F globe; C3 on flat imagery |
+| Blender MCP (0 to 3 plates, built and rendered through the MCP per motion-studio `references/blender.md`) | 3D offline | A premium C1 globe (atmosphere glow, clouds, night lights); C14 terrain tilt for flooding, drainage or hills; a water level tied to a sourced flood elevation | R3F globe; C3 on flat imagery |
 | Adobe `media_enhance_speech` | audio | Cleaning Nam's take (room echo, phone mic) before transcription; keep the original and compare | ffmpeg high-pass plus loudness |
 | Adobe `image_remove_background` | asset | Nam cutout (C10); layering public photos for parallax | split layout |
 | Adobe `image_vectorize` | asset | Icons and simple map symbols to animatable SVG. City seals and logos only with the city's permission | hand-drawn SVG |

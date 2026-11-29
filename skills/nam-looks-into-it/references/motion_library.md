@@ -29,7 +29,7 @@ Data from `scripts/city_zoom.mjs` in `public/map/`: `globe.jpg`, `z00…zNN` (ea
 3. **Flat zoom (~40 to 100%).** Interpolate the view width `w` in log space from `levels[0].widthMeters` to the last level's width with the `cubic` ease. Each frame, find the coarsest level `k` with `widthMeters ≥ w` (it covers the frame) and draw it scaled by `levels[k].widthMeters / w` around the frame center. Draw level `k+1` on top at its own scale (it covers the center; transparent PNG holes show `k` underneath), its opacity ramping 0 → 1 as `w` falls from `2 × levels[k+1].widthMeters` to `levels[k+1].widthMeters`. All levels share the center, so they line up with no offsets.
 4. Push 2% more on the final level while C2 plays. C11 tag: "Imagery: NASA, USGS".
 
-Premium option: render the globe phase as a Blender plate (atmosphere glow, cloud layer, night lights) per motion-studio `references/blender.md`, framed so its last frame matches `levels[0]`; the flat zoom stays in Remotion.
+Premium option: render the globe phase as a Blender plate (atmosphere glow, cloud layer, night lights) through the Blender MCP per motion-studio `references/blender.md`, framed so its last frame matches `levels[0]`; the flat zoom stays in Remotion.
 
 Coastal cities: USGS ends in blocky steps over open water. Check the coast in stills; if the steps show, tint the ocean area or end the zoom tighter.
 
@@ -82,7 +82,7 @@ Coastal cities: USGS ends in blocky steps over open water. Check the coast in st
 - Same slot and style as C11 with the text "Illustration". Mandatory on every generated image.
 
 ### C14 Terrain tilt
-- A Blender plate (motion-studio `references/blender.md`), 2 to 3s, right after C1/C2. A subdivided plane with `public/map/dem.tif` as displacement (Non-Color, meters times the exaggeration) and the matching USGS level as its color, low sun for relief, AgX.
+- A Blender plate built and rendered through the Blender MCP (motion-studio `references/blender.md`), 2 to 3s, right after C1/C2. A subdivided plane with `public/map/dem.tif` as displacement (Non-Color, meters times the exaggeration) and the matching USGS level as its color, low sun for relief, AgX.
 - The first frame matches the last zoom frame top-down, then the camera tilts to ~55° and drifts. Hard cut in: no fade, the framing does the match.
 - Sourced layers drape on the terrain: FEMA flood zones, a creek, a project site. A water plane only at a sourced elevation (FEMA base flood elevation, a NOAA gauge record), labeled with its value and source.
 - Exaggeration shown on screen in a C8 label ("Elevation ×3"). C11 tag: "Elevation: USGS 3DEP · Imagery: USGS", plus any draped layer's source.
