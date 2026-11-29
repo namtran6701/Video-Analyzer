@@ -1,6 +1,6 @@
 # Motion Library
 
-Reusable moves, each a Remotion component built once per project. Frame counts at 30fps. Everything keys to a spoken word: `wordStart(i)` from `docs/vo_words.json` (see `toolchain.md`), so a move's frame 0 is the start of its word. Overlay pops use motion-studio's `motion.ts` `snappy` preset; camera moves use its `camera.ts` with the `cubic` ease (no overshoot). Labels and cards come from motion-studio's `kit.tsx` primitives where they fit. Nothing animates out.
+Reusable moves, each a Remotion component built once per project. Frame counts at 30fps. Everything keys to a spoken word: `wordStart(i)` from `docs/vo_words.json` (see `toolchain.md`), so a move's frame 0 is the start of its word. Overlay pops use motion-studio's `motion.ts` `snappy` preset. The camera is locked on every shot (style guide, Locked camera); only C1 and C14 move it, with the `cubic` ease (no overshoot). Labels and cards come from motion-studio's `kit.tsx` primitives where they fit. Nothing animates out.
 
 | # | Move | Used in |
 |---|---|---|
@@ -27,7 +27,7 @@ Data from `scripts/city_zoom.mjs` in `public/map/`: `globe.jpg`, `z00…zNN` (ea
 1. **Globe (0 to ~40%).** `<ThreeCanvas>` with a sphere textured by `globe.jpg` on `bg`. Three's default `SphereGeometry` UVs put longitude -90° facing the camera, so face the city with `mesh.rotation.set(lat°, -(lon° + 90°), 0)` in radians (default XYZ order applies the Y turn first). Start with the globe at ~70% of frame width, rotated ~25° west of the city, and turn plus dolly in with `cameraAt3d` until the city region fills the frame. Check one still that the city sits at the center.
 2. **Handoff.** When the globe's visible width matches `levels[0].widthMeters`, cross-fade 6 frames into the flat stack. Only cross-fade in the video.
 3. **Flat zoom (~40 to 100%).** Interpolate the view width `w` in log space from `levels[0].widthMeters` to the last level's width with the `cubic` ease. Each frame, find the coarsest level `k` with `widthMeters ≥ w` (it covers the frame) and draw it scaled by `levels[k].widthMeters / w` around the frame center. Draw level `k+1` on top at its own scale (it covers the center; transparent PNG holes show `k` underneath), its opacity ramping 0 → 1 as `w` falls from `2 × levels[k+1].widthMeters` to `levels[k+1].widthMeters`. All levels share the center, so they line up with no offsets.
-4. Push 2% more on the final level while C2 plays. C11 tag: "Imagery: NASA, USGS".
+4. Hold the final level still while C2 plays (no push). C11 tag: "Source: NASA, USGS imagery; U.S. Census boundary".
 
 Premium option: render the globe phase as a Blender plate (atmosphere glow, cloud layer, night lights) through the Blender MCP per motion-studio `references/blender.md`, framed so its last frame matches `levels[0]`; the flat zoom stays in Remotion.
 
@@ -56,15 +56,16 @@ Coastal cities: USGS ends in blocky steps over open water. Check the coast in st
 - A vertical divider wipes left → right over 18 frames starting on the "now" word; dates sit in C8 labels on each side. Each side keeps its own C11 tag if the sources differ.
 
 ### C6 Record callout
-- Screenshot of the record (fit to width, `bg` letterbox) with a slow linear push 2 to 4% toward the part being read; tall pages scroll linearly instead.
+- Screenshot of the record, framed once so the part being read sits in the middle 12–60% of the frame at readable size, then held still (no push, no scroll). Fit to width with a `bg` letterbox when the page text is large enough; otherwise crop to the paragraph. To move to another part of the page, hard-cut to a new framing on the next stressed word.
+- Dense pages (PDF body text): crop to the quoted lines at whole-word boundaries (use `pdftotext -bbox` for exact word boxes) so the quote reads at about 2.5% of frame height. Keep the record recognizable: show its heading or the page around the crop, and never let a figure the narration hasn't reached yet be legible anywhere in the frame.
 - Highlight bars in `finding` at 45% opacity behind the quoted phrase, wiping left → right over 6 frames per line on its word. A 4px `alert` or `finding` box draws around the exact number over 4 frames.
 - Always with C11.
 
 ### C7 Big number
-- The figure in the display face, ~14% of frame height, with unit and period in smaller type under it ("412 crashes", "2023–2025"). Counts up over 12 frames to the verified value, landing on its spoken word; changes use old value struck through, C9 arrow, new value in `finding`.
+- The figure in the display face, ~14% of frame height, with unit, place and period in smaller type under it ("412 crashes", "2023–2025"). No glow behind it, no eyebrow label stacked above it; the spoken line and the subline carry the context. Counts up over 12 frames to the verified value, landing on its spoken word; changes use old value struck through, C9 arrow, new value in `finding`.
 
 ### C8 Place label
-- Display face caps on a `bg` pill with a 3px `finding` or `boundary` left rule, ~3% of frame height, pops on with `snappy` (~5 frames) on the name's first syllable. Sits next to the thing it names with a short leader line, never covering it.
+- Display face caps on a solid `bg` pill (or a pill tinted with a soft wash of `finding` or `boundary` plus a hairline border in the same hue), ~3% of frame height, no colored left rule. Pops on with `snappy` (~5 frames, scale 0.8 → 1, no fade) on the name's first syllable. Sits next to the thing it names with a short leader line, never covering it, and inside 88% of the frame width.
 
 ### C9 Arrow
 - Clean curved SVG path in `text`, 5px, arrowhead drawn last. Stroke draws over 7 frames, head over 3, on the word it points to.
@@ -73,7 +74,7 @@ Coastal cities: USGS ends in blocky steps over open water. Check the coast in st
 - Full frame, split (visual top 58% / Nam bottom 42%, hard edge, no gutter) or cutout (lower-left, ~45% of frame height) per the style guide's layout table. Cut between layouts on sentence boundaries. Nam's footage plays in sync with `public/nam.mp4` audio; the mix's voice track comes from the same file.
 
 ### C11 Source tag
-- Spec in the style guide (Source tags). Present on every shot that shows sourced material; the text comes from the production sheet's tag column and must match `docs/sources.md`. Appears and cuts with its shot.
+- Spec in the style guide (Source tags): one small, low-opacity line bottom-left at ~79.5% height, no pill or icon. Present on every shot that shows sourced material; the text comes from the production sheet's tag column and must match `docs/sources.md`. Appears and cuts with its shot.
 
 ### C12 Takeaway card
 - `bg` fill, one sentence in the display face, ~6% of frame height, max 3 lines, the key phrase in `finding`. Optional question for viewers underneath in the UI face. Hard cut in, held to the end.
@@ -83,6 +84,6 @@ Coastal cities: USGS ends in blocky steps over open water. Check the coast in st
 
 ### C14 Terrain tilt
 - A Blender plate built and rendered through the Blender MCP (motion-studio `references/blender.md`), 2 to 3s, right after C1/C2. A subdivided plane with `public/map/dem.tif` as displacement (Non-Color, meters times the exaggeration) and the matching USGS level as its color, low sun for relief, AgX.
-- The first frame matches the last zoom frame top-down, then the camera tilts to ~55° and drifts. Hard cut in: no fade, the framing does the match.
+- The first frame matches the last zoom frame top-down, then the camera tilts to ~55° once (cubic ease) and holds still; no drift. Hard cut in: no fade, the framing does the match.
 - Sourced layers drape on the terrain: FEMA flood zones, a creek, a project site. A water plane only at a sourced elevation (FEMA base flood elevation, a NOAA gauge record), labeled with its value and source.
-- Exaggeration shown on screen in a C8 label ("Elevation ×3"). C11 tag: "Elevation: USGS 3DEP · Imagery: USGS", plus any draped layer's source.
+- Exaggeration shown on screen in a C8 label ("Elevation ×3"). C11 tag: "Source: USGS 3DEP elevation, USGS imagery", plus any draped layer's source.

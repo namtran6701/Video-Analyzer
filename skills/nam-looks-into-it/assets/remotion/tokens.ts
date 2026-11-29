@@ -13,7 +13,8 @@ export const color = {
   context: "#6b7480", // everything compared against the finding
   alert: "#ff5a4e", // the problem itself, red boxes on records
   boundary: "#7ce0ff", // city outline and pin on satellite imagery
-  tagBg: "rgba(13,17,23,.7)",
+  tagText: "rgba(245,245,240,.58)", // C11: a footnote, not a headline
+  tagShadow: "0 1px 2px rgba(0,0,0,.6)",
   shadow: "rgba(0,0,0,.55)",
 } as const;
 
@@ -24,7 +25,7 @@ export const font = {
 
 // Fractions of frame height unless noted.
 export const size = {
-  sourceTag: 0.022,
+  sourceTag: 0.0115, // ~22px at 1920; deliberately under the 36px floor (style guide, Source tags)
   placeLabel: 0.03,
   bigNumber: 0.14,
   takeaway: 0.06,
@@ -36,7 +37,7 @@ export const layout = {
   safeBottom: 0.2,
   safeRight: 0.12,
   tagX: 0.05, // source tag, from left
-  tagY: 0.105, // source tag, from top
+  tagBaseline: 0.795, // source tag baseline, from top: below the caption band, above the platform overlay
   splitVisual: 0.58, // C10 split: visual share of height
 } as const;
 
@@ -53,7 +54,7 @@ export const motion = {
   arrowHead: 3,
   numberCount: 12,
   wipe: 18, // C5
-  pushMax: 1.04,
+  pushMax: 1, // locked camera: no push on records, photos or aerials
 } as const;
 
 export const channel = {

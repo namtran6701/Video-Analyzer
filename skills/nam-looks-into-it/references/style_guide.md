@@ -7,7 +7,7 @@ Vertical, local, evidence-first. The viewer should finish knowing where this is,
 - 1080x1920, 30fps, ~60s. One `Composition`. Captions burned in (most vertical viewing is muted).
 - Safe zone per motion-studio: keep type, labels, tags and faces out of the top 10%, the bottom 20% and the right 12%. Backgrounds and imagery can bleed.
 - Caption band per motion-studio `references/voiceover.md`: bottom band 62–78% of the height. Reserve it before laying out any scene.
-- Source tags sit top-left, just under the 10% line (see Source tags). Place labels and chart annotations use the middle 12–60% of the frame.
+- Source tags sit bottom-left in the thin gap between the caption band and the platform overlay zone (see Source tags). Place labels and chart annotations use the middle 12–60% of the frame.
 
 ## Pace
 
@@ -40,16 +40,16 @@ Source screenshots and public photos keep their own colors. Brand colors touch o
 
 ## Type
 
-Two faces, never a third: a sturdy display/label face for labels, numbers and cards, and the UI face for captions and source tags. Numbers use tabular figures. Big numbers always carry their unit and period in smaller type beside or under them ("412 crashes · 2023–2025").
+Two faces, never a third: a sturdy display/label face for labels, numbers and cards, and the UI face for captions and source tags. Numbers use tabular figures. Big numbers always carry their unit and period in smaller type beside or under them ("412 crashes, 2023–2025").
 
 ## Source tags
 
-Every shot built from a source carries one: records, dashboards, maps, data layers, public photos, Getty images, the satellite imagery. This is the channel's promise that nothing is made up.
+Every shot built from a source carries one: records, dashboards, maps, data layers, public photos, Getty images, the satellite imagery. This is the channel's promise that nothing is made up. It is a footnote for viewers who pause to check the data, not something everyone should notice. The evidence, the highlight and the captions carry the story; the tag stays out of the way.
 
-- Position: top-left, inside the safe zone, about 5% from the left and just under the top 10%. Move to bottom-left above the caption band only if the evidence's key part sits top-left.
-- Content, two lines max: publisher and record ("City of Raleigh · 311 Service Requests"), then period and short link ("2023–2025 · data.raleighnc.gov"). For images, the credit line the license asks for ("Photo: NCDOT", "Getty Images / photographer").
-- Style: UI face, ~2.2% of frame height, `text` at 90% on a `bg` pill at ~70% opacity, small source-type icon (document, chart, map, camera) before it.
-- Appears with the shot, cuts with the shot, never animates. Must be readable at phone size.
+- Position: bottom-left, 5% from the left, baseline at about 79.5% of frame height: below the caption band (62–78%) and above the platform's username and description overlay. Same spot on every shot.
+- Content, one line: "Source: " plus publisher and record, with the page, table or period if it fits ("Source: City of Raleigh, 311 Service Requests, 2023–2025"). Separate parts with commas, not middle dots. For images, the credit line the license asks for ("Photo: NCDOT", "Getty Images / photographer"). Links and full citations go in `docs/sources.md` and the video description, not on screen.
+- Style: UI face, regular weight, about 1.15% of frame height (~22px at 1080x1920), `text` at 55–60% opacity, no pill, no box, no icon, a soft 1px shadow only so it survives on light records. This deliberately overrides motion-studio's 36px type floor: the tag is meant to be legible when paused, not read at a glance.
+- Appears with the shot, cuts with the shot, never animates, never covers the part of the evidence being read.
 - The full link and citation for every tag goes in `docs/sources.md` and the video description.
 - A generated image gets "Illustration" in this slot instead of a source.
 
@@ -67,7 +67,8 @@ Every shot built from a source carries one: records, dashboards, maps, data laye
 - The C1 zoom is continuous. Its globe-to-flat handoff is the only cross-fade in the video (6 frames).
 - Before-and-after uses a wipe (C5). No other wipes, no whip pans, no glitch.
 - Overlays pop in with a small overshoot via motion-studio's `snappy` preset; nothing animates out, everything leaves on the next cut.
-- Slow linear push (2–4%) on still photos and screenshots.
+- **Locked camera.** Screenshots, records, line crops, photos and aerials sit still for their whole shot. No push, no drift, no scroll, no Ken Burns, and no motion-studio `drift()` on holds; this overrides motion-studio's "holds never sit dead still" rule. Every per-frame scale or sub-pixel move on text and fine detail reads as shake on a phone. The frame changes by cutting on the stressed word and by overlays (highlight, box, label, number) landing on top. To show a different part of the same record, hard-cut to a new framing. The only camera moves in an episode are the C1 zoom and, when used, the C14 tilt; both ease in and out and never move during a hold.
+- Keep transforms on whole pixels: round positions, and scale images once to their final size rather than animating `scale` on them.
 
 ## Asset rules
 
@@ -91,11 +92,23 @@ Never use Google Maps or Google Earth imagery: the Map Tiles API only allows sho
 - SFX sparingly: a soft whoosh on the zoom, a light tick on labels and the finding reveal. Nothing comedic.
 - Loudness about -14 LUFS per motion-studio.
 
+## Design principles (nam-design-principle)
+
+Nam's design system applies to every frame. Read `~/.claude/skills/nam-design-principle/SKILL.md` and its `foundations.md` (writing, motion, backgrounds) and `components.md` (cards) at step 2; it is manual-only, so read the files directly. Where it conflicts with this guide, this guide wins only on format (9:16, safe zones, captions); on look and copy, the principles win. What it means on screen:
+
+- **No colored accent stripes.** C8 labels, the C12 card and number callouts have no thick colored left or top border. Use a solid `bg` pill, or tint the whole pill with a soft wash of the role color and a hairline border in the same hue.
+- **No middle dots** in on-screen text, labels or tags ("11 market days · 2023"). Use commas, a line break, or a smaller second line.
+- **Copy:** no "quiet" or "real" as filler, no two-word sentences, no eyebrow label stacked above a card's main line, no made-up stats. Emphasize 1–3 key words in `finding`, never a whole sentence.
+- **Not everything in a card.** Evidence sits full frame; cards are for the C7 number and the C12 takeaway.
+- **Surfaces:** no glows behind numbers, no cream backgrounds, no dithering, no sparkle icons, no pulsing dots.
+- **Motion:** it communicates, never decorates. No fades on overlays (pop or hard cut), no heavy bounce, nothing ambient near what the viewer is reading.
+- **No dead space:** a frame with an empty half gets the evidence or the place back in it, not more text.
+
 ## Do / Don't
 
 **Do**
 - Locate the city in the first 3–5 seconds.
-- Put a source tag on every sourced shot.
+- Put a small bottom-left source tag on every sourced shot.
 - Show the limit on screen, not just in narration.
 - Keep one hero visual and give it time.
 
