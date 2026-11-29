@@ -1,0 +1,46 @@
+{
+  "model": "gemini-3.5-transcribe-preview",
+  "transcript": "Just mention Store Walk in your question.",
+  "segments": [
+    {
+      "text": "Just mention Store Walk in your question.",
+      "words": [
+        {
+          "word": "Just",
+          "start_offset": "0.200s",
+          "end_offset": "0.500s"
+        },
+        {
+          "word": "mention",
+          "start_offset": "0.500s",
+          "end_offset": "0.900s"
+        },
+        {
+          "word": "Store",
+          "start_offset": "0.900s",
+          "end_offset": "1.200s"
+        },
+        {
+          "word": "Walk",
+          "start_offset": "1.200s",
+          "end_offset": "1.600s"
+        },
+        {
+          "word": "in",
+          "start_offset": "1.600s",
+          "end_offset": "1.800s"
+        },
+        {
+          "word": "your",
+          "start_offset": "1.800s",
+          "end_offset": "1.900s"
+        },
+        {
+          "word": "question.",
+          "start_offset": "1.900s",
+          "end_offset": "2.400s"
+        }
+      ]
+    }
+  ]
+}

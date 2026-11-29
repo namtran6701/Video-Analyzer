@@ -1,0 +1,281 @@
+{
+  "model": "gemini-3.5-transcribe-preview",
+  "transcript": "Store Walk now works inside Claude. Ask for what you need in plain English. Claude searches every store walk and shows the photos right in the chat. Check a competitor, audit a price, sweep a whole channel. Over 1,900 photos, every store we've walked, one question away. Store Walk in Claude. Connect it today.",
+  "segments": [
+    {
+      "text": "Store Walk now works inside Claude. Ask for what you need in plain English. Claude searches every store walk and shows the photos right in the chat. Check a competitor, audit a price, sweep a whole channel. Over 1,900 photos, every store we've walked, one question away. Store Walk in Claude. Connect it today.",
+      "words": [
+        {
+          "word": "Store",
+          "start_offset": "0.300s",
+          "end_offset": "0.800s"
+        },
+        {
+          "word": "Walk",
+          "start_offset": "0.800s",
+          "end_offset": "1.100s"
+        },
+        {
+          "word": "now",
+          "start_offset": "1.100s",
+          "end_offset": "1.500s"
+        },
+        {
+          "word": "works",
+          "start_offset": "1.500s",
+          "end_offset": "1.800s"
+        },
+        {
+          "word": "inside",
+          "start_offset": "1.800s",
+          "end_offset": "2.400s"
+        },
+        {
+          "word": "Claude.",
+          "start_offset": "2.400s",
+          "end_offset": "3.200s"
+        },
+        {
+          "word": "Ask",
+          "start_offset": "3.400s",
+          "end_offset": "3.700s"
+        },
+        {
+          "word": "for",
+          "start_offset": "3.700s",
+          "end_offset": "3.800s"
+        },
+        {
+          "word": "what",
+          "start_offset": "3.800s",
+          "end_offset": "4s"
+        },
+        {
+          "word": "you",
+          "start_offset": "4s",
+          "end_offset": "4s"
+        },
+        {
+          "word": "need",
+          "start_offset": "4s",
+          "end_offset": "4.400s"
+        },
+        {
+          "word": "in",
+          "start_offset": "4.400s",
+          "end_offset": "4.600s"
+        },
+        {
+          "word": "plain",
+          "start_offset": "4.600s",
+          "end_offset": "5s"
+        },
+        {
+          "word": "English.",
+          "start_offset": "5s",
+          "end_offset": "5.600s"
+        },
+        {
+          "word": "Claude",
+          "start_offset": "5.800s",
+          "end_offset": "6.100s"
+        },
+        {
+          "word": "searches",
+          "start_offset": "6.100s",
+          "end_offset": "6.600s"
+        },
+        {
+          "word": "every",
+          "start_offset": "6.600s",
+          "end_offset": "7.100s"
+        },
+        {
+          "word": "store",
+          "start_offset": "7.100s",
+          "end_offset": "7.400s"
+        },
+        {
+          "word": "walk",
+          "start_offset": "7.400s",
+          "end_offset": "7.700s"
+        },
+        {
+          "word": "and",
+          "start_offset": "7.700s",
+          "end_offset": "7.800s"
+        },
+        {
+          "word": "shows",
+          "start_offset": "7.800s",
+          "end_offset": "8.100s"
+        },
+        {
+          "word": "the",
+          "start_offset": "8.100s",
+          "end_offset": "8.200s"
+        },
+        {
+          "word": "photos",
+          "start_offset": "8.200s",
+          "end_offset": "8.800s"
+        },
+        {
+          "word": "right",
+          "start_offset": "8.800s",
+          "end_offset": "9.100s"
+        },
+        {
+          "word": "in",
+          "start_offset": "9.100s",
+          "end_offset": "9.200s"
+        },
+        {
+          "word": "the",
+          "start_offset": "9.200s",
+          "end_offset": "9.300s"
+        },
+        {
+          "word": "chat.",
+          "start_offset": "9.300s",
+          "end_offset": "9.600s"
+        },
+        {
+          "word": "Check",
+          "start_offset": "10.200s",
+          "end_offset": "10.400s"
+        },
+        {
+          "word": "a",
+          "start_offset": "10.400s",
+          "end_offset": "10.400s"
+        },
+        {
+          "word": "competitor,",
+          "start_offset": "10.400s",
+          "end_offset": "11.100s"
+        },
+        {
+          "word": "audit",
+          "start_offset": "11.500s",
+          "end_offset": "11.700s"
+        },
+        {
+          "word": "a",
+          "start_offset": "11.700s",
+          "end_offset": "11.800s"
+        },
+        {
+          "word": "price,",
+          "start_offset": "11.800s",
+          "end_offset": "12.300s"
+        },
+        {
+          "word": "sweep",
+          "start_offset": "12.500s",
+          "end_offset": "12.800s"
+        },
+        {
+          "word": "a",
+          "start_offset": "12.800s",
+          "end_offset": "12.900s"
+        },
+        {
+          "word": "whole",
+          "start_offset": "12.900s",
+          "end_offset": "13.300s"
+        },
+        {
+          "word": "channel.",
+          "start_offset": "13.300s",
+          "end_offset": "13.700s"
+        },
+        {
+          "word": "Over",
+          "start_offset": "14.300s",
+          "end_offset": "14.500s"
+        },
+        {
+          "word": "1,900",
+          "start_offset": "14.500s",
+          "end_offset": "15.800s"
+        },
+        {
+          "word": "photos,",
+          "start_offset": "15.800s",
+          "end_offset": "16.300s"
+        },
+        {
+          "word": "every",
+          "start_offset": "16.500s",
+          "end_offset": "16.900s"
+        },
+        {
+          "word": "store",
+          "start_offset": "16.900s",
+          "end_offset": "17.200s"
+        },
+        {
+          "word": "we've",
+          "start_offset": "17.200s",
+          "end_offset": "17.400s"
+        },
+        {
+          "word": "walked,",
+          "start_offset": "17.400s",
+          "end_offset": "17.900s"
+        },
+        {
+          "word": "one",
+          "start_offset": "18s",
+          "end_offset": "18.300s"
+        },
+        {
+          "word": "question",
+          "start_offset": "18.300s",
+          "end_offset": "18.600s"
+        },
+        {
+          "word": "away.",
+          "start_offset": "18.600s",
+          "end_offset": "19s"
+        },
+        {
+          "word": "Store",
+          "start_offset": "19.500s",
+          "end_offset": "20s"
+        },
+        {
+          "word": "Walk",
+          "start_offset": "20s",
+          "end_offset": "20.300s"
+        },
+        {
+          "word": "in",
+          "start_offset": "20.300s",
+          "end_offset": "20.500s"
+        },
+        {
+          "word": "Claude.",
+          "start_offset": "20.500s",
+          "end_offset": "21s"
+        },
+        {
+          "word": "Connect",
+          "start_offset": "21.200s",
+          "end_offset": "21.500s"
+        },
+        {
+          "word": "it",
+          "start_offset": "21.500s",
+          "end_offset": "21.600s"
+        },
+        {
+          "word": "today.",
+          "start_offset": "21.600s",
+          "end_offset": "22s"
+        }
+      ]
+    }
+  ]
+}

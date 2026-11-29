@@ -1,0 +1,71 @@
+{
+ "bpm": 150,
+ "dur": 49.6,
+ "chars": 64,
+ "takes": [
+  {
+   "audio": "public/vo_take.wav",
+   "words": "docs/vo_raw.json"
+  },
+  {
+   "audio": "public/vo_take2.wav",
+   "words": "docs/vo_raw2.json"
+  },
+  {
+   "audio": "public/vo_take3.wav",
+   "words": "docs/vo_raw3.json"
+  }
+ ],
+ "phrases": [
+  {
+   "text": "Store Walk now works inside Claude.",
+   "beat": 12,
+   "caption": "off"
+  },
+  {
+   "text": "Just mention Store Walk in your question.",
+   "beat": 27,
+   "take": 1
+  },
+  {
+   "text": "Claude searches every store walk and shows the photos, right in the chat.",
+   "beat": 35,
+   "caption": "top"
+  },
+  {
+   "text": "Check a competitor.",
+   "beat": 56,
+   "caption": "off"
+  },
+  {
+   "text": "Audit a price.",
+   "beat": 63,
+   "caption": "off"
+  },
+  {
+   "text": "Sweep a whole channel.",
+   "beat": 70,
+   "caption": "off"
+  },
+  {
+   "text": "Over 1,900 photos, every store we've walked.",
+   "beat": 80
+  },
+  {
+   "text": "One question away.",
+   "beat": 93,
+   "caption": "off"
+  },
+  {
+   "text": "Keep uploading. Every walk makes the library richer, and every pitch sharper.",
+   "beat": 96,
+   "take": 2,
+   "tempo": 1.03
+  },
+  {
+   "text": "Store Walk, in Claude. Connect it today.",
+   "beat": 109,
+   "caption": "off"
+  }
+ ]
+}

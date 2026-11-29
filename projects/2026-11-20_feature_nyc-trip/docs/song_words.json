@@ -1,0 +1,871 @@
+{
+  "model": "gemini-3.5-transcribe-preview",
+  "transcript": "Start spreading the news. I'm leaving today. I want to be part of it. New York, New York. These vagabond shoes are longing to stray right through the very heart of it. New York, New York. I want to wake up in a city that doesn't sleep and find I'm king of the hill, top of the heap. These little town blues are melting away. I'll make a brand new start of it in old New York. If I can make it there, I'll make it anywhere. It's up to you. New York, New York. New York, New York. I want to wake up in a city that never sleeps and find I'm a number one, top of the list, king of the hill, a number one. These little town blues are melting away. I am going to make a brand new start of it in old New York. And if I can make it there, I'm going to make it anywhere. It's up to you. New York, New York, New York.",
+  "segments": [
+    {
+      "text": "Start spreading the news. I'm leaving today. I want to be part of it. New York, New York. These vagabond shoes are longing to stray right through the very heart of it. New York, New York. I want to wake up in a city that doesn't sleep and find I'm king of the hill, top of the heap. These little town blues are melting away. I'll make a brand new start of it in old New York. If I can make it there, I'll make it anywhere. It's up to you. New York, New York. New York, New York. I want to wake up in a city that never sleeps and find I'm a number one, top of the list, king of the hill, a number one. These little town blues are melting away. I am going to make a brand new start of it in old New York. And if I can make it there, I'm going to make it anywhere. It's up to you. New York, New York, New York.",
+      "words": [
+        {
+          "word": "Start",
+          "start_offset": "16.500s",
+          "end_offset": "17.100s"
+        },
+        {
+          "word": "spreading",
+          "start_offset": "17.100s",
+          "end_offset": "18.200s"
+        },
+        {
+          "word": "the",
+          "start_offset": "18.200s",
+          "end_offset": "18.400s"
+        },
+        {
+          "word": "news.",
+          "start_offset": "18.400s",
+          "end_offset": "19.100s"
+        },
+        {
+          "word": "I'm",
+          "start_offset": "21s",
+          "end_offset": "21.600s"
+        },
+        {
+          "word": "leaving",
+          "start_offset": "21.600s",
+          "end_offset": "22.500s"
+        },
+        {
+          "word": "today.",
+          "start_offset": "22.500s",
+          "end_offset": "23.500s"
+        },
+        {
+          "word": "I",
+          "start_offset": "25.300s",
+          "end_offset": "25.900s"
+        },
+        {
+          "word": "want",
+          "start_offset": "25.900s",
+          "end_offset": "26.500s"
+        },
+        {
+          "word": "to",
+          "start_offset": "26.500s",
+          "end_offset": "27s"
+        },
+        {
+          "word": "be",
+          "start_offset": "27s",
+          "end_offset": "27.800s"
+        },
+        {
+          "word": "part",
+          "start_offset": "28s",
+          "end_offset": "28.700s"
+        },
+        {
+          "word": "of",
+          "start_offset": "28.700s",
+          "end_offset": "28.800s"
+        },
+        {
+          "word": "it.",
+          "start_offset": "28.800s",
+          "end_offset": "29.200s"
+        },
+        {
+          "word": "New",
+          "start_offset": "29.800s",
+          "end_offset": "30.200s"
+        },
+        {
+          "word": "York,",
+          "start_offset": "30.200s",
+          "end_offset": "31.300s"
+        },
+        {
+          "word": "New",
+          "start_offset": "31.300s",
+          "end_offset": "32.300s"
+        },
+        {
+          "word": "York.",
+          "start_offset": "32.300s",
+          "end_offset": "33.200s"
+        },
+        {
+          "word": "These",
+          "start_offset": "34.300s",
+          "end_offset": "34.800s"
+        },
+        {
+          "word": "vagabond",
+          "start_offset": "34.800s",
+          "end_offset": "35.800s"
+        },
+        {
+          "word": "shoes",
+          "start_offset": "35.800s",
+          "end_offset": "37.100s"
+        },
+        {
+          "word": "are",
+          "start_offset": "38.600s",
+          "end_offset": "39.200s"
+        },
+        {
+          "word": "longing",
+          "start_offset": "39.200s",
+          "end_offset": "40.100s"
+        },
+        {
+          "word": "to",
+          "start_offset": "40.100s",
+          "end_offset": "40.300s"
+        },
+        {
+          "word": "stray",
+          "start_offset": "40.300s",
+          "end_offset": "41.200s"
+        },
+        {
+          "word": "right",
+          "start_offset": "43.200s",
+          "end_offset": "43.600s"
+        },
+        {
+          "word": "through",
+          "start_offset": "43.600s",
+          "end_offset": "44.200s"
+        },
+        {
+          "word": "the",
+          "start_offset": "44.200s",
+          "end_offset": "44.800s"
+        },
+        {
+          "word": "very",
+          "start_offset": "44.800s",
+          "end_offset": "45.700s"
+        },
+        {
+          "word": "heart",
+          "start_offset": "45.700s",
+          "end_offset": "46.500s"
+        },
+        {
+          "word": "of",
+          "start_offset": "46.500s",
+          "end_offset": "46.600s"
+        },
+        {
+          "word": "it.",
+          "start_offset": "46.600s",
+          "end_offset": "46.900s"
+        },
+        {
+          "word": "New",
+          "start_offset": "47.600s",
+          "end_offset": "47.900s"
+        },
+        {
+          "word": "York,",
+          "start_offset": "47.900s",
+          "end_offset": "49.200s"
+        },
+        {
+          "word": "New",
+          "start_offset": "49.300s",
+          "end_offset": "49.600s"
+        },
+        {
+          "word": "York.",
+          "start_offset": "49.600s",
+          "end_offset": "50.500s"
+        },
+        {
+          "word": "I",
+          "start_offset": "52.500s",
+          "end_offset": "52.600s"
+        },
+        {
+          "word": "want",
+          "start_offset": "53.600s",
+          "end_offset": "53.900s"
+        },
+        {
+          "word": "to",
+          "start_offset": "53.900s",
+          "end_offset": "54s"
+        },
+        {
+          "word": "wake",
+          "start_offset": "54s",
+          "end_offset": "54.400s"
+        },
+        {
+          "word": "up",
+          "start_offset": "54.400s",
+          "end_offset": "54.800s"
+        },
+        {
+          "word": "in",
+          "start_offset": "55.400s",
+          "end_offset": "55.600s"
+        },
+        {
+          "word": "a",
+          "start_offset": "55.600s",
+          "end_offset": "55.800s"
+        },
+        {
+          "word": "city",
+          "start_offset": "55.800s",
+          "end_offset": "57.100s"
+        },
+        {
+          "word": "that",
+          "start_offset": "57.100s",
+          "end_offset": "57.500s"
+        },
+        {
+          "word": "doesn't",
+          "start_offset": "57.500s",
+          "end_offset": "58.100s"
+        },
+        {
+          "word": "sleep",
+          "start_offset": "58.100s",
+          "end_offset": "58.600s"
+        },
+        {
+          "word": "and",
+          "start_offset": "61s",
+          "end_offset": "61.500s"
+        },
+        {
+          "word": "find",
+          "start_offset": "61.500s",
+          "end_offset": "62.300s"
+        },
+        {
+          "word": "I'm",
+          "start_offset": "62.300s",
+          "end_offset": "62.600s"
+        },
+        {
+          "word": "king",
+          "start_offset": "62.600s",
+          "end_offset": "63.200s"
+        },
+        {
+          "word": "of",
+          "start_offset": "63.200s",
+          "end_offset": "63.300s"
+        },
+        {
+          "word": "the",
+          "start_offset": "63.300s",
+          "end_offset": "63.600s"
+        },
+        {
+          "word": "hill,",
+          "start_offset": "63.600s",
+          "end_offset": "64.200s"
+        },
+        {
+          "word": "top",
+          "start_offset": "66s",
+          "end_offset": "66.500s"
+        },
+        {
+          "word": "of",
+          "start_offset": "66.500s",
+          "end_offset": "66.800s"
+        },
+        {
+          "word": "the",
+          "start_offset": "66.800s",
+          "end_offset": "67.100s"
+        },
+        {
+          "word": "heap.",
+          "start_offset": "67.100s",
+          "end_offset": "67.500s"
+        },
+        {
+          "word": "These",
+          "start_offset": "70s",
+          "end_offset": "70.500s"
+        },
+        {
+          "word": "little",
+          "start_offset": "70.500s",
+          "end_offset": "71s"
+        },
+        {
+          "word": "town",
+          "start_offset": "71s",
+          "end_offset": "71.500s"
+        },
+        {
+          "word": "blues",
+          "start_offset": "71.500s",
+          "end_offset": "72.300s"
+        },
+        {
+          "word": "are",
+          "start_offset": "74.500s",
+          "end_offset": "74.900s"
+        },
+        {
+          "word": "melting",
+          "start_offset": "74.900s",
+          "end_offset": "75.600s"
+        },
+        {
+          "word": "away.",
+          "start_offset": "75.600s",
+          "end_offset": "76.600s"
+        },
+        {
+          "word": "I'll",
+          "start_offset": "78.400s",
+          "end_offset": "79.100s"
+        },
+        {
+          "word": "make",
+          "start_offset": "79.100s",
+          "end_offset": "79.700s"
+        },
+        {
+          "word": "a",
+          "start_offset": "79.800s",
+          "end_offset": "80.100s"
+        },
+        {
+          "word": "brand",
+          "start_offset": "80.100s",
+          "end_offset": "80.800s"
+        },
+        {
+          "word": "new",
+          "start_offset": "80.800s",
+          "end_offset": "81s"
+        },
+        {
+          "word": "start",
+          "start_offset": "81s",
+          "end_offset": "81.800s"
+        },
+        {
+          "word": "of",
+          "start_offset": "81.800s",
+          "end_offset": "82s"
+        },
+        {
+          "word": "it",
+          "start_offset": "82s",
+          "end_offset": "82.300s"
+        },
+        {
+          "word": "in",
+          "start_offset": "83.400s",
+          "end_offset": "83.700s"
+        },
+        {
+          "word": "old",
+          "start_offset": "83.700s",
+          "end_offset": "84.400s"
+        },
+        {
+          "word": "New",
+          "start_offset": "84.400s",
+          "end_offset": "85s"
+        },
+        {
+          "word": "York.",
+          "start_offset": "85s",
+          "end_offset": "86.400s"
+        },
+        {
+          "word": "If",
+          "start_offset": "87.900s",
+          "end_offset": "88.200s"
+        },
+        {
+          "word": "I",
+          "start_offset": "88.200s",
+          "end_offset": "88.600s"
+        },
+        {
+          "word": "can",
+          "start_offset": "88.600s",
+          "end_offset": "89.500s"
+        },
+        {
+          "word": "make",
+          "start_offset": "90.400s",
+          "end_offset": "90.900s"
+        },
+        {
+          "word": "it",
+          "start_offset": "90.900s",
+          "end_offset": "91.300s"
+        },
+        {
+          "word": "there,",
+          "start_offset": "91.300s",
+          "end_offset": "92.100s"
+        },
+        {
+          "word": "I'll",
+          "start_offset": "92.200s",
+          "end_offset": "92.600s"
+        },
+        {
+          "word": "make",
+          "start_offset": "92.600s",
+          "end_offset": "93.100s"
+        },
+        {
+          "word": "it",
+          "start_offset": "93.100s",
+          "end_offset": "93.700s"
+        },
+        {
+          "word": "anywhere.",
+          "start_offset": "95.300s",
+          "end_offset": "96.600s"
+        },
+        {
+          "word": "It's",
+          "start_offset": "96.600s",
+          "end_offset": "97.200s"
+        },
+        {
+          "word": "up",
+          "start_offset": "97.200s",
+          "end_offset": "97.600s"
+        },
+        {
+          "word": "to",
+          "start_offset": "97.600s",
+          "end_offset": "98.200s"
+        },
+        {
+          "word": "you.",
+          "start_offset": "98.200s",
+          "end_offset": "98.900s"
+        },
+        {
+          "word": "New",
+          "start_offset": "99.400s",
+          "end_offset": "100.100s"
+        },
+        {
+          "word": "York,",
+          "start_offset": "100.100s",
+          "end_offset": "101.400s"
+        },
+        {
+          "word": "New",
+          "start_offset": "101.700s",
+          "end_offset": "102.600s"
+        },
+        {
+          "word": "York.",
+          "start_offset": "102.600s",
+          "end_offset": "104.100s"
+        },
+        {
+          "word": "New",
+          "start_offset": "114.900s",
+          "end_offset": "115.100s"
+        },
+        {
+          "word": "York,",
+          "start_offset": "115.100s",
+          "end_offset": "115.900s"
+        },
+        {
+          "word": "New",
+          "start_offset": "116.600s",
+          "end_offset": "117.500s"
+        },
+        {
+          "word": "York.",
+          "start_offset": "117.500s",
+          "end_offset": "118.600s"
+        },
+        {
+          "word": "I",
+          "start_offset": "119.200s",
+          "end_offset": "119.900s"
+        },
+        {
+          "word": "want",
+          "start_offset": "119.900s",
+          "end_offset": "120.600s"
+        },
+        {
+          "word": "to",
+          "start_offset": "120.600s",
+          "end_offset": "121.100s"
+        },
+        {
+          "word": "wake",
+          "start_offset": "121.100s",
+          "end_offset": "121.600s"
+        },
+        {
+          "word": "up",
+          "start_offset": "121.600s",
+          "end_offset": "121.900s"
+        },
+        {
+          "word": "in",
+          "start_offset": "122.700s",
+          "end_offset": "122.900s"
+        },
+        {
+          "word": "a",
+          "start_offset": "122.900s",
+          "end_offset": "123.100s"
+        },
+        {
+          "word": "city",
+          "start_offset": "123.100s",
+          "end_offset": "124.200s"
+        },
+        {
+          "word": "that",
+          "start_offset": "124.400s",
+          "end_offset": "124.900s"
+        },
+        {
+          "word": "never",
+          "start_offset": "124.900s",
+          "end_offset": "125.400s"
+        },
+        {
+          "word": "sleeps",
+          "start_offset": "125.400s",
+          "end_offset": "126.100s"
+        },
+        {
+          "word": "and",
+          "start_offset": "128.700s",
+          "end_offset": "129.100s"
+        },
+        {
+          "word": "find",
+          "start_offset": "129.100s",
+          "end_offset": "129.900s"
+        },
+        {
+          "word": "I'm",
+          "start_offset": "129.900s",
+          "end_offset": "130.300s"
+        },
+        {
+          "word": "a",
+          "start_offset": "130.400s",
+          "end_offset": "130.600s"
+        },
+        {
+          "word": "number",
+          "start_offset": "130.600s",
+          "end_offset": "131.200s"
+        },
+        {
+          "word": "one,",
+          "start_offset": "131.200s",
+          "end_offset": "131.800s"
+        },
+        {
+          "word": "top",
+          "start_offset": "132.700s",
+          "end_offset": "133.200s"
+        },
+        {
+          "word": "of",
+          "start_offset": "133.200s",
+          "end_offset": "133.400s"
+        },
+        {
+          "word": "the",
+          "start_offset": "133.400s",
+          "end_offset": "133.600s"
+        },
+        {
+          "word": "list,",
+          "start_offset": "133.600s",
+          "end_offset": "134.200s"
+        },
+        {
+          "word": "king",
+          "start_offset": "134.900s",
+          "end_offset": "135.400s"
+        },
+        {
+          "word": "of",
+          "start_offset": "135.400s",
+          "end_offset": "135.700s"
+        },
+        {
+          "word": "the",
+          "start_offset": "135.700s",
+          "end_offset": "136s"
+        },
+        {
+          "word": "hill,",
+          "start_offset": "136s",
+          "end_offset": "136.600s"
+        },
+        {
+          "word": "a",
+          "start_offset": "137.400s",
+          "end_offset": "137.600s"
+        },
+        {
+          "word": "number",
+          "start_offset": "138.300s",
+          "end_offset": "139.300s"
+        },
+        {
+          "word": "one.",
+          "start_offset": "139.300s",
+          "end_offset": "140.400s"
+        },
+        {
+          "word": "These",
+          "start_offset": "142.800s",
+          "end_offset": "144.100s"
+        },
+        {
+          "word": "little",
+          "start_offset": "144.100s",
+          "end_offset": "144.800s"
+        },
+        {
+          "word": "town",
+          "start_offset": "144.800s",
+          "end_offset": "146s"
+        },
+        {
+          "word": "blues",
+          "start_offset": "146s",
+          "end_offset": "147.100s"
+        },
+        {
+          "word": "are",
+          "start_offset": "151.300s",
+          "end_offset": "151.400s"
+        },
+        {
+          "word": "melting",
+          "start_offset": "153s",
+          "end_offset": "153.200s"
+        },
+        {
+          "word": "away.",
+          "start_offset": "153.200s",
+          "end_offset": "153.300s"
+        },
+        {
+          "word": "I",
+          "start_offset": "157.200s",
+          "end_offset": "158.600s"
+        },
+        {
+          "word": "am",
+          "start_offset": "158.600s",
+          "end_offset": "158.800s"
+        },
+        {
+          "word": "going",
+          "start_offset": "158.800s",
+          "end_offset": "159.100s"
+        },
+        {
+          "word": "to",
+          "start_offset": "159.100s",
+          "end_offset": "159.300s"
+        },
+        {
+          "word": "make",
+          "start_offset": "159.300s",
+          "end_offset": "159.700s"
+        },
+        {
+          "word": "a",
+          "start_offset": "159.700s",
+          "end_offset": "159.900s"
+        },
+        {
+          "word": "brand",
+          "start_offset": "159.900s",
+          "end_offset": "161s"
+        },
+        {
+          "word": "new",
+          "start_offset": "161s",
+          "end_offset": "161.200s"
+        },
+        {
+          "word": "start",
+          "start_offset": "161.200s",
+          "end_offset": "162.400s"
+        },
+        {
+          "word": "of",
+          "start_offset": "162.400s",
+          "end_offset": "162.600s"
+        },
+        {
+          "word": "it",
+          "start_offset": "162.600s",
+          "end_offset": "162.900s"
+        },
+        {
+          "word": "in",
+          "start_offset": "164.700s",
+          "end_offset": "165.300s"
+        },
+        {
+          "word": "old",
+          "start_offset": "165.300s",
+          "end_offset": "165.800s"
+        },
+        {
+          "word": "New",
+          "start_offset": "166.500s",
+          "end_offset": "166.800s"
+        },
+        {
+          "word": "York.",
+          "start_offset": "166.800s",
+          "end_offset": "168s"
+        },
+        {
+          "word": "And",
+          "start_offset": "175.100s",
+          "end_offset": "175.200s"
+        },
+        {
+          "word": "if",
+          "start_offset": "175.200s",
+          "end_offset": "175.300s"
+        },
+        {
+          "word": "I",
+          "start_offset": "175.800s",
+          "end_offset": "175.800s"
+        },
+        {
+          "word": "can",
+          "start_offset": "175.800s",
+          "end_offset": "176.400s"
+        },
+        {
+          "word": "make",
+          "start_offset": "176.500s",
+          "end_offset": "176.900s"
+        },
+        {
+          "word": "it",
+          "start_offset": "176.900s",
+          "end_offset": "177.100s"
+        },
+        {
+          "word": "there,",
+          "start_offset": "177.100s",
+          "end_offset": "177.800s"
+        },
+        {
+          "word": "I'm",
+          "start_offset": "178.700s",
+          "end_offset": "179.100s"
+        },
+        {
+          "word": "going",
+          "start_offset": "179.100s",
+          "end_offset": "179.400s"
+        },
+        {
+          "word": "to",
+          "start_offset": "179.400s",
+          "end_offset": "179.500s"
+        },
+        {
+          "word": "make",
+          "start_offset": "179.500s",
+          "end_offset": "179.900s"
+        },
+        {
+          "word": "it",
+          "start_offset": "179.900s",
+          "end_offset": "180.400s"
+        },
+        {
+          "word": "anywhere.",
+          "start_offset": "181.400s",
+          "end_offset": "183.100s"
+        },
+        {
+          "word": "It's",
+          "start_offset": "183.400s",
+          "end_offset": "184s"
+        },
+        {
+          "word": "up",
+          "start_offset": "184s",
+          "end_offset": "184.500s"
+        },
+        {
+          "word": "to",
+          "start_offset": "184.500s",
+          "end_offset": "185s"
+        },
+        {
+          "word": "you.",
+          "start_offset": "185s",
+          "end_offset": "185.800s"
+        },
+        {
+          "word": "New",
+          "start_offset": "186.400s",
+          "end_offset": "186.800s"
+        },
+        {
+          "word": "York,",
+          "start_offset": "186.800s",
+          "end_offset": "188.300s"
+        },
+        {
+          "word": "New",
+          "start_offset": "189.500s",
+          "end_offset": "190.100s"
+        },
+        {
+          "word": "York,",
+          "start_offset": "190.100s",
+          "end_offset": "190.300s"
+        },
+        {
+          "word": "New",
+          "start_offset": "195s",
+          "end_offset": "195.200s"
+        },
+        {
+          "word": "York.",
+          "start_offset": "195.200s",
+          "end_offset": "195.300s"
+        }
+      ]
+    }
+  ]
+}

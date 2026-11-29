@@ -1,0 +1,38 @@
+[
+ {
+  "text": "Just mention Store Walk in your question.",
+  "startMs": 10800,
+  "endMs": 13150,
+  "band": "bottom"
+ },
+ {
+  "text": "Claude searches every store walk and shows the photos,",
+  "startMs": 14000,
+  "endMs": 17000,
+  "band": "top"
+ },
+ {
+  "text": "right in the chat.",
+  "startMs": 17000,
+  "endMs": 17950,
+  "band": "top"
+ },
+ {
+  "text": "Over 1,900 photos, every store we've walked.",
+  "startMs": 32000,
+  "endMs": 35750,
+  "band": "bottom"
+ },
+ {
+  "text": "Keep uploading. Every walk makes the library richer,",
+  "startMs": 38400,
+  "endMs": 41410,
+  "band": "bottom"
+ },
+ {
+  "text": "and every pitch sharper.",
+  "startMs": 41410,
+  "endMs": 43113,
+  "band": "bottom"
+ }
+]

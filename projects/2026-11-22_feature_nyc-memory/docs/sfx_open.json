@@ -1,0 +1,57 @@
+[
+ {
+  "t": 0.13,
+  "type": "tick",
+  "gain": 0.45
+ },
+ {
+  "t": 0.3,
+  "type": "tick",
+  "gain": 0.4
+ },
+ {
+  "t": 0.48,
+  "type": "tick",
+  "gain": 0.4
+ },
+ {
+  "t": 0.75,
+  "type": "tick",
+  "gain": 0.35
+ },
+ {
+  "t": 1.02,
+  "type": "tick",
+  "gain": 0.4
+ },
+ {
+  "t": 1.28,
+  "type": "tick",
+  "gain": 0.35
+ },
+ {
+  "t": 1.55,
+  "type": "tick",
+  "gain": 0.4
+ },
+ {
+  "t": 1.72,
+  "type": "tick",
+  "gain": 0.35
+ },
+ {
+  "t": 2.03,
+  "type": "tick",
+  "gain": 0.4
+ },
+ {
+  "t": 2.27,
+  "type": "tick",
+  "gain": 0.45
+ },
+ {
+  "t": 2.6,
+  "type": "click",
+  "gain": 0.8
+ }
+]

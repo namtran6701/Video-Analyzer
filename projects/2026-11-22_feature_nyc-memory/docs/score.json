@@ -1,0 +1,5 @@
+{ "bpm": 100, "dur": 81.6, "key": "D", "scale": "major", "palette": "glass", "seed": 2611,
+  "sections": [
+    { "bar": 0, "energy": 1 }, { "bar": 2, "energy": 2 }, { "bar": 12, "energy": 3 },
+    { "bar": 16, "energy": 1 }, { "bar": 18, "energy": 2 }, { "bar": 20, "energy": 3 },
+    { "bar": 28, "energy": 2 }, { "bar": 30, "energy": 1 } ] }
