@@ -10,9 +10,10 @@ Per motion-studio and the repo CLAUDE.md: a project in `projects/YYYY-MM-DD_news
 
 | Need | Tool | Why |
 |---|---|---|
-| Voice | Nam's recording (`public/nam.mp4` or `public/vo.wav`) | The channel's voice. Never TTS, never a clone. |
+| Voice | `gemini_audio_tts`, `gemini-3.8-flash-tts`, voice `Iapetus` (SKILL.md step 3), or Nam's recording when supplied | One consistent narrator across episodes. Never a clone of a real person. |
 | Word timings | `gemini_transcribe` with `enable_word_timestamps: true` (genmedia-assets) | Every cut and overlay keys to a word. |
-| Globe and zoom imagery, city boundary | `scripts/city_zoom.mjs` | NASA Blue Marble, USGS orthoimagery, Census TIGER: public domain, no key |
+| Globe-to-city zoom, aerials, map bases | Google Earth Studio exports, Google Earth or Maps captures (motion_library C1) | Best-looking imagery; allowed in editorial video with on-screen Google attribution (style guide) |
+| Fallback zoom imagery; city boundary always | `scripts/city_zoom.mjs` | NASA Blue Marble, USGS orthoimagery, Census TIGER: public domain, no key |
 | Neighborhood or project shapes, data layers | The city/county GIS or open-data portal, downloaded as GeoJSON/CSV | The same records the finding rests on |
 | Evidence | Playwright screenshots at 2x, or files from Nam | Fresh, sharp, readable at phone size |
 | Public photos | Agency sites, Wikimedia Commons, per the style guide's asset rules | Licensed per file |
@@ -74,6 +75,8 @@ Shots are `<Sequence from={wordStart(a)} durationInFrames={wordStart(b) - wordSt
 node ~/.claude/skills/nam-looks-into-it/scripts/city_zoom.mjs "Raleigh" NC public/map 12
 ```
 
+Run it every episode for `place.geojson` (the C2 outline over Earth Studio frames too) and so the fallback zoom is ready. Earth Studio output goes in `public/earth/`; the steps are in `motion_library.md`, C1.
+
 - Looks the city up in Census TIGER (incorporated places, then census-designated places) by name and state, so use the Census name ("Winston-Salem", not "Winston Salem"). If several match, it warns and takes the first; check `manifest.name`.
 - Writes `globe.jpg`, `z00.jpg…` (NASA, 6000 km down to ~200 km) and `…zNN.png` (USGS, transparent where there's no data) down to the end width in km (default 12), plus `place.geojson` and `manifest.json` with level bboxes in Web Mercator and the credit line. About 1 minute and ~55 MB; keep `public/map/` out of version control.
 - USGS imagery covers the U.S. only. For a city outside it, stop at the NASA levels and say so.
@@ -115,6 +118,7 @@ await page.locator(selector).screenshot({ path: "public/evidence/r05-311-table.p
   docs/  shotlist.md  script.txt  vo_words.json  sources.md  assets.md  review_log.md
   public/
     nam.mp4  vo.wav  bed.wav  mix.wav
+    earth/             # Earth Studio sequences and track.json, Google captures
     map/               # city_zoom.mjs output, dem.tif
     plates/            # Blender renders, <shot>/####.png
     evidence/          # rNN-<slug>.png, named by production-sheet row
@@ -122,6 +126,7 @@ await page.locator(selector).screenshot({ path: "public/evidence/r05-311-table.p
     stock/             # Getty comps and licensed files
   src/
     tokens.ts  words.ts  lib/
+    kit/               # copied from the skill: zone, layouts, charts, check (CheckProbe)
     map/               # Globe, ZoomStack, CityLock, MapLayer
     overlays/          # SourceTag, PlaceLabel, RecordCallout, Arrow, BigNumber, IllustrationTag
     charts/            # BarReveal, LineReveal, BeforeAfter
@@ -130,6 +135,37 @@ await page.locator(selector).screenshot({ path: "public/evidence/r05-311-table.p
     Root.tsx           # one 1080x1920 <Composition>, <Audio src={staticFile('mix.wav')} />
   out/
 ```
+
+## Layout kit and frame check
+
+`src/kit/` holds the layouts. Each fits itself inside `zone()`, which is the platform safe area above the caption band (pass `captions={false}` on rows without captions). Type is sized with `fitText` from `@remotion/layout-utils`, never typed by hand, and wraps at the minimum size before it shrinks further.
+
+| Need | Use |
+|---|---|
+| Quoted lines from a record | `Crops`: one scale for every crop, as large as the box allows. Set `lines` on multi-line crops |
+| Something behind crops or type | `Backdrop`: a full-frame photo or aerial, dimmed (and blurred if busy), locked |
+| Two things to compare | `Pair`: two stacked panels, each with a label that pops on its word |
+| One number | `Hero` |
+| Bar, line or before/after chart | `Bars` (`dir="h"` for long labels), `Line`, `BeforeAfter` |
+| Hook claim over the zoom | `Hook` |
+
+`scripts/framecheck.mjs` renders frames with `inputProps { framecheck: true }`. `<CheckProbe />` then measures what the browser laid out, and the script reports problems by time range. It takes ~30s for 70 frames, and it skips frame 0 (the thumbnail) unless asked.
+
+```bash
+node ~/.claude/skills/nam-looks-into-it/scripts/framecheck.mjs --every 15
+```
+
+FAIL: text or crops in the right 12%, top 10% or bottom 20%, or under the caption; text overflowing its box or on other text; record lines under 44px; a crop edge cutting through ink (it names the crop rect: widen or move that edge); no `Hook` line by 2s. warn: type under 34px, and a half of the zone less than 12% covered (empty halves). The full measurements are written to `out/review/framecheck.json`; `--stills <dir>` also saves the PNGs.
+
+## Known gotchas
+
+- **Word references:** `at(row, word)` matches the transcript token, punctuation included ("seven," not "7"). Before any render, run a quick script that resolves every `at()` call in `src/` against `vo_words.json`; a missing word otherwise crashes the render minutes in.
+- **genmedia paths** (TTS `output_directory`, transcribe input, Lyria `local_path`) must be relative to the folder Claude Code was launched in; `..` and absolute paths are rejected.
+- **Lyria:** `lyria.py` needs `GEMINI_API_KEY` in the environment or the project `.env`; without it you fall back to the MCP's `lyria-3-pro-preview`. To lengthen a take, splice two parts with a 3s crossfade so it keeps its natural ending.
+- **Voice library quota:** the Extended Voice Library can return 429; the prebuilt `Iapetus` voice isn't affected.
+- **`interpolate` ranges** must be strictly increasing: a zero-length animation (e.g. a zoom with `end={0}`) throws. Use at least 1 frame.
+- **Shot boundaries:** when one row is split into sub-shots, set `fromF`/`toF` so they meet exactly, or a black frame shows between them. Check stills at every cut.
+- **Scaled-down props:** an SVG scene drawn for a full panel clips in a small one; scale its contents instead of cropping.
 
 ## Render and verify
 
@@ -140,4 +176,4 @@ npx remotion render Main out/final.mp4 --codec=h264 --crf=18
 ffprobe -v error -show_entries stream=width,height,r_frame_rate,duration -of default=nw=1 out/final.mp4
 ```
 
-Expect 1080x1920 at 30fps and a duration matching Nam's take. Copy the final to `deliverables/YYYY-MM-DD_<city-slug>_9x16.mp4` per the repo CLAUDE.md.
+Expect 1080x1920 at 30fps and a duration matching the narration. Copy the final to `deliverables/YYYY-MM-DD_<city-slug>_9x16.mp4` per the repo CLAUDE.md.

@@ -2,11 +2,11 @@
 
 City: __ · Runtime: ~60s · 1080x1920 · 30fps · Words: __ (target 120–145, ~2.2 per second) · Finding: __
 
-One row per spoken line. Est (s) = words ÷ 2.2 until Nam's take exists; then real durations from `vo_words.json`.
+One row per spoken line. Est (s) = words ÷ 2.2 until the narration exists; then real durations from `vo_words.json`.
 
 | Row | Beat | Line (exact) | Source # | Base visual (move) | Lane | Overlays (move on word) | Source tag text (C11) | Labels: place · period · units | Asset · license | Cut on word | Est (s) | Real (s) |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 1 | Hook | | | C1 zoom | R3F + 2D | C2 lock on "<city>" | Source: NASA, USGS imagery | <City>, <ST> | public/map · PD | | | |
+| 1 | Hook | | | C1 Earth Studio zoom | plate + 2D | C2 lock on "<city>" | Google, <providers>; U.S. Census boundary | <City>, <ST> | public/earth/c1, Google Geo Guidelines | | | |
 | 2 | Why it matters | | | public photo | 2D | C8 on "<street>" | Photo: <agency> | | public/photos/… · <license> | | | |
 | 3 | Records | | 1 | C6 record | 2D | box on "<number>" | Source: <Publisher>, <record>, <period> | | public/evidence/r03-… · capture | | | |
 | 4 | Records | | 2 | C4 chart | 2D | finding bar on "<word>" | Source: <Publisher>, <table>, <period> | <place> · <period> · <units> | built from brief figures | | | |

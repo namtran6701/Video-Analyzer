@@ -22,7 +22,14 @@ Reusable moves, each a Remotion component built once per project. Frame counts a
 ## Specs
 
 ### C1 Globe-to-city zoom
-Data from `scripts/city_zoom.mjs` in `public/map/`: `globe.jpg`, `z00…zNN` (each a 9:16 frame centered on the city, half the width of the one before), `place.geojson`, `manifest.json`. 2.5 to 4s total, usually under the hook line, landing as the city's name is spoken.
+**Default: Google Earth Studio plate.** 2.5 to 4s under the hook line, landing as the city's name is spoken.
+1. In Earth Studio (Chrome, Nam's registered account), start from the "Zoom To" quick start on the city, 1080x1920, 30fps. Keyframe a single move from the globe (~10,000 km altitude) to the city, ending **top-down (tilt 0°, heading 0°)** at an altitude that frames the whole city with ~10% margin. Ease in and out; no spin past 90°.
+2. Add 3D track points at the city centroid and at two opposite corners of the city's bounding box. Export the image sequence (JPEG, attribution overlay on) to `public/earth/c1/####.jpg` plus the 3D tracking data (JSON) to `public/earth/c1/track.json`. Save the `.esp` project to `docs/` so it re-renders the same.
+3. Play the sequence with `<Img>` per frame (or a lossless MP4 via `<OffthreadVideo>`). Hold the last frame still while C2 plays (no push).
+4. C2 alignment: project `place.geojson` (Census TIGER, written by `city_zoom.mjs`) into the last frame using the exported track points: fit scale and offset from the two corner points, check the centroid lands within 4px, and check one still before building the rest.
+5. C11 tag: the imagery's own credit line, Google-attribution style (style guide), plus "; U.S. Census boundary".
+
+**Fallback (ads or sponsored posts, no Earth Studio access, city outside Google's coverage): NASA/USGS stack.** Data from `scripts/city_zoom.mjs` in `public/map/`: `globe.jpg`, `z00…zNN` (each a 9:16 frame centered on the city, half the width of the one before), `place.geojson`, `manifest.json`. 2.5 to 4s total, usually under the hook line, landing as the city's name is spoken.
 
 1. **Globe (0 to ~40%).** `<ThreeCanvas>` with a sphere textured by `globe.jpg` on `bg`. Three's default `SphereGeometry` UVs put longitude -90° facing the camera, so face the city with `mesh.rotation.set(lat°, -(lon° + 90°), 0)` in radians (default XYZ order applies the Y turn first). Start with the globe at ~70% of frame width, rotated ~25° west of the city, and turn plus dolly in with `cameraAt3d` until the city region fills the frame. Check one still that the city sits at the center.
 2. **Handoff.** When the globe's visible width matches `levels[0].widthMeters`, cross-fade 6 frames into the flat stack. Only cross-fade in the video.
@@ -35,12 +42,12 @@ Coastal cities: USGS ends in blocky steps over open water. Check the coast in st
 
 ### C2 City lock
 - Project `place.geojson` into the frame: for Web Mercator `(X, Y)`, `px = (X - cx) / w × W + W/2`, `py = (cy - Y) / w × W + H/2`, with `(cx, cy)` from `manifest.center3857` and `w` the current view width. Convert lon/lat to Mercator with `X = R·lon`, `Y = R·ln(tan(π/4 + lat/2))`, R = 6378137.
-- The outline draws as an SVG stroke reveal over 12 frames in `boundary`, 4px, with a soft dark outer stroke so it reads on any imagery. The area outside dims 35% over the same frames.
+- The outline draws as an SVG stroke reveal over 12 frames in `boundary`, 4px, with a soft dark outer stroke so it reads on any imagery. The area outside dims over the same frames: 35% on NASA/USGS, at most 25% on Google imagery (style guide).
 - Pin at the centroid pops in with `snappy`; C8 label with the city name and state on the name's word.
 - Reuse for a neighborhood, corridor or intersection with its own GeoJSON (from the city's GIS portal, logged in sources).
 
 ### C3 Map layer reveal
-- Base: the last C1 level, or a calm flat map built from the same imagery dimmed 40%.
+- Base: the last C1 frame, a top-down Earth Studio still or Google Maps standard view of the area (Google attribution rules apply, dim at most 25%), or on the fallback a USGS level dimmed 40%.
 - Data from the downloaded dataset (GeoJSON or CSV with lat/lon), filtered exactly as `docs/sources.md` says. Points draw in time order over 1.5 to 3s (seeded jitter only for overlapping points), with a running count in C7 style ticking to the verified total on its word.
 - The finding (a cluster, a corridor, a tract) gets a `finding` ring or fill plus a C8 label on its word; everything else stays `context`.
 - Legend only if two layers; otherwise label directly. C11 tag names the dataset and period.

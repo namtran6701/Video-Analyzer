@@ -23,7 +23,7 @@ export const Captions = ({ pages, fontFamily, color = '#fff', backing = 'rgba(20
   return (
     <AbsoluteFill style={{ pointerEvents: 'none' }}>
       <div style={{ position: 'absolute', top, height: h, left: width * 0.11, width: width * 0.78, display: 'flex', alignItems: 'center', justifyContent: 'center', outline: debug ? '3px dashed magenta' : undefined }}>
-        <div style={{ background: backing, borderRadius: 10 * u, padding: `${8 * u}px ${24 * u}px`, fontFamily, fontWeight: 500, fontSize: 46 * u, lineHeight: 1.2, color, textAlign: 'center', textWrap: 'balance' }}>{page.text}</div>
+        <div data-check="caption" style={{ background: backing, borderRadius: 10 * u, padding: `${8 * u}px ${24 * u}px`, fontFamily, fontWeight: 500, fontSize: 46 * u, lineHeight: 1.2, color, textAlign: 'center', textWrap: 'balance' }}>{page.text}</div>
       </div>
     </AbsoluteFill>
   );

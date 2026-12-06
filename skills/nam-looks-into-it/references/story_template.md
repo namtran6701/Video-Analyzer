@@ -19,10 +19,10 @@ Let the finding decide the order; this is the usual shape.
 
 | Beat | Time | Words | Job | Visual |
 |---|---|---|---|---|
-| Hook | 0–5s | ~12 | A specific, verified fact or question about this place. No "hey guys", no channel intro. | C1 globe-to-city zoom lands on the city as the hook ends. |
+| Hook | 0–5s | ~12 | A specific, verified fact or question about this place. No "hey guys", no channel intro. | C1 globe-to-city zoom lands on the city as the hook ends. The claim is on screen too: one or two short `Hook` lines ("Double the pay." / "Almost the same rent."), each on its spoken word, the first by 2s. Captions off for the hook row. |
 | Why it matters | 5–18s | ~28 | Who runs into this and where, in daily-life terms (a commute, a bill, a crossing). | Public photos of the place, C8 place labels, evidence with C11 tags. |
 | What the records show | 18–45s | ~60 | The measure, the comparison and the finding, plus the main limit in plain words. | Record callouts (C6), then the hero visual (C3, C4 or C5) revealing on the finding's word. |
-| Takeaway | 45–60s | ~30 | One thing to watch, ask the city or check, or a question for local viewers. | C12 card, or Nam on camera. |
+| Takeaway | 45–60s | ~30 | Land the finding, then end on a direct question to local viewers about their own experience, tied to the finding, plus "Tell me in the comments." No recap ending, no promise that Nam will follow up or investigate what viewers send. | The city again with the question as plain type, then a hard cut to a short end frame holding the question. |
 
 Total ~130 words. If a beat runs long, take it out of Why it matters, never out of the finding or the limit.
 
@@ -33,7 +33,13 @@ Total ~130 words. If a beat runs long, take it out of Why it matters, never out 
 - The hero visual gets the longest hold in the video (4 to 8s), from the line that sets up the measure through the line that states the finding.
 - The limit gets its own on-screen moment (a C6 callout on the record's footnote or coverage note) so it's visible, not buried in narration.
 - Every line that states a fact sits on a shot carrying that fact's source tag (C11).
+- Narration verbs match the record. If a slide counts "calls", the script says calls, not "police received" or "complaints", unless the record says who received them.
+- Viewer complaints (Reddit, reviews) are color, not evidence: tag them unverified, and when the site blocks automated access, ask Nam for screenshots or links early instead of relying on search snippets.
 
 ## Titles and thumbnail
 
-Three title options in the brief: the city name plus the question or the surprise ("Why does this one Raleigh intersection..."). The thumbnail carries one idea: the satellite frame of the place plus the key number with its unit.
+Three title options in the brief: the city name plus the question or the surprise ("Why does this one Raleigh intersection..."). The thumbnail carries one idea: the hook or key number, over an image people recognize as the city (skyline, landmark) rather than an anonymous aerial.
+
+- Build it during step 6 as a `Thumb` still in `Root.tsx` and overlay it on frame 0 of `Main` (one frame), so platforms that default to the first frame use it as the cover.
+- Keep every key element inside the center 3:4 (y 240 to 1680 at 1080x1920), which profile grids crop to.
+- A CC BY photo's credit goes on the image itself (small, faint, bottom-left) so the post caption can stay short.

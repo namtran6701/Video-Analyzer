@@ -44,7 +44,8 @@ One line per sentence, numbered.
 ## Assets (production)
 | File | Rows | Source URL | Owner | License | Credit line | Status |
 |---|---|---|---|---|---|---|
-| public/map/* | 1 | city_zoom.mjs | NASA, USGS, Census | Public domain | Imagery: NASA, USGS | fetched |
+| public/earth/c1/* | 1 | Google Earth Studio | Google and imagery providers | Google Geo Guidelines, editorial use | Google, <providers> | requested |
+| public/map/place.geojson | 1 | city_zoom.mjs | U.S. Census | Public domain | U.S. Census boundary | fetched |
 
 ## Intake check results (production)
 -

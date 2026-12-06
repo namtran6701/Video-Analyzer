@@ -23,7 +23,8 @@ Underneath all three: clarity without clutter. Never add text to explain what th
 2. Read [foundations.md](foundations.md) for tokens: color roles, type styles, spacing, motion.
 3. Read [patterns.md](patterns.md) for the flows involved: forms, loading, feedback, destructive actions, navigation.
 4. Read [components.md](components.md) for each component you build or use.
-5. Run the checklist below before calling it done.
+5. Read [data.md](data.md) for any chart, KPI tile, data table, or dashboard.
+6. Run the checklist below before calling it done.
 
 **Reviewing UI**
 1. Walk the checklist below, then check the Do/Don't lines in the relevant sections.
@@ -36,6 +37,7 @@ Underneath all three: clarity without clutter. Never add text to explain what th
 | [foundations.md](foundations.md) | Color, typography, layout, whitespace, motion, icons, accessibility, writing, dark mode, materials |
 | [patterns.md](patterns.md) | Feedback, loading, forms, actions, destructive actions, interruptions, navigation, edge states |
 | [components.md](components.md) | Buttons, text fields, dialogs, sheets, toasts, menus, navigation bars, cards, empty states |
+| [data.md](data.md) | Dashboard hierarchy, KPI tiles, chart choice, chart marks, series colors, tables, number formatting, data states |
 
 ## AI slop tells
 
@@ -45,6 +47,7 @@ Patterns that make a design read as AI-generated. Each rule lives in the section
 - **Copy:** the words "quiet" and "real"; two-word sentences; little dots between words; made-up stats ([writing](foundations.md#writing), [emphasis](foundations.md#key-phrase-emphasis)).
 - **Layout:** everything in a card; three icon cards in a row; colored left borders ([layout](foundations.md#layout-and-spacing), [cards](components.md#cards)).
 - **Surface:** cream backgrounds; blurry glows behind the hero; dithering ([backgrounds](foundations.md#backgrounds)).
+- **Data:** gauges and donut KPIs; a colored delta pill on every tile; titles that name the dataset instead of the takeaway; legends where direct labels fit; status colors used as series colors ([data](data.md)).
 - **Icons and motion:** sparkle icons; arrows on every button; pulsing green dots; sections fading in on scroll ([icons](foundations.md#icons), [buttons](components.md#buttons), [motion](foundations.md#motion)).
 
 ## Checklist
@@ -63,5 +66,6 @@ Patterns that make a design read as AI-generated. Each rule lives in the section
 - No horizontal scroll at phone width.
 - No copy the UI already communicates; extra context lives in tooltips.
 - No colored accent stripes (thick left or top borders) on cards, banners, or tiles. For segment or persona identity, tint the whole card (soft color wash plus same-hue hairline border).
+- Dashboards: the key number is top-left and largest, every KPI has context (vs period or target), chart titles state the takeaway, numbers are right-aligned with tabular figures.
 - None of the [AI slop tells](#ai-slop-tells).
 - No empty areas without a purpose; whitespace separates, frames, or aids reading. Side-by-side boxes balance in height.
