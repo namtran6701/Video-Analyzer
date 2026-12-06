@@ -37,7 +37,7 @@ Underneath all three: clarity without clutter. Never add text to explain what th
 | [foundations.md](foundations.md) | Color, typography, layout, whitespace, motion, icons, accessibility, writing, dark mode, materials |
 | [patterns.md](patterns.md) | Feedback, loading, forms, actions, destructive actions, interruptions, navigation, edge states |
 | [components.md](components.md) | Buttons, text fields, dialogs, sheets, toasts, menus, navigation bars, cards, empty states |
-| [data.md](data.md) | Dashboard hierarchy, KPI tiles, chart choice, chart marks, series colors, tables, number formatting, data states |
+| [data.md](data.md) | Dashboard hierarchy, KPI tiles, chart choice, annotations, chart marks, series colors, tables, number formatting, data states, charts in video |
 
 ## AI slop tells
 

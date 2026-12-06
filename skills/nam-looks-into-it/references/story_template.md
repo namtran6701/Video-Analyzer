@@ -1,6 +1,6 @@
 # Story Template
 
-One city, one verified finding, four beats, ~60 seconds. The script comes from city-investigations; this file is for checking it and laying it against the clock. Budgets assume Nam's conversational pace, ~130 wpm (about 2.2 words per second).
+One city, one verified finding, five beats, ~60 seconds. The script comes from city-investigations; this file is for checking it and laying it against the clock. Budgets assume the brisk channel pace, ~175 wpm (about 2.9 words per second).
 
 ## Intake checks
 
@@ -10,8 +10,9 @@ Run these before the production sheet. Report each failure to Nam with the exact
 2. **Calculated figures show their inputs.** A rate, share or change in the script needs its input values and calculation in the sources list, so the chart or on-screen number can be rebuilt from them.
 3. **Open claims stay out of the hook and the takeaway.** Anything the brief labels open or unverified can appear only as an open question, never as the factual hook or the conclusion.
 4. **The visual spec is complete.** The brief names the hero visual (map, chart or before-and-after), what it shows, its place, period and units, and the word that reveals the finding.
-5. **Length fits.** 120 to 145 words. Over 150, ask Nam which line to cut; don't trim facts yourself.
+5. **Length fits.** 160 to 180 words. Over 185, ask Nam which line to cut; don't trim facts yourself.
 6. **The takeaway pays off the hook.** Reread the first line after the last.
+7. **The response is sourced.** Every claim about what the government did or didn't do (a vote, a budget line, a missed deadline, a program's results) has its own source row.
 
 ## Beats
 
@@ -19,18 +20,19 @@ Let the finding decide the order; this is the usual shape.
 
 | Beat | Time | Words | Job | Visual |
 |---|---|---|---|---|
-| Hook | 0–5s | ~12 | A specific, verified fact or question about this place. No "hey guys", no channel intro. | C1 globe-to-city zoom lands on the city as the hook ends. The claim is on screen too: one or two short `Hook` lines ("Double the pay." / "Almost the same rent."), each on its spoken word, the first by 2s. Captions off for the hook row. |
-| Why it matters | 5–18s | ~28 | Who runs into this and where, in daily-life terms (a commute, a bill, a crossing). | Public photos of the place, C8 place labels, evidence with C11 tags. |
-| What the records show | 18–45s | ~60 | The measure, the comparison and the finding, plus the main limit in plain words. | Record callouts (C6), then the hero visual (C3, C4 or C5) revealing on the finding's word. |
-| Takeaway | 45–60s | ~30 | Land the finding, then end on a direct question to local viewers about their own experience, tied to the finding, plus "Tell me in the comments." No recap ending, no promise that Nam will follow up or investigate what viewers send. | The city again with the question as plain type, then a hard cut to a short end frame holding the question. |
+| Hook | 0–4s | ~12 | A specific, verified fact or question about this place, ideally with the irony already in it. No "hey guys", no channel intro. | C1 globe-to-city zoom lands on the city as the hook ends. The claim is on screen too: one or two short `Hook` lines ("Double the pay." / "Almost the same rent."), each on its spoken word, the first by 2s. Captions off for the hook row. |
+| Why it matters | 4–13s | ~26 | Who runs into this and where, in daily-life terms (a commute, a bill, a crossing), in one breath. | Public photos of the place, C8 place labels, evidence with C11 tags. |
+| What the records show | 13–36s | ~67 | The measure, the comparison and the finding, plus the main limit in plain words. | Record callouts (C6), then the hero visual (C3, C4 or C5) revealing on the finding's word. |
+| The response | 36–50s | ~40 | What the government did about it, judged by the records: what it promised, spent, voted or built, and what came of it. Wrong moves shown plainly; anything that helped gets one line. | Record callouts (C6) on the vote, budget line or report, C15 snap on the damning number, one C16 gag at most. |
+| Takeaway | 50–60s | ~25 | Land the finding, then end on a direct question to local viewers about their own experience, tied to the finding, plus "Tell me in the comments." No recap ending, no promise that Nam will follow up or investigate what viewers send. | The city again with the question as plain type, then a hard cut to a short end frame holding the question. |
 
-Total ~130 words. If a beat runs long, take it out of Why it matters, never out of the finding or the limit.
+Total ~170 words. If a beat runs long, take it out of Why it matters, never out of the finding, the response or the limit.
 
 ## Laying the script against the visuals
 
 - One spoken line per production-sheet row. Split a line into two rows if it needs two base visuals.
 - The stressed word (usually the number or the place at the end of the sentence) is where the cut or reveal lands.
-- The hero visual gets the longest hold in the video (4 to 8s), from the line that sets up the measure through the line that states the finding.
+- The hero visual gets the longest hold in the video (3 to 6s), from the line that sets up the measure through the line that states the finding.
 - The limit gets its own on-screen moment (a C6 callout on the record's footnote or coverage note) so it's visible, not buried in narration.
 - Every line that states a fact sits on a shot carrying that fact's source tag (C11).
 - Narration verbs match the record. If a slide counts "calls", the script says calls, not "police received" or "complaints", unless the record says who received them.

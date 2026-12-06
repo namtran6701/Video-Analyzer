@@ -11,10 +11,19 @@ Vertical, local, evidence-first. The viewer should finish knowing where this is,
 
 ## Pace
 
-- Conversational narrator pace, ~130 wpm. Don't speed up the audio.
-- Base visual changes every 3–5s; an overlay (label, box, arrow, number) lands every 2–3s on top. Slower than a meme edit, never static.
-- The hero visual holds 4–8s while the finding lands. Record screenshots hold as long as the viewer needs to read the highlighted part.
-- Cut on the stressed word (the number, the place, the agency). No frame sits unchanged for more than ~4s unless the viewer is reading.
+- Brisk narrator pace, ~175 wpm, from the script and the voice prompt. Don't speed up the audio file.
+- Base visual changes every 1.5–2.5s; an overlay, C15 snap or C16 gag lands in between. Dense, never cluttered: one thing to look at per moment.
+- The hero visual holds 3–6s while the finding lands. Record screenshots hold just long enough to read the highlighted part.
+- Cut on the stressed word (the number, the place, the agency). No frame sits unchanged for more than ~2.5s outside the hero hold.
+
+## Tone
+
+Borrowed from Fireship-style explainers: speed, deadpan delivery and visual punchlines. Not the code editor or dark-theme look.
+- **No intro.** The first sentence is the hook. No "hey guys", no channel name.
+- **Deadpan asides.** State the fact straight, then let a dry half-sentence or a C16 gag land the irony ("The fix? A second committee.").
+- **Skeptical of the response.** Every episode asks what the government actually did about it, and judges that by records: budgets, votes, timelines, outcomes. When it got it wrong, show the receipt plainly. When something actually helped, say so in one line and move on.
+- **Every jab rests on a record.** Mockery targets documented decisions, spending and outcomes. No claims of motive, corruption or intent the records don't show. Named officials get criticized for documented actions only.
+- **Punch up.** Agencies, councils and decisions are fair game. Residents, victims and people complaining never are.
 
 ## Layouts
 
@@ -67,8 +76,9 @@ Every shot built from a source carries one: records, dashboards, maps, data laye
 - Hard cut on the word is the default.
 - The C1 zoom is continuous: one Earth Studio camera move, or on the fallback a globe-to-flat handoff that is the only cross-fade in the video (6 frames).
 - Before-and-after uses a wipe (C5). No other wipes, no whip pans, no glitch.
+- C15 snap punch-ins and C16 gag cutaways are hard cuts or 4–6 frame snaps, never fades.
 - Overlays pop in with a small overshoot via motion-studio's `snappy` preset; nothing animates out, everything leaves on the next cut.
-- **Locked camera.** Screenshots, records, line crops, photos and aerials sit still for their whole shot. No push, no drift, no scroll, no Ken Burns, and no motion-studio `drift()` on holds; this overrides motion-studio's "holds never sit dead still" rule. Every per-frame scale or sub-pixel move on text and fine detail reads as shake on a phone. The frame changes by cutting on the stressed word and by overlays (highlight, box, label, number) landing on top. To show a different part of the same record, hard-cut to a new framing. The only camera moves in an episode are the C1 zoom and, when used, the C14 tilt; both ease in and out and never move during a hold.
+- **Locked camera.** Screenshots, records, line crops, photos and aerials sit still for their whole shot. No push, no drift, no scroll, no Ken Burns, and no motion-studio `drift()` on holds; this overrides motion-studio's "holds never sit dead still" rule. Every per-frame scale or sub-pixel move on text and fine detail reads as shake on a phone. The frame changes by cutting on the stressed word and by overlays (highlight, box, label, number) landing on top. To show a different part of the same record, hard-cut to a new framing. The only camera moves in an episode are the C1 zoom, the C14 tilt and C15 snaps; none of them move during a hold.
 - Keep transforms on whole pixels: round positions, and scale images once to their final size rather than animating `scale` on them.
 
 ## Asset rules
@@ -81,6 +91,7 @@ In priority order. Log every file in `docs/assets.md` with source URL, owner, li
 4. **Open-licensed images.** Wikimedia Commons and similar with a public-domain or CC license. CC BY / BY-SA need the exact credit line on screen in the source tag.
 5. **Getty.** Through motion-studio's `references/stock.md` and the `getty-images` notes. Editorial images of real local places and events suit news and commentary; creative images suit generic b-roll. Nam decides and confirms each license.
 6. **Generated images (genmedia-assets).** Last resort, for abstract or generic illustration only (a generic commute, a concept). Never a real place, person, event, document or satellite view, never presented as evidence, always tagged "Illustration".
+7. **Gag cutaways (C16).** Memes, reaction images and short movie or TV clips used as commentary punchlines, never as evidence. Keep each under 1.5s, mute or replace any music in the clip, and log its origin in `docs/assets.md`.
 
 Real photos, records and satellite imagery are never generatively expanded, filled or upscaled; reframe with a blurred backing, a crop or a split (`toolchain.md`, Studio tools).
 
@@ -98,7 +109,7 @@ Google Earth, Earth Studio and Google Maps are the default for the C1 zoom, aeri
 
 - The narrator voice on top, clean and consistent. Light noise cleanup only if needed.
 - A quiet, steady bed (Lyria per genmedia-assets, or a licensed track) ducked well under the voice.
-- SFX sparingly: a soft whoosh on the zoom, a light tick on labels and the finding reveal. Nothing comedic.
+- SFX: a whoosh on the zoom and C15 snaps, a light tick on labels and the finding reveal, and a comedic sting (record scratch, buzzer, sad horn) on a C16 gag when it earns it. One sting every 15s at most.
 - Loudness about -14 LUFS per motion-studio.
 
 ## Design principles (nam-design-principle)
@@ -130,9 +141,10 @@ Nam's design system applies to every frame. Read `~/.claude/skills/nam-design-pr
 - Put a small bottom-left source tag on every sourced shot.
 - Show the limit on screen, not just in narration.
 - Keep one hero visual and give it time.
+- Show what the government did about it, with its source tag.
 
 **Don't**
-- Don't use memes, reaction images or comedic stings.
+- Don't let a gag carry a fact, or aim one at residents.
 - Don't show a number without place, period and units.
 - Don't use generated images for anything real.
 - Don't crowd the frame: one label set per shot, and labels go on the thing they name.

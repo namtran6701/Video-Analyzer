@@ -48,6 +48,19 @@ Pick by the relationship you're showing, not by variety.
 - Label series at the end of the line instead of a legend. Use a legend only when direct labels collide.
 - Show the target or benchmark as a thin reference line with a label, not a second series.
 
+## Annotations
+
+- One to three per chart. More than that and none of them reads as the point.
+- Text is Caption, sentence case, 2 to 6 words ("Price cut, Mar 4"). The highlighted annotation may use `label`; the rest stay `secondary-label`.
+- Place the text in empty space next to the mark, 8px away, never over data. Keep every label horizontal.
+- Use a leader line only when the text can't sit next to its mark: 1px `separator`, straight or one elbow, ending 4px short of the mark. No arrowheads.
+- An event on a time axis gets a thin vertical rule (1px dashed `separator`) running full plot height, labeled at the top.
+- A range (a promo period, a recession) gets a shaded band in `chart-muted` at 8–12% opacity behind the data, labeled at the top left.
+- A highlighted point is a 6px dot in the series color with a 2px `surface` ring; the value label sits above it in the series color.
+- Annotations never repeat the title. The title says what happened; the annotation says when or why.
+
+❌ Don't: callout boxes, arrows, rotated text, or labeling every peak.
+
 ## Chart marks
 
 - Bar charts start at zero. Line charts may start elsewhere when the change is the point, and say so in the axis.
@@ -107,3 +120,18 @@ Status colors (`success`, `destructive`, `warning`, `info`) mean status only. Ch
 
 - Charts draw in once on load (600–900ms), and animate between states when filters change so people track what moved.
 - No looping, counting-up numbers, or animation on scroll. Reduced motion shows the final chart.
+
+## Charts in video
+
+Same rules as above, adapted to a timeline the viewer can't pause or hover. Video projects with their own shot spec (for example nam-looks-into-it's C4) follow that spec first.
+
+- One chart, one finding. If the narration makes two points, cut to a second chart.
+- No tooltips exist, so every value the narration names is labeled on the chart. Label nothing it doesn't name, except the axis.
+- Build order: frame and axes, then context series or bars, then the finding last. The finding lands on the frame its key word is spoken, not before.
+- Timing at 30fps: axes 8 frames; each context element 6–10 frames with a 3–4 frame stagger; the finding 12–18 frames, ease out, no overshoot.
+- Hold the finished chart at least 2s after the finding lands, and 4–8s total on screen. The viewer needs reading time for the title before anything moves.
+- Annotations appear on their spoken word, after the finding, never with it.
+- Bars grow from the baseline; lines draw left to right. Don't fly, spin, or bounce elements in, and keep the camera locked while the chart builds.
+- Size for the smallest screen it plays on: on a 1080px-wide vertical frame, axis text at least 28px, value labels at least 36px, title at least 56px. Keep everything inside the platform safe zone.
+- Show at most 8 bars or 3 lines. Round values to what is spoken ("about 40%" on screen reads 40%, not 39.7%).
+- Values that count up must stop exactly on the verified number, on its word. Otherwise no count-ups (Motion rule above).

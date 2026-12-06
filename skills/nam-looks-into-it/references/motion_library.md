@@ -1,6 +1,6 @@
 # Motion Library
 
-Reusable moves, each a Remotion component built once per project. Frame counts at 30fps. Everything keys to a spoken word: `wordStart(i)` from `docs/vo_words.json` (see `toolchain.md`), so a move's frame 0 is the start of its word. Overlay pops use motion-studio's `motion.ts` `snappy` preset. The camera is locked on every shot (style guide, Locked camera); only C1 and C14 move it, with the `cubic` ease (no overshoot). Labels and cards come from motion-studio's `kit.tsx` primitives where they fit. Nothing animates out.
+Reusable moves, each a Remotion component built once per project. Frame counts at 30fps. Everything keys to a spoken word: `wordStart(i)` from `docs/vo_words.json` (see `toolchain.md`), so a move's frame 0 is the start of its word. Overlay pops use motion-studio's `motion.ts` `snappy` preset. The camera is locked on every shot (style guide, Locked camera); only C1, C14 and C15 move it, with the `cubic` ease (no overshoot). Labels and cards come from motion-studio's `kit.tsx` primitives where they fit. Nothing animates out.
 
 | # | Move | Used in |
 |---|---|---|
@@ -18,6 +18,8 @@ Reusable moves, each a Remotion component built once per project. Frame counts a
 | C12 | Takeaway card | Takeaway |
 | C13 | Illustration tag | Every generated image |
 | C14 | Terrain tilt | Flooding, drainage, hills, anything where elevation is the point |
+| C15 | Snap punch-in | The damning number or line on a record |
+| C16 | Gag cutaway | Punchline after an ironic fact or a botched response |
 
 ## Specs
 
@@ -94,3 +96,12 @@ Coastal cities: USGS ends in blocky steps over open water. Check the coast in st
 - The first frame matches the last zoom frame top-down, then the camera tilts to ~55° once (cubic ease) and holds still; no drift. Hard cut in: no fade, the framing does the match.
 - Sourced layers drape on the terrain: FEMA flood zones, a creek, a project site. A water plane only at a sourced elevation (FEMA base flood elevation, a NOAA gauge record), labeled with its value and source.
 - Exaggeration shown on screen in a C8 label ("Elevation ×3"). C11 tag: "Source: USGS 3DEP elevation, USGS imagery", plus any draped layer's source.
+
+### C15 Snap punch-in
+- On the stressed word, snap from the current framing to a tighter one on the key number or line over 4–6 frames (`cubic`, no overshoot), then hold still. Or hard-cut to the tighter framing. Scale the image once to the final size and animate a crop window, so text doesn't shimmer.
+- At most once per shot. The C11 tag stays put and unscaled.
+
+### C16 Gag cutaway
+- A meme, reaction image or movie/TV clip, full frame or a hard-cut insert over the record, 0.5–1.5s, on the beat right after the line it reacts to. Optional comedic sting (style guide, Audio).
+- It reacts to a sourced fact already on screen; it never states a fact itself. Aim it at the decision or the agency, never at residents.
+- Different gag every time, two or three per episode. A short caption only if the gag needs it. Clip music muted. Origin logged in `docs/assets.md`; no C11 tag on screen.

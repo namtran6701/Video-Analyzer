@@ -3,7 +3,7 @@ export const FPS = 30;
 export const WIDTH = 1080;
 export const HEIGHT = 1920;
 
-export const WPM = 130;
+export const WPM = 175;
 export const wordsToSeconds = (words: number) => (words * 60) / WPM;
 
 export const color = {
