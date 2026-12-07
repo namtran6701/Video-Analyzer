@@ -37,7 +37,7 @@ Underneath all three: clarity without clutter. Never add text to explain what th
 | [foundations.md](foundations.md) | Color, typography, layout, whitespace, motion, icons, accessibility, writing, dark mode, materials |
 | [patterns.md](patterns.md) | Feedback, loading, forms, actions, destructive actions, interruptions, navigation, edge states |
 | [components.md](components.md) | Buttons, text fields, dialogs, sheets, toasts, menus, navigation bars, cards, empty states |
-| [data.md](data.md) | Dashboard hierarchy, KPI tiles, chart choice, annotations, chart marks, series colors, tables, number formatting, data states, charts in video |
+| [data.md](data.md) | Dashboard hierarchy, KPI tiles, chart choice, annotations, chart marks, honesty check, series colors, accessibility, tables, number formatting, uncertainty and sample size, data states, charts in video |
 
 ## AI slop tells
 
@@ -67,5 +67,6 @@ Patterns that make a design read as AI-generated. Each rule lives in the section
 - No copy the UI already communicates; extra context lives in tooltips.
 - No colored accent stripes (thick left or top borders) on cards, banners, or tiles. For segment or persona identity, tint the whole card (soft color wash plus same-hue hairline border).
 - Dashboards: the key number is top-left and largest, every KPI has context (vs period or target), chart titles state the takeaway, numbers are right-aligned with tabular figures.
+- Charts: base size shown, source line present, palette tested for color blindness, text alternative states the takeaway.
 - None of the [AI slop tells](#ai-slop-tells).
 - No empty areas without a purpose; whitespace separates, frames, or aids reading. Side-by-side boxes balance in height.

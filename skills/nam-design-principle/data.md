@@ -34,11 +34,15 @@ Pick by the relationship you're showing, not by variety.
 | Distribution | Histogram, box or dot plot | Averages alone |
 | Relationship | Scatter, with the trend line if it matters | Dual-axis lines |
 | Gap or deviation | Diverging bar, dumbbell | Two side-by-side charts |
+| Survey scale (Likert) | 100% stacked bar, neutral in the middle; Top-2-Box as one sorted bar when only agreement matters | Separate bars per answer option |
+| Values by place | Choropleth of normalized values; sorted bar when geography isn't the point | Raw counts on a map, bubble maps for rates |
 | Exact values | Table | A chart with every value labeled |
 
 - Bars, lines, and sparklines cover almost everything. No pies, donuts, gauges, 3D, or radar charts.
 - Horizontal bars when labels are long or there are more than about 7 categories.
 - Small multiples beat one chart with more than 4 series.
+- Likert: one style per deck, the same answer order and colors on every question, and the base shown.
+- Maps: normalized values only (per capita, share, rate), 5–7 classed steps, and a visible legend.
 
 ## Telling the story on the chart
 
@@ -70,6 +74,14 @@ Pick by the relationship you're showing, not by variety.
 - Tooltips on hover and focus show the exact value, unit, and period. The chart must still make sense without them.
 - Sort categories by value unless the order is inherent (time, age bands, steps).
 
+## Honesty check
+
+- Pick the date range for the question, not for the trend. If a longer range changes the story, show it.
+- Use per capita, percent, or indexed values when groups differ in size. Raw counts only when the total itself is the point.
+- Ink matches value: no area or bubble scaling for one-dimensional data, no cropped bar baselines.
+- Every chart has a source line: "Source: [org], [dataset], [period]".
+- Normalized or indexed data says so in the subtitle ("Index, Jan 2025 = 100").
+
 ## Series colors
 
 Status colors (`success`, `destructive`, `warning`, `info`) mean status only. Charts get their own tokens, used in this order.
@@ -91,6 +103,14 @@ Status colors (`success`, `destructive`, `warning`, `info`) mean status only. Ch
 - Brand colors replace these values, never the roles or the rules.
 - Never rely on color alone: pair it with direct labels, position, or pattern.
 
+## Accessibility
+
+- Test the palette under red-green and blue-yellow color-blindness simulation. Adjacent series stay distinct or get direct labels.
+- When brand colors fail that test, fall back to the Okabe-Ito palette.
+- Every chart has a text alternative that states the takeaway and key values. Dashboards offer "view as table".
+- Data points and legends are reachable by keyboard and show the same content as the hover tooltip.
+- Non-text marks (lines, bars, focus rings) reach 3:1 against their background (WCAG 1.4.11).
+
 ## Tables
 
 - Right-align numbers, left-align text, and align headers with their column. Use `font-variant-numeric: tabular-nums`.
@@ -107,6 +127,14 @@ Status colors (`success`, `destructive`, `warning`, `info`) mean status only. Ch
 - Percent change vs percentage-point change: say which ("▲ 3 pts" for a rate going from 40% to 43%).
 - Dates in one format per view, with the period always visible ("Nov 1–30, 2026").
 - Every number is real and sourced. Placeholder data is labeled as placeholder.
+
+## Uncertainty and sample size
+
+- Survey and sample-based charts show the base ("n=412") in the subtitle or footnote.
+- Bases under 50 get a "small base" marker. Under 30, don't chart the cut; footnote it.
+- Values within the margin of error are "about the same", never "higher". Show error bars when the gap is the point.
+- Ranges and error bars are thin and `chart-muted`, behind the point estimate.
+- Forecasts and projections are dashed with a shaded range, never solid.
 
 ## States
 
