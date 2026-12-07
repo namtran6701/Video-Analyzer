@@ -1,29 +1,33 @@
 # Foundations
 
-The tokens every pattern and component is built from. Default values below are Nam's neutral house style; a project brand replaces the values, never the roles.
+The tokens every pattern and component is built from. Default values follow Apple's own apps (HIG, 2025 values); a project brand replaces the values, never the roles. When something isn't covered here, do what Apple's apps do (Health, Fitness, Stocks, Weather, Settings), while keeping WCAG contrast.
 
 ## Color
 
-Name colors by role, never by value. Components reference roles only, so theming and dark mode change tokens, not code. The palette is black, white, and neutral grays; color is reserved for meaning.
+Name colors by role, never by value. Components reference roles only, so theming and dark mode change tokens, not code. The palette is Apple's: black, white, and system grays, one blue accent for interaction, and color otherwise reserved for meaning.
 
 | Role | Light | Dark | Use |
 |---|---|---|---|
-| `label` | #1d1d1d | #f5f5f5 | Primary text, primary actions |
-| `secondary-label` | #6e6e6e | #a1a1a1 | Supporting text, metadata |
-| `separator` | #dedede | #333333 | Dividers, borders |
-| `fill` | #f1f1f1 | #262626 | Selected and pressed backgrounds, chips |
-| `surface` | #ffffff | #171717 | Cards, dialogs, panels |
-| `canvas` | #f5f5f5 | #0a0a0a | Page background |
-| `destructive` | #d92d20 | #f97066 | Delete, irreversible actions, errors |
-| `success` | #16a34a | #4ade80 | Confirmation |
-| `warning` | #b45309 | #fbbf24 | Caution |
-| `info` | #2563eb | #60a5fa | Neutral notices, links when needed |
+| `label` | #000000 | #ffffff | Primary text |
+| `secondary-label` | #6c6c70 | #aeaeb2 | Supporting text, metadata |
+| `separator` | #d1d1d6 | #3a3a3c | Dividers, borders |
+| `fill` | #e5e5ea | #2c2c2e | Selected and pressed backgrounds, chips |
+| `surface` | #ffffff | #1c1c1e | Cards, grouped lists, dialogs, panels |
+| `canvas` | #f2f2f7 | #000000 | Page background |
+| `accent` | #1e6ef4 | #1e6ef4 | Primary buttons, links, selected controls, focus rings |
+| `on-accent` | #ffffff | #ffffff | Text and icons on `accent` |
+| `destructive` | #e9152d | #ff4245 | Delete, irreversible actions, errors |
+| `success` | #008932 | #30d158 | Confirmation |
+| `warning` | #c55300 | #ff9230 | Caution |
+| `info` | #1e6ef4 | #0091ff | Neutral notices, links on dark |
 
+- Values are Apple system colors and grays. Where Apple's default color fails 4.5:1 for text (its blue, red, green and orange do on white), the light value is Apple's increased-contrast variant.
+- `accent` is the app's one tint, as in Apple's apps: the background of the primary button, links, the selected tab or toggle, and focus rings. It never decorates, and it never replaces a status color.
 - Use a status color only for that status, always paired with text or an icon. Apps get these tokens, and Tailwind classes like `text-label` and `bg-surface`, by installing the `nam-theme` registry item.
 - Verify contrast for every text and background pair in the modes you build (light by default).
 
-✅ Do: `color: var(--secondary-label)`.
-❌ Don't: hardcode hex in components, or use destructive red for emphasis.
+✅ Do: `color: var(--secondary-label)`; a blue Done button and gray secondary buttons.
+❌ Don't: hardcode hex in components, use destructive red for emphasis, or fill several buttons in one view with `accent`.
 
 ## Dark mode
 
@@ -31,22 +35,23 @@ Build light mode only. Do not build dark mode, a theme toggle, or `prefers-color
 
 Dark mode is its own palette, not an inversion.
 
-- Show elevation with lighter surfaces, not shadows.
-- Use #f5f5f5 for text instead of pure white, and slightly desaturated status colors.
+- Black canvas, #1c1c1e surfaces, and lighter grays for raised layers, as in Apple's apps. Show elevation with lighter surfaces, not shadows.
+- Status and chart colors switch to Apple's brighter dark variants.
 - Respect `prefers-color-scheme` and offer a manual override.
 
-❌ Don't: put long text on a pure #000000 background.
+❌ Don't: put long text straight on the black canvas; it sits on `surface`.
 
 ## Materials
 
-Use translucent blur only for chrome that floats over content, like sticky headers, floating controls, and sheets, so people keep a sense of what is underneath.
+Apple's Liquid Glass: translucent glass is the layer of controls and navigation that floats over content (tab bars, toolbars, sticky headers, floating buttons, sheets). Content itself is never glass.
 
+- Glass takes its color from what's behind it. Tint only the primary action with `accent`; leave the rest neutral.
 - Keep at least 85% surface behind text so it still passes contrast.
-- Never use translucency behind long text or on content itself.
+- Never put glass on content, behind long text, or on top of other glass.
 - Under `prefers-reduced-transparency`, replace the material with the solid surface color.
 
-✅ Do: a sticky header with `color-mix(in srgb, var(--surface) 85%, transparent)` and a backdrop blur.
-❌ Don't: stack translucent layers, or blur behind body text.
+✅ Do: a floating tab bar with `color-mix(in srgb, var(--surface) 85%, transparent)`, a backdrop blur, and a hairline `separator` edge.
+❌ Don't: glass cards, glass behind body text, or every toolbar button tinted blue.
 
 ## Backgrounds
 
@@ -62,21 +67,24 @@ Flat canvas and surface colors stay the default because they never compete with 
 
 ## Typography
 
-Font stack: `-apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif`. No trendy display serifs (Instrument Serif and its look-alikes) unless the brand requires them. Use named styles, never ad hoc sizes. Set sizes in rem so text follows the browser font-size setting; values below are px at the 16px default.
+Font stack: `-apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif`, which renders San Francisco on Apple devices. Sizes and leading follow Apple's Dynamic Type scale (iOS points as px); Display is the one web-only addition. No trendy display serifs (Instrument Serif and its look-alikes) unless the brand requires them. Use named styles, never ad hoc sizes. Set sizes in rem so text follows the browser font-size setting; values below are px at the 16px default.
 
 | Style | Size / line height | Weight | Use |
 |---|---|---|---|
-| Display | clamp(40px, 6vw, 64px) / 1.05 | 650 | Hero headline, once per page |
-| Title 1 | 32px / 1.2 | 600 | Page or section title |
-| Title 2 | 24px / 1.25 | 600 | Subsection, dialog title |
-| Headline | 17px / 1.4 | 600 | Card title, list group header |
-| Body | 16px / 1.6 | 400 | Running text (17–18px for long reads) |
-| Callout | 15px / 1.5 | 400 | Callouts, emphasized supporting text |
-| Subhead | 14px / 1.4 | 500 | Buttons, controls, tabs |
-| Footnote | 13px / 1.4 | 400 | Metadata, helper text |
-| Caption | 12px / 1.35 | 500 | Labels, chips, timestamps |
+| Display | clamp(40px, 6vw, 64px) / 1.05 | 700 | Hero headline on marketing pages, once per page |
+| Large Title | 34px / 41px | 700 | Page title in apps and dashboards |
+| Title 1 | 28px / 34px | 600 | Section title |
+| Title 2 | 22px / 28px | 600 | Subsection, dialog title |
+| Title 3 | 20px / 25px | 600 | Group title, chart title |
+| Headline | 17px / 22px | 600 | Card title, list group header, emphasized body |
+| Body | 17px / 22px | 400 | UI text; long reads use 17–18px / 1.6 |
+| Callout | 16px / 21px | 400 | Callouts, emphasized supporting text |
+| Subhead | 15px / 20px | 500 | Buttons, controls, tabs |
+| Footnote | 13px / 18px | 400 | Metadata, helper text |
+| Caption | 12px / 16px | 500 | Labels, chips, timestamps, axis text |
+| Caption 2 | 11px / 13px | 500 | Dense secondary labels only |
 
-- Keep weights between 400 and 650. Hierarchy comes from size and weight, not color alone.
+- Keep weights between 400 and 700; 700 only for Display and Large Title. Hierarchy comes from size and weight, not color alone.
 - Sentence case everywhere. Let text wrap; never truncate content people need.
 - The headline opens the section. No eyebrow labels above titles by default (one per page at most, and only when it adds information), and no pills or badges stacked above the headline.
 - Don't number sections ("01", "02") unless the content is a real sequence of steps.
@@ -140,6 +148,8 @@ Tooling, one per element, never two animating the same one:
 ## Icons
 
 - One icon family with consistent stroke. 16px in controls, 20–24px in navigation.
+- On the web, use Lucide (`lucide-react`): its thin, even stroke is the closest match to SF Symbols. SF Symbols are licensed for Apple-platform apps; check its terms before using it anywhere else.
+- Icons take the color of the text beside them; `accent` only on interactive or selected icons.
 - Pair icons with labels unless the meaning is universal: close, search, copy, add, delete, settings.
 - Icon-only controls need an accessible name and a tooltip. Decorative icons are hidden from assistive technology.
 

@@ -6,7 +6,7 @@ description: Nam's UI design system, structured like Apple's Human Interface Gui
 
 # Nam design principles
 
-A web design system modeled on Apple's Human Interface Guidelines. A project's own design rules or brand system override anything here, including default colors and fonts.
+A web design system modeled on Apple's Human Interface Guidelines and the look of Apple's own apps. When a choice isn't covered here, do what Health, Fitness, Stocks, Weather, or Settings do, while keeping WCAG contrast. A project's own design rules or brand system override anything here, including default colors and fonts.
 
 ## Core principles
 
@@ -36,8 +36,8 @@ Underneath all three: clarity without clutter. Never add text to explain what th
 |---|---|
 | [foundations.md](foundations.md) | Color, typography, layout, whitespace, motion, icons, accessibility, writing, dark mode, materials |
 | [patterns.md](patterns.md) | Feedback, loading, forms, actions, destructive actions, interruptions, navigation, edge states |
-| [components.md](components.md) | Buttons, text fields, dialogs, sheets, toasts, menus, navigation bars, cards, empty states |
-| [data.md](data.md) | Dashboard hierarchy, KPI tiles, chart choice, creative forms and polish, annotations, chart marks, honesty check, series colors, accessibility, tables, number formatting, uncertainty and sample size, render check, data states, charts in video |
+| [components.md](components.md) | Buttons, text fields, dialogs, sheets, toasts, menus, navigation bars, grouped lists, cards, empty states |
+| [data.md](data.md) | Dashboard hierarchy, KPI tiles, chart choice, creative forms and polish, Apple-style chart anatomy, annotations, chart marks, honesty check, series colors, accessibility, tables, number formatting, uncertainty and sample size, render check, data states, charts in video |
 
 ## AI slop tells
 
@@ -60,6 +60,7 @@ Patterns that make a design read as AI-generated. Each rule lives in the section
 - Hero and section copy emphasizes its 1–3 key words, not whole sentences.
 - Any widely recognizable brand or company shows its logo, not text.
 - Colors come from role tokens; status color always pairs with text or an icon.
+- One `accent`-filled primary action per view; everything interactive that's selected or a link uses `accent`.
 - Text uses named type styles in rem, spacing uses the scale.
 - Reduced motion shows the final state.
 - Reduced transparency replaces blur with the solid surface color.
@@ -71,3 +72,9 @@ Patterns that make a design read as AI-generated. Each rule lives in the section
 - Charts were opened in the browser (or rendered as stills, for video) and screenshotted at desktop and phone width: the takeaway reads in five seconds, no labels collide or clip, and values match the source.
 - None of the [AI slop tells](#ai-slop-tells).
 - No empty areas without a purpose; whitespace separates, frames, or aids reading. Side-by-side boxes balance in height.
+
+## Apple references
+
+- HIG: [Color](https://developer.apple.com/design/human-interface-guidelines/color), [Typography](https://developer.apple.com/design/human-interface-guidelines/typography), [Materials](https://developer.apple.com/design/human-interface-guidelines/materials), [Charts](https://developer.apple.com/design/human-interface-guidelines/charts), [Charting data](https://developer.apple.com/design/human-interface-guidelines/charting-data)
+- WWDC22: [Design an effective chart](https://developer.apple.com/videos/play/wwdc2022/110340/), [Design app experiences with charts](https://developer.apple.com/videos/play/wwdc2022/110342/)
+- [Apple Design Resources](https://developer.apple.com/design/resources/) for exact color values and UI kits.

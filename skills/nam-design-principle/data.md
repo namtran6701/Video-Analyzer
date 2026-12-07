@@ -17,7 +17,7 @@ Charts, KPI tiles, tables, and dashboards. Builds on [foundations.md](foundation
 - A number never stands alone. Pair it with its context: change vs the previous period, vs target, or a sparkline of the trend.
 - Show the change as an arrow plus a signed value ("▲ 12% vs last month"). Color it `success` or `destructive` only when up or down is clearly good or bad; otherwise keep it `secondary-label`.
 - The label sits above the number in Footnote, front-loaded ("Revenue, this month"). Definitions go in a tooltip on the label.
-- Value uses Title 1 or Display with `tabular-nums`. Keep tiles in a row the same height.
+- Value uses Large Title (or Display for a single hero number) with `tabular-nums`. Keep tiles in a row the same height.
 
 ✅ Do: "Returns rate **4.2%** ▼ 0.8 pts vs Q2".
 ❌ Don't: a gauge or donut for a single percentage, or a colored delta pill on every tile.
@@ -94,6 +94,17 @@ A default chart is the failure mode. Ask what would make the finding felt, not j
 - Label series at the end of the line instead of a legend. Use a legend only when direct labels collide.
 - Show the target or benchmark as a thin reference line with a label, not a second series.
 
+## Apple-style chart anatomy
+
+Model interactive charts on Health, Fitness, Stocks, and Screen Time.
+
+- **Summary header above the plot:** label in Footnote `secondary-label` ("Daily average"), the value in Large Title with its unit smaller in `secondary-label` ("7,432 steps"), and the range in Footnote ("Nov 1–7, 2026"). The header replaces a chart title on dashboards; the takeaway goes in the header label or a line below.
+- **Scrubbing:** the whole plot area is the hit target. Dragging or hovering shows a thin vertical rule at the nearest value and swaps the header to that value and date. Leaving restores the summary.
+- **Average and target:** a 1px dashed rule in `secondary-label` with a short label at its end ("Avg"), not a second series.
+- **Time range control:** a segmented control above the header (D, W, M, 6M, Y) when the range is the main way people explore.
+- **Highlighted bar:** the selected or current bar in the series color, the others in the same hue at about 30% opacity.
+- **Screen readers:** each chart has a title and a short summary of its trend and extremes, and each mark (or group) has an accessible label with value, unit, and period.
+
 ## Annotations
 
 - One to three per chart. More than that and none of them reads as the point.
@@ -111,8 +122,9 @@ A default chart is the failure mode. Ask what would make the finding felt, not j
 
 - Bar charts start at zero. Line charts may start elsewhere when the change is the point, and say so in the axis.
 - Gridlines are faint `separator` and horizontal only; drop them when values are labeled. No chart borders or backgrounds.
+- Value axis labels sit on the trailing (right) edge, as in Health and Stocks; time runs along the bottom with sparse labels (first, middle, last, or each period start).
 - Axis text is Caption in `secondary-label`. Remove axis titles that repeat the subtitle.
-- Bars: 2px corner radius at most, gaps about 30–50% of bar width. Lines: 2px, 2.5px for the highlighted series. Points only where values are read.
+- Bars: rounded data end (4px radius, or half the bar width when narrower), square at the baseline; gaps about 30–50% of bar width. Lines: 2px, 2.5px for the highlighted series. Points only where values are read.
 - Tooltips on hover and focus show the exact value, unit, and period. The chart must still make sense without them.
 - Sort categories by value unless the order is inherent (time, age bands, steps).
 
@@ -130,14 +142,15 @@ Status colors (`success`, `destructive`, `warning`, `info`) mean status only. Ch
 
 | Token | Light | Dark |
 |---|---|---|
-| `chart-1` | #2b6cb0 | #63a4e8 |
-| `chart-2` | #d9622b | #f0905a |
-| `chart-3` | #2f8f7a | #4fc3a8 |
-| `chart-4` | #7c5cbf | #a78bfa |
-| `chart-5` | #b7791f | #e0a83a |
-| `chart-6` | #c2416b | #f07399 |
-| `chart-muted` | #8a8a8a | #6b6b6b |
+| `chart-1` | #1e6ef4 | #0091ff |
+| `chart-2` | #c55300 | #ff9230 |
+| `chart-3` | #008198 | #00d2e0 |
+| `chart-4` | #b02fc2 | #db34f2 |
+| `chart-5` | #e7124d | #ff375f |
+| `chart-6` | #a16a00 | #ffd600 |
+| `chart-muted` | #8e8e93 | #8e8e93 |
 
+- Values are Apple system colors in this order: blue, orange, teal, purple, pink, yellow. Light mode uses Apple's increased-contrast variants because the defaults (orange, teal, yellow) fall under 3:1 on white; dark mode uses the defaults.
 - All series colors reach 3:1 against `surface` in their mode.
 - One series: `chart-1` only. More than 6 series: group the tail into "Other" or use small multiples.
 - A category keeps its color across every chart on the page.

@@ -5,6 +5,7 @@ Each component lists when to use it, when not to, its required states, and acces
 ## Buttons
 
 - **Use:** primary for the single most important action, secondary for supporting actions, ghost or outline for low emphasis like Cancel.
+- **Look:** Apple-style. Primary is an `accent` fill with `on-accent` text; secondary is a `fill` background with `accent` text; ghost is `accent` text only. Subhead weight 600, 12px radius (fully rounded capsules for compact buttons), no borders or shadows.
 - **Avoid:** more than one primary per section; buttons that navigate (use a link styled as a button); arrows on every button. A trailing arrow goes only on the one action that moves forward or leaves the page.
 - **States:** default, hover, pressed, focus, disabled, loading.
 - **A11y:** 44px target; icon-only buttons need `aria-label` and a tooltip; width stays stable when the label switches to loading.
@@ -48,8 +49,16 @@ Each component lists when to use it, when not to, its required states, and acces
 
 - **Use:** persistent movement between top-level sections. Sidebar on wide screens, top bar or bottom tabs on mobile.
 - **Avoid:** more than about 7 top-level items; hiding primary navigation on desktop.
+- **Look:** current item in `accent` (icon and label) on a glass bar for mobile tabs, or a `fill` highlight in a sidebar; the rest in `secondary-label`.
 - **States:** default, hover, current, focus, collapsed (mobile).
 - **A11y:** `<nav>` with a label; current item has `aria-current="page"` plus a visual indicator beyond color.
+
+## Grouped lists
+
+- **Use:** settings, details, and any set of rows people scan, styled like iOS Settings: rows on a `surface` block with 12px radius, inset from the edge, on the `canvas` background.
+- **Look:** 44px minimum row height; rows separated by a 1px `separator` inset to align with the text (not the icon); group title above in Footnote `secondary-label`, footnote text below the group; a trailing value in `secondary-label` and a chevron only on rows that navigate.
+- **Avoid:** cards for each row, separators running the full width, or more than about 10 rows per group.
+- **A11y:** a real list (`<ul>`) per group, labeled by its title; the whole row is the hit target.
 
 ## Cards
 
