@@ -1,6 +1,6 @@
 # Motion Library
 
-Reusable moves, each a Remotion component built once per project. Frame counts at 30fps. Everything keys to a spoken word: `wordStart(i)` from `docs/vo_words.json` (see `toolchain.md`), so a move's frame 0 is the start of its word. Overlay pops use motion-studio's `motion.ts` `snappy` preset. The camera is locked on every shot (style guide, Locked camera); only C1, C14 and C15 move it, with the `cubic` ease (no overshoot). Labels and cards come from motion-studio's `kit.tsx` primitives where they fit. Nothing animates out.
+Reusable moves, each a Remotion component built once per project. Frame counts at 30fps. Everything keys to a spoken word: `wordStart(i)` from `docs/vo_words.json` (see `toolchain.md`), so a move's frame 0 is the start of its word. Entrances use `pop()` + `enter()` from `kit/layouts.tsx` (ease-out cubic, 0.4s, no overshoot), per nam-design-principle Motion. The camera is locked on every shot (style guide, Locked camera); only C1, C14 and C15 move it, with the `cubic` ease (no overshoot). Cards use the one `CARD` style; props come from `kit/props.tsx`, icons from `kit/icons.tsx`. Nothing animates out.
 
 | # | Move | Used in |
 |---|---|---|
@@ -15,11 +15,13 @@ Reusable moves, each a Remotion component built once per project. Frame counts a
 | C9 | Arrow | Pointing at a place or from cause to effect |
 | C10 | Nam layouts | On-camera episodes |
 | C11 | Source tag | Every sourced shot |
-| C12 | Takeaway card | Takeaway |
+| C12 | Resource card | Takeaway: verified next steps to save |
 | C13 | Illustration tag | Every generated image |
 | C14 | Terrain tilt | Flooding, drainage, hills, anything where elevation is the point |
 | C15 | Snap punch-in | The damning number or line on a record |
 | C16 | Gag cutaway | Punchline after an ironic fact or a botched response |
+| C17 | Built prop | Acting out a claim: a program switching off, a vote flipping, a deadline circled, a price question |
+| C18 | Callback | The ending answers the opening gag on screen |
 
 ## Specs
 
@@ -45,7 +47,7 @@ Coastal cities: USGS ends in blocky steps over open water. Check the coast in st
 ### C2 City lock
 - Project `place.geojson` into the frame: for Web Mercator `(X, Y)`, `px = (X - cx) / w × W + W/2`, `py = (cy - Y) / w × W + H/2`, with `(cx, cy)` from `manifest.center3857` and `w` the current view width. Convert lon/lat to Mercator with `X = R·lon`, `Y = R·ln(tan(π/4 + lat/2))`, R = 6378137.
 - The outline draws as an SVG stroke reveal over 12 frames in `boundary`, 4px, with a soft dark outer stroke so it reads on any imagery. The area outside dims over the same frames: 35% on NASA/USGS, at most 25% on Google imagery (style guide).
-- Pin at the centroid pops in with `snappy`; C8 label with the city name and state on the name's word.
+- Pin at the centroid pops in with `pop()`; C8 label with the city name and state on the name's word.
 - Reuse for a neighborhood, corridor or intersection with its own GeoJSON (from the city's GIS portal, logged in sources).
 
 ### C3 Map layer reveal
@@ -55,26 +57,27 @@ Coastal cities: USGS ends in blocky steps over open water. Check the coast in st
 - Legend only if two layers; otherwise label directly. C11 tag names the dataset and period.
 
 ### C4 Chart reveal
-- Bars or a line on `bg`, built in SVG from the verified figures in the brief, never eyeballed from a screenshot.
+- Bars or a line on the `bg` canvas (no card), from `kit/charts.tsx`, built from the verified figures in the brief, never eyeballed from a screenshot.
 - Axes and context bars appear first (8 frames), then values grow in order; the finding bar or point lands last, in `finding`, on its spoken word, with its value labeled directly.
-- Title is the takeaway in plain words; units on the axis; place and period in the subtitle. C11 tag names the source table.
-- Holds 4 to 8s. The `dataviz` skill's rules for spacing and color apply where this file is silent.
+- For a change between two values, prefer a stacked reveal: the new bar grows to the old value in `context`, holds, then the difference extends in `finding` over the last ~18 frames before its word while the value label counts up and stops exactly on the verified number; the delta pops after.
+- Title states the subject in sentence case; place, units and period in the `secondary` sub line. C11 tag names the source table.
+- Holds 4 to 8s; an empty slot for the new value is fine while the narration sets up the measure. nam-design-principle `data.md` (Charts in video) applies where this file is silent.
 
 ### C5 Before-and-after wipe
 - Two dated images of the same view (two years of imagery, a project photo before and after, two versions of a record). Same framing; align them by eye on a still before building.
 - A vertical divider wipes left → right over 18 frames starting on the "now" word; dates sit in C8 labels on each side. Each side keeps its own C11 tag if the sources differ.
 
 ### C6 Record callout
-- Screenshot of the record, framed once so the part being read sits in the middle 12–60% of the frame at readable size, then held still (no push, no scroll). Fit to width with a `bg` letterbox when the page text is large enough; otherwise crop to the paragraph. To move to another part of the page, hard-cut to a new framing on the next stressed word.
-- Dense pages (PDF body text): crop to the quoted lines at whole-word boundaries (use `pdftotext -bbox` for exact word boxes) so the quote reads at about 2.5% of frame height. Keep the record recognizable: show its heading or the page around the crop, and never let a figure the narration hasn't reached yet be legible anywhere in the frame.
-- Highlight bars in `finding` at 45% opacity behind the quoted phrase, wiping left → right over 6 frames per line on its word. A 4px `alert` or `finding` box draws around the exact number over 4 frames.
-- Always with C11.
+- Records are evidence flashes, not the storytelling layer: show the line that proves the claim, then cut to a prop or chart that shows the idea.
+- Crop to the quoted lines at whole-word boundaries (`Crops` in `kit/layouts.tsx`; use `pdftotext -bbox` for exact word boxes) so the quote reads at about 2.5% of frame height, on a white `surface` card (radius 16, hairline border, the card shadow). Keep the record recognizable with its heading crop above; never let a figure the narration hasn't reached be legible.
+- Each crop rises in with `enter(pop())` on its word. Marks are a 6px `finding` underline wiping in under the phrase; boxes are a 5px rounded (rx 8) `finding` stroke around the exact number. No highlighter washes.
+- Center the cluster in the zone; one scale for the header and the line under it. Always with C11.
 
 ### C7 Big number
-- The figure in the display face, ~14% of frame height, with unit, place and period in smaller type under it ("412 crashes", "2023–2025"). No glow behind it, no eyebrow label stacked above it; the spoken line and the subline carry the context. Counts up over 12 frames to the verified value, landing on its spoken word; changes use old value struck through, C9 arrow, new value in `finding`.
+- The figure in `finding`, 600 weight, ~10–14% of frame height, with a short `secondary` label naming what, place and period. It can sit on the canvas or in one `CARD`. It rolls in with `Roll` (charts.tsx) and settles exactly on its spoken word. A small supporting graphic (icons, a bar) is fine if it doesn't imply a ratio the label doesn't state. No glow, no eyebrow.
 
 ### C8 Place label
-- Display face caps on a solid `bg` pill (or a pill tinted with a soft wash of `finding` or `boundary` plus a hairline border in the same hue), ~3% of frame height, no colored left rule. Pops on with `snappy` (~5 frames, scale 0.8 → 1, no fade) on the name's first syllable. Sits next to the thing it names with a short leader line, never covering it, and inside 88% of the frame width.
+- Plain sentence-case type, 600 weight, ~3% of frame height: `text` on the canvas, `onImage` on aerials. No pill, no tinted wash, no colored rule. Pops with `pop()`/`enter()` on the name's first syllable. Sits next to the thing it names with a short leader line, never covering it, and inside 88% of the frame width.
 
 ### C9 Arrow
 - Clean curved SVG path in `text`, 5px, arrowhead drawn last. Stroke draws over 7 frames, head over 3, on the word it points to.
@@ -83,10 +86,10 @@ Coastal cities: USGS ends in blocky steps over open water. Check the coast in st
 - Full frame, split (visual top 58% / Nam bottom 42%, hard edge, no gutter) or cutout (lower-left, ~45% of frame height) per the style guide's layout table. Cut between layouts on sentence boundaries. Nam's footage plays in sync with `public/nam.mp4` audio; the mix's voice track comes from the same file.
 
 ### C11 Source tag
-- Spec in the style guide (Source tags): one small, low-opacity line bottom-left at ~79.5% height, no pill or icon. Present on every shot that shows sourced material; the text comes from the production sheet's tag column and must match `docs/sources.md`. Appears and cuts with its shot.
+- Spec in the style guide (Source tags): one small, low-opacity line at the true bottom-left, no pill or icon. Present on every shot that shows sourced material; the text comes from the production sheet's tag column and must match `docs/sources.md`. Appears and cuts with its shot.
 
-### C12 Takeaway card
-- `bg` fill, one sentence in the display face, ~6% of frame height, max 3 lines, the key phrase in `finding`. Optional question for viewers underneath in the UI face. Hard cut in, held to the end.
+### C12 Resource card
+- The ending: a grouped list `CARD` of up to three verified next steps (what to do, who, a URL or phone number), each row with a line icon in a `fill` square, over a recognizable city photo dimmed ≤ 20%. A small save cue that reacts on "Save". Held ~1.2s past the last word. Every row's number and URL is checked against its primary source on the day of the render.
 
 ### C13 Illustration tag
 - Same slot and style as C11 with the text "Illustration". Mandatory on every generated image.
@@ -105,3 +108,10 @@ Coastal cities: USGS ends in blocky steps over open water. Check the coast in st
 - A meme, reaction image or movie/TV clip, full frame or a hard-cut insert over the record, 0.5–1.5s, on the beat right after the line it reacts to. Optional comedic sting (style guide, Audio).
 - It reacts to a sourced fact already on screen; it never states a fact itself. Aim it at the decision or the agency, never at residents.
 - Different gag every time, two or three per episode. A short caption only if the gag needs it. Clip music muted. Origin logged in `docs/assets.md`; no C11 tag on screen.
+
+### C17 Built prop
+- A small piece of familiar UI or a simple object, built for this episode on `CARD`, `pop`/`enter`, the icon family and the role colors, that acts out the claim with one state change on its word (on to off, blank to marked, empty to full, here to there). Design it from the claim, not from a past episode.
+- One prop idea per beat. Props carry no fact the narration doesn't state, and every factual prop shot keeps its C11 tag.
+
+### C18 Callback
+- When the opening sets up a gag or question, the ending brings the same visual back and resolves it on the word that names it (struck through, answered, switched), then cuts to the answer. Short: 1.5–2.5s.

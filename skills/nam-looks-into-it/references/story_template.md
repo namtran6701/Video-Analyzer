@@ -12,6 +12,7 @@ Run these before the production sheet. Report each failure to Nam with the exact
 4. **The visual spec is complete.** The brief names the hero visual (map, chart or before-and-after), what it shows, its place, period and units, and the word that reveals the finding.
 5. **Length fits.** 160 to 180 words. Over 185, ask Nam which line to cut; don't trim facts yourself.
 6. **The takeaway pays off the hook.** Reread the first line after the last.
+8. **Every beat hands off to the next.** Read the draft line by line and name the link between each pair (see Story flow). A beat you can't link is a gap: report it with a proposed bridge line, don't silently drop it.
 7. **The response is sourced.** Every claim about what the government did or didn't do (a vote, a budget line, a missed deadline, a program's results) has its own source row.
 
 ## Beats
@@ -20,13 +21,24 @@ Let the finding decide the order; this is the usual shape.
 
 | Beat | Time | Words | Job | Visual |
 |---|---|---|---|---|
-| Hook | 0–4s | ~12 | A specific, verified fact or question about this place, ideally with the irony already in it. No "hey guys", no channel intro. | C1 globe-to-city zoom lands on the city as the hook ends. The claim is on screen too: one or two short `Hook` lines ("Double the pay." / "Almost the same rent."), each on its spoken word, the first by 2s. Captions off for the hook row. |
+| Hook | 0–4s | ~12 | A specific, verified fact or question about this place, ideally with the irony already in it. No "hey guys", no channel intro. | C1 globe-to-city zoom lands on the city as the hook ends. The claim is on screen too: one or two short `Hook` lines ("Double the pay." / "Almost the same rent."), each on its spoken word, the first by 2s. Captions off only while the hook claim is on screen. |
 | Why it matters | 4–13s | ~26 | Who runs into this and where, in daily-life terms (a commute, a bill, a crossing), in one breath. | Public photos of the place, C8 place labels, evidence with C11 tags. |
 | What the records show | 13–36s | ~67 | The measure, the comparison and the finding, plus the main limit in plain words. | Record callouts (C6), then the hero visual (C3, C4 or C5) revealing on the finding's word. |
 | The response | 36–50s | ~40 | What the government did about it, judged by the records: what it promised, spent, voted or built, and what came of it. Wrong moves shown plainly; anything that helped gets one line. | Record callouts (C6) on the vote, budget line or report, C15 snap on the damning number, one C16 gag at most. |
-| Takeaway | 50–60s | ~25 | Land the finding, then end on a direct question to local viewers about their own experience, tied to the finding, plus "Tell me in the comments." No recap ending, no promise that Nam will follow up or investigate what viewers send. | The city again with the question as plain type, then a hard cut to a short end frame holding the question. |
+| Takeaway | 50–60s | ~25 | Answer the hook's question with a verified, useful next step (a right, a deadline, a phone line), ideally as a callback to the opening gag, then "Save this for the next time...". No recap ending, no promise that Nam will follow up or investigate what viewers send. | C18 callback, the answer as a prop (receipt, calendar), then the C12 resource card over the city, held to the end. |
 
-Total ~170 words. If a beat runs long, take it out of Why it matters, never out of the finding, the response or the limit.
+Total ~170 words. If a beat runs long, take it out of Why it matters, never out of the finding, the response or the limit. Bridge lines earn their words; if they push the cut past ~75s, flag it to Nam instead of cutting the links.
+
+## Story flow
+
+Facts in a row read as a list; Nam called that "disconnected". Make the script one argument:
+
+- **One thread question.** Pick the question the viewer would ask and make every beat answer or raise it. The hook ends on it, the middle complicates it, the takeaway answers it.
+- **Bridge lines.** End each beat on the words that set up the next, and open the next on them (a consequence that raises "who decided that?", a rhetorical "why not just...?" that leads into the data).
+- **Name a resident post's role.** A resident post or complaint needs one clause tying it to the thread question, or it reads as a random aside.
+- **Gags carry the thread.** An opening gag works best when the ending can call it back and resolve it (C18).
+- **Jokes carry a number.** A jab line should also deliver the next fact, so the laugh and the finding land together.
+- Read the draft aloud for handoffs before recording; fixing flow after the voiceover costs a new take.
 
 ## Laying the script against the visuals
 

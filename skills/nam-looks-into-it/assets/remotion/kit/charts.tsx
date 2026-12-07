@@ -1,14 +1,14 @@
-// Hero-visual charts. place, period and units are required props and the chart throws without them, so no chart ships
+// Hero-visual charts, light canvas per nam-design-principle (data.md, Charts in video). place, period and units are required props and the chart throws without them, so no chart ships
 // without its context line. Bars start at zero, values are labeled directly, the finding gets `finding` and the rest `context`.
 // Every reveal lands on a frame from at(row, word): bars finish growing on it, labels pop on it.
 import { measureText } from "@remotion/layout-utils";
 import { Easing, interpolate, useCurrentFrame, useVideoConfig } from "remotion";
 import { color, font } from "../tokens";
-import { fit, pop, SHADOW, useFaces, useHeader } from "./layouts";
+import { fit, pop, useFaces, useHeader } from "./layouts";
 import { MIN, zone, type Box } from "./zone";
 
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
-const DISPLAY = { fontFamily: font.display, fontWeight: 800 } as const;
+const DISPLAY = { fontFamily: font.display, fontWeight: 600 } as const;
 const UI = { fontFamily: font.ui, fontWeight: 500 } as const;
 
 type Context = { title: string; place: string; period: string; units: string; captions?: boolean };
@@ -54,10 +54,10 @@ export const Bars = ({ bars, dir = "v", ...c }: Context & { bars: Bar[]; dir?: "
           const name = fit(b.label, rest.w, 52, MIN.text, DISPLAY, ready);
           return (
             <div key={i}>
-              <div data-check="text" style={{ position: "absolute", left: rest.x, top: y, ...DISPLAY, fontSize: name.size, textTransform: "uppercase", color: color.text, textShadow: SHADOW, whiteSpace: "nowrap" }}>{b.label}</div>
-              <div style={{ position: "absolute", left: rest.x, top: y + labelH, width: w, height: thick, background: fill(b), borderRadius: "0 10px 10px 0" }} />
+              <div data-check="text" style={{ position: "absolute", left: rest.x, top: y, ...DISPLAY, fontSize: name.size, color: color.text, whiteSpace: "nowrap" }}>{b.label}</div>
+              <div style={{ position: "absolute", left: rest.x, top: y + labelH, width: w, height: thick, background: fill(b), borderRadius: "0 2px 2px 0" }} />
               {lp > 0 && (
-                <div data-check="text" style={{ position: "absolute", left: rest.x + w + 24, top: y + labelH + thick / 2, transform: `translateY(-50%) scale(${0.8 + 0.2 * lp})`, transformOrigin: "0 50%", ...DISPLAY, fontSize: val.size, color: b.finding ? color.finding : color.text, fontVariantNumeric: "tabular-nums", textShadow: SHADOW, whiteSpace: "nowrap" }}>
+                <div data-check="text" style={{ position: "absolute", left: rest.x + w + 24, top: y + labelH + thick / 2, transform: `translateY(-50%) scale(${0.97 + 0.03 * lp})`, transformOrigin: "0 50%", ...DISPLAY, fontSize: val.size, color: b.finding ? color.finding : color.text, fontVariantNumeric: "tabular-nums", whiteSpace: "nowrap" }}>
                   {b.display}
                 </div>
               )}
@@ -78,7 +78,7 @@ export const Bars = ({ bars, dir = "v", ...c }: Context & { bars: Bar[]; dir?: "
   return (
     <>
       {node}
-      <div style={{ position: "absolute", left: rest.x, width: rest.w, top: base, height: 3, background: color.text, opacity: 0.6 }} />
+      <div style={{ position: "absolute", left: rest.x, width: rest.w, top: base, height: 2, background: color.separator }} />
       {bars.map((b, i) => {
         const cx = rest.x + slot * (i + 0.5);
         const h = Math.round(tall * (b.value / max) * grow(frame, b.at));
@@ -87,13 +87,13 @@ export const Bars = ({ bars, dir = "v", ...c }: Context & { bars: Bar[]; dir?: "
         const name = fit(b.label, slot - 8, 46, MIN.text, DISPLAY, ready);
         return (
           <div key={i}>
-            <div style={{ position: "absolute", left: Math.round(cx - bw / 2), top: base - h, width: bw, height: h, background: fill(b), borderRadius: "8px 8px 0 0" }} />
+            <div style={{ position: "absolute", left: Math.round(cx - bw / 2), top: base - h, width: bw, height: h, background: fill(b), borderRadius: "2px 2px 0 0" }} />
             {lp > 0 && (
-              <div data-check="text" style={{ position: "absolute", left: cx - slot / 2, width: slot, top: base - h - val.size * 1.25, textAlign: "center", transform: `scale(${0.8 + 0.2 * lp})`, ...DISPLAY, fontSize: val.size, color: b.finding ? color.finding : color.text, fontVariantNumeric: "tabular-nums", textShadow: SHADOW, whiteSpace: "nowrap" }}>
+              <div data-check="text" style={{ position: "absolute", left: cx - slot / 2, width: slot, top: base - h - val.size * 1.25, textAlign: "center", transform: `scale(${0.97 + 0.03 * lp})`, ...DISPLAY, fontSize: val.size, color: b.finding ? color.finding : color.text, fontVariantNumeric: "tabular-nums", whiteSpace: "nowrap" }}>
                 {b.display}
               </div>
             )}
-            <div data-check="text" style={{ position: "absolute", left: cx - slot / 2, width: slot, top: base + 18, textAlign: "center", ...DISPLAY, fontSize: name.size, lineHeight: 1.05, textTransform: "uppercase", color: color.text, whiteSpace: name.lines === 1 ? "nowrap" : "normal" }}>
+            <div data-check="text" style={{ position: "absolute", left: cx - slot / 2, width: slot, top: base + 18, textAlign: "center", ...DISPLAY, fontSize: name.size, lineHeight: 1.05, color: color.text, whiteSpace: name.lines === 1 ? "nowrap" : "normal" }}>
               {b.label}
             </div>
           </div>
@@ -140,23 +140,23 @@ export const Line = ({ points, from, to, marks = [], callouts = [], fmt = (v: nu
       {node}
       <svg style={{ position: "absolute", inset: 0, overflow: "visible" }} width="100%" height="100%">
         {tk.map((v) => (
-          <line key={v} x1={plot.x} x2={plot.x + plot.w} y1={py(v)} y2={py(v)} stroke={color.text} strokeOpacity={v === lo ? 0.6 : 0.18} strokeWidth={v === lo ? 3 : 2} />
+          <line key={v} x1={plot.x} x2={plot.x + plot.w} y1={py(v)} y2={py(v)} stroke={v === lo ? color.separatorStrong : color.separator} strokeWidth={2} />
         ))}
-        {marks.map((m, j) => frame >= m.at && <line key={`m${j}`} x1={px(m.i)} x2={px(m.i)} y1={plot.y - 10} y2={plot.y + plot.h} stroke={color.text} strokeWidth={3} strokeDasharray="10 8" />)}
+        {marks.map((m, j) => frame >= m.at && <line key={`m${j}`} x1={px(m.i)} x2={px(m.i)} y1={plot.y - 10} y2={plot.y + plot.h} stroke={color.separatorStrong} strokeWidth={3} strokeDasharray="10 8" />)}
         <path d={d} fill="none" stroke={color.context} strokeWidth={8} strokeLinejoin="round" strokeLinecap="round" pathLength={1} strokeDasharray={1} strokeDashoffset={1 - drawn} />
         {callouts.map((k, j) => {
           const p = pop(frame, k.at, fps);
-          return p > 0 && <circle key={`c${j}`} cx={px(k.i)} cy={py(points[k.i].y)} r={14 * (0.8 + 0.2 * p)} fill={color.finding} />;
+          return p > 0 && <circle key={`c${j}`} cx={px(k.i)} cy={py(points[k.i].y)} r={14 * (0.97 + 0.03 * p)} fill={color.finding} />;
         })}
       </svg>
       {tk.map((v) => (
-        <div key={v} data-check="text" style={{ position: "absolute", left: rest.x, width: gutter - 16, top: py(v), transform: "translateY(-50%)", textAlign: "right", ...UI, fontSize: MIN.text, color: color.text, opacity: 0.8, fontVariantNumeric: "tabular-nums" }}>
+        <div key={v} data-check="text" style={{ position: "absolute", left: rest.x, width: gutter - 16, top: py(v), transform: "translateY(-50%)", textAlign: "right", ...UI, fontSize: MIN.text, color: color.secondary, fontVariantNumeric: "tabular-nums" }}>
           {fmt(v)}
         </div>
       ))}
       {points.map((p, i) =>
         xShown.has(i) ? (
-          <div key={i} data-check="text" style={{ position: "absolute", left: px(i), top: plot.y + plot.h + 16, transform: `translateX(${i === 0 ? "0" : i === points.length - 1 ? "-100%" : "-50%"})`, ...UI, fontSize: MIN.text, color: color.text, whiteSpace: "nowrap" }}>
+          <div key={i} data-check="text" style={{ position: "absolute", left: px(i), top: plot.y + plot.h + 16, transform: `translateX(${i === 0 ? "0" : i === points.length - 1 ? "-100%" : "-50%"})`, ...UI, fontSize: MIN.text, color: color.secondary, whiteSpace: "nowrap" }}>
             {p.x}
           </div>
         ) : null,
@@ -166,7 +166,7 @@ export const Line = ({ points, from, to, marks = [], callouts = [], fmt = (v: nu
         const right = px(m.i) > plot.x + plot.w * 0.6;
         return (
           p > 0 && (
-            <div key={j} data-check="text" style={{ position: "absolute", left: px(m.i) + (right ? -16 : 16), top: plot.y - 4, transform: `translateX(${right ? "-100%" : "0"}) scale(${0.8 + 0.2 * p})`, transformOrigin: right ? "100% 0" : "0 0", ...DISPLAY, fontSize: MIN.label, textTransform: "uppercase", color: color.text, textShadow: SHADOW, whiteSpace: "nowrap" }}>
+            <div key={j} data-check="text" style={{ position: "absolute", left: px(m.i) + (right ? -16 : 16), top: plot.y - 4, transform: `translateX(${right ? "-100%" : "0"}) scale(${0.97 + 0.03 * p})`, transformOrigin: right ? "100% 0" : "0 0", ...DISPLAY, fontSize: MIN.label, color: color.text, whiteSpace: "nowrap" }}>
               {m.label}
             </div>
           )
@@ -180,7 +180,7 @@ export const Line = ({ points, from, to, marks = [], callouts = [], fmt = (v: nu
         const below = prev ? prev.y > points[k.i].y : false;
         return (
           p > 0 && (
-            <div key={`k${j}`} data-check="text" style={{ position: "absolute", left: px(k.i) + (right ? -24 : 24), top: py(points[k.i].y) + (below ? 30 : -30), transform: `translate(${right ? "-100%" : "0"}, ${below ? "0" : "-100%"}) scale(${0.8 + 0.2 * p})`, transformOrigin: `${right ? "100%" : "0"} ${below ? "0" : "100%"}`, ...DISPLAY, fontSize: 64, color: color.finding, fontVariantNumeric: "tabular-nums", textShadow: SHADOW, whiteSpace: "nowrap" }}>
+            <div key={`k${j}`} data-check="text" style={{ position: "absolute", left: px(k.i) + (right ? -24 : 24), top: py(points[k.i].y) + (below ? 30 : -30), transform: `translate(${right ? "-100%" : "0"}, ${below ? "0" : "-100%"}) scale(${0.97 + 0.03 * p})`, transformOrigin: `${right ? "100%" : "0"} ${below ? "0" : "100%"}`, ...DISPLAY, fontSize: 64, color: color.finding, fontVariantNumeric: "tabular-nums", whiteSpace: "nowrap" }}>
               {k.label}
             </div>
           )
@@ -209,10 +209,40 @@ export const BeforeAfter = ({ before, after, ...c }: Context & { before: { label
         const p = pop(frame, it.at, fps);
         if (p <= 0) return null;
         return (
-          <div key={i} style={{ position: "absolute", left: rest.x, top: it.y, width: rest.w, height: half, display: "flex", flexDirection: "column", justifyContent: "center", transform: `scale(${0.8 + 0.2 * p})`, transformOrigin: "0 50%", textShadow: SHADOW }}>
-            <div data-check="text" style={{ ...DISPLAY, fontSize: MIN.label, textTransform: "uppercase", color: color.text, whiteSpace: "nowrap", marginBottom: 12 }}>{it.label}</div>
+          <div key={i} style={{ position: "absolute", left: rest.x, top: it.y, width: rest.w, height: half, display: "flex", flexDirection: "column", justifyContent: "center", transform: `scale(${0.97 + 0.03 * p})`, transformOrigin: "0 50%" }}>
+            <div data-check="text" style={{ ...DISPLAY, fontSize: MIN.label, color: color.text, whiteSpace: "nowrap", marginBottom: 12 }}>{it.label}</div>
             <div data-check="text" style={{ ...DISPLAY, fontSize: size, lineHeight: 1, color: it.ink, fontVariantNumeric: "tabular-nums", whiteSpace: "nowrap" }}>{it.value}</div>
           </div>
+        );
+      })}
+    </>
+  );
+};
+
+// Digits roll up and settle right to left, landing ~0.8s after t0. The rolling strips are SVG (framecheck reads only
+// real text, and SVG text is skipped); once landed it is plain text.
+export const Roll = ({ text, t0, size }: { text: string; t0: number; size: number }) => {
+  const frame = useCurrentFrame();
+  const digits = [...text].filter((c) => /\d/.test(c)).length;
+  if (frame >= t0 + 14 + 2 * digits) return <>{text}</>;
+  let j = digits;
+  return (
+    <>
+      {[...text].map((c, i) => {
+        if (!/\d/.test(c)) return <span key={i}>{c}</span>;
+        j -= 1;
+        const k = interpolate(frame, [t0 + j * 2, t0 + 14 + j * 2], [0, 10 + Number(c)], { ...clamp, easing: Easing.out(Easing.cubic) });
+        return (
+          <span key={i} style={{ position: "relative", display: "inline-block" }}>
+            <span style={{ visibility: "hidden" }}>{c}</span>
+            <svg style={{ position: "absolute", left: 0, top: 0, overflow: "hidden" }} width="100%" height={size}>
+              <g transform={`translate(0 ${-k * size})`}>
+                {Array.from({ length: 20 }, (_, n) => (
+                  <text key={n} x="50%" y={n * size + size * 0.865} textAnchor="middle" fill="currentColor" style={{ font: "inherit", fontVariantNumeric: "tabular-nums" }}>{n % 10}</text>
+                ))}
+              </g>
+            </svg>
+          </span>
         );
       })}
     </>

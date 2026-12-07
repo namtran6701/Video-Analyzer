@@ -35,7 +35,6 @@ Reach for a tool when it makes the shot clearly better, not by default. The lane
 | Adobe `media_enhance_speech` | audio | Cleaning Nam's take (room echo, phone mic) before transcription; keep the original and compare | ffmpeg high-pass plus loudness |
 | Adobe `image_remove_background` | asset | Nam cutout (C10); layering public photos for parallax | split layout |
 | Adobe `image_vectorize` | asset | Icons and simple map symbols to animatable SVG. City seals and logos only with the city's permission | hand-drawn SVG |
-| Adobe `font_recommend` | type | Choosing the display face in `tokens.ts` | the tokens defaults |
 | Adobe Stock (free only), Getty | asset | B-roll per motion-studio `references/stock.md` | public images, illustration |
 | genmedia-assets | audio, asset | `gemini_transcribe` word timings, the Lyria bed, illustrations | a licensed track |
 
@@ -126,12 +125,10 @@ await page.locator(selector).screenshot({ path: "public/evidence/r05-311-table.p
     stock/             # Getty comps and licensed files
   src/
     tokens.ts  words.ts  lib/
-    kit/               # copied from the skill: zone, layouts, charts, check (CheckProbe)
+    kit/               # copied from the skill: zone, layouts, charts, icons, check (CheckProbe)
     map/               # Globe, ZoomStack, CityLock, MapLayer
-    overlays/          # SourceTag, PlaceLabel, RecordCallout, Arrow, BigNumber, IllustrationTag
-    charts/            # BarReveal, LineReveal, BeforeAfter
-    cards/             # Takeaway
-    sections/          # Hook, WhyItMatters, Records, Takeaway
+    ui.tsx             # SourceTag, PlaceLabel
+    Main.tsx           # the cut: shots keyed to vo_words.json; episode-only props live beside it
     Root.tsx           # one 1080x1920 <Composition>, <Audio src={staticFile('mix.wav')} />
   out/
 ```
@@ -147,7 +144,10 @@ await page.locator(selector).screenshot({ path: "public/evidence/r05-311-table.p
 | Two things to compare | `Pair`: two stacked panels, each with a label that pops on its word |
 | One number | `Hero` |
 | Bar, line or before/after chart | `Bars` (`dir="h"` for long labels), `Line`, `BeforeAfter` |
-| Hook claim over the zoom | `Hook` |
+| Hook claim over the zoom | `Hook` (white card at `hookBox`, line 2 in `finding`) |
+| A number that counts up to its word | `Roll` in `charts.tsx` (SVG digit strips that settle right to left, plain text once landed) |
+| Naming a thing without words, a yes/no status | `Icon`, `Mark` in `icons.tsx`; add the icons an episode needs in the same 48-unit, stroke-3 line style |
+| A prop that acts out a claim | Build it per episode on `CARD`, `pop`/`enter` and the role colors (style guide, Built props) |
 
 `scripts/framecheck.mjs` renders frames with `inputProps { framecheck: true }`. `<CheckProbe />` then measures what the browser laid out, and the script reports problems by time range. It takes ~30s for 70 frames, and it skips frame 0 (the thumbnail) unless asked.
 
@@ -166,13 +166,16 @@ FAIL: text or crops in the right 12%, top 10% or bottom 20%, or under the captio
 - **`interpolate` ranges** must be strictly increasing: a zero-length animation (e.g. a zoom with `end={0}`) throws. Use at least 1 frame.
 - **Shot boundaries:** when one row is split into sub-shots, set `fromF`/`toF` so they meet exactly, or a black frame shows between them. Check stills at every cut.
 - **Scaled-down props:** an SVG scene drawn for a full panel clips in a small one; scale its contents instead of cropping.
+- **Scratch renders:** a test folder needs its own `package.json` and `remotion.config.ts`, or Remotion treats the repo root as the project, skips the system-Chrome config and downloads its headless shell (140 MB).
+- **Module-level JSX** (like the icon path table in `icons.tsx`) needs the project's own tsconfig/package root to compile; it fails with "React is not defined" in a folder without one.
+- **Framecheck and SVG:** text inside SVG and elements with `visibility: hidden` are skipped, so animate rolling digits and other transient text in SVG and switch to plain text once settled.
 
 ## Render and verify
 
 Drafts at `--scale=0.5` during the critique loop. Final:
 
 ```bash
-npx remotion render Main out/final.mp4 --codec=h264 --crf=18
+npx remotion render Main out/final.mp4 --codec=h264 --crf=16 --color-space=bt709
 ffprobe -v error -show_entries stream=width,height,r_frame_rate,duration -of default=nw=1 out/final.mp4
 ```
 

@@ -4,21 +4,25 @@
 import { fitText, measureText } from "@remotion/layout-utils";
 import { useEffect, useState, type ReactNode } from "react";
 import { continueRender, delayRender, Img, interpolate, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
-import { spring } from "../lib/motion";
-import { color, font, motion } from "../tokens";
+import { Easing } from "remotion";
+import { color, font, motion, radius } from "../tokens";
 import { SourceTag } from "../ui";
 import { MIN, zone, type Box } from "./zone";
 
-export const SHADOW = "0 3px 4px rgba(0,0,0,.85), 0 0 20px rgba(0,0,0,.5)";
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 
-// 0 before t0, then a snappy spring to 1. Use as scale(0.8 + 0.2 * p) and gate visibility on p > 0.
-export const pop = (frame: number, t0: number, fps: number) => (frame < t0 ? 0 : spring((frame - t0) / fps, "snappy"));
+// 0 before t0, then an ease-out to 1 over ~400ms, no overshoot. Use with enter(p) and gate visibility on p > 0.
+export const pop = (frame: number, t0: number, fps: number) =>
+  frame < t0 ? 0 : interpolate(frame - t0, [0, Math.round(fps * 0.4)], [0.001, 1], { extrapolateRight: "clamp", easing: Easing.out(Easing.cubic) });
+// Entrance transform: a short rise and settle. The element is there from its first frame; nothing fades.
+export const enter = (p: number) => `translateY(${Math.round((1 - p) * 18)}px) scale(${0.97 + 0.03 * p})`;
+// The one card style: white surface, hairline border, 24px corners, one soft shadow.
+export const CARD = { background: color.surface, border: `1px solid ${color.separator}`, borderRadius: radius.card, boxShadow: color.shadow, boxSizing: "border-box" } as const;
 
 // fitText measures with whatever font is loaded, and caches it. Hold the render until fonts.ts has added the face.
 const hasFace = (family: string, weight: string) => [...document.fonts].some((f) => f.family.replace(/"/g, "") === family && f.weight === weight && f.status === "loaded");
 export const useFaces = () => {
-  const ready = () => hasFace("Archivo", "800") && hasFace("Inter", "500");
+  const ready = () => hasFace("Inter", "600") && hasFace("Inter", "500");
   const [ok, setOk] = useState(ready);
   useEffect(() => {
     if (ok) return;
@@ -34,7 +38,7 @@ export const useFaces = () => {
   return ok;
 };
 
-const DISPLAY = { fontFamily: font.display, fontWeight: 800 } as const;
+const DISPLAY = { fontFamily: font.display, fontWeight: 600 } as const;
 const UI = { fontFamily: font.ui, fontWeight: 500 } as const;
 
 // Largest size up to `max` that fits `text` on one line in `w`. Below `min` it wraps at `min` instead of shrinking further.
@@ -74,9 +78,9 @@ export const useHeader = (box: Box, title: string, sub?: string, maxTitle = 64) 
   const s = sub ? fit(sub, box.w, 34, MIN.text, UI, ready) : undefined;
   const h = headerHeight(t, s);
   const node = (
-    <div style={{ position: "absolute", left: box.x, top: box.y, width: box.w, color: color.text, textShadow: SHADOW }}>
+    <div style={{ position: "absolute", left: box.x, top: box.y, width: box.w, color: color.text }}>
       <div data-check="text" style={{ ...DISPLAY, fontSize: t.size, lineHeight: 1.08, whiteSpace: t.lines === 1 ? "nowrap" : "normal" }}>{title}</div>
-      {sub && s && <div data-check="text" style={{ ...UI, fontSize: s.size, lineHeight: 1.2, opacity: 0.85, marginTop: 14, whiteSpace: s.lines === 1 ? "nowrap" : "normal" }}>{sub}</div>}
+      {sub && s && <div data-check="text" style={{ ...UI, fontSize: s.size, lineHeight: 1.2, color: color.secondary, marginTop: 14, whiteSpace: s.lines === 1 ? "nowrap" : "normal" }}>{sub}</div>}
     </div>
   );
   return { node, rest: { x: box.x, y: box.y + h, w: box.w, h: box.h - h } as Box };
@@ -90,7 +94,7 @@ const GAP = 22;
 
 // C6 crop stack, auto-fit: one scale for every crop (so the quote's type is uniform), as large as the box allows.
 // `lines` is how many text lines a crop holds; framecheck turns it into the rendered line height.
-export const Crops = ({ src, crops, box, maxK = 3, credit, bg = "#fff", boxColor = color.alert, valign = "center" }: { src: string; crops: Crop[]; box?: Box; maxK?: number; credit?: string; bg?: string; boxColor?: string; valign?: "center" | "top" }) => {
+export const Crops = ({ src, crops, box, maxK = 3, credit, bg = "#fff", boxColor = color.finding, valign = "center" }: { src: string; crops: Crop[]; box?: Box; maxK?: number; credit?: string; bg?: string; boxColor?: string; valign?: "center" | "top" }) => {
   const frame = useCurrentFrame();
   const { width, height } = useVideoConfig();
   const b = box ?? zone(width, height);
@@ -119,7 +123,7 @@ export const Crops = ({ src, crops, box, maxK = 3, credit, bg = "#fff", boxColor
             data-rect={[x - PAD, y0 - PAD, w + 2 * PAD, h + 2 * PAD].join(",")}
             data-lines={c.lines ?? 1}
             data-k={k}
-            style={{ position: "absolute", left: Math.round(cx - cw / 2), top, width: cw, height: ch, overflow: "hidden", background: bg, borderRadius: 10, boxShadow: `0 12px 40px ${color.shadow}` }}
+            style={{ position: "absolute", left: Math.round(cx - cw / 2), top, width: cw, height: ch, overflow: "hidden", background: bg, borderRadius: 16, border: `1px solid ${color.separator}`, boxShadow: color.shadow }}
           >
             <div style={{ position: "absolute", left: -(x - PAD) * k, top: -(y0 - PAD) * k, transformOrigin: "0 0", transform: `scale(${k})` }}>
               <Img src={staticFile(src)} style={{ display: "block" }} />
@@ -128,7 +132,7 @@ export const Crops = ({ src, crops, box, maxK = 3, credit, bg = "#fff", boxColor
               const p = interpolate(frame, [m.f, m.f + motion.barWipe], [0, 1], clamp);
               if (p <= 0) return null;
               const r = local(m.rect);
-              return <div key={j} style={{ position: "absolute", left: r.left - 3, top: r.top + r.height * 0.06, width: r.width + 6, height: r.height * 0.94, background: color.finding, mixBlendMode: "multiply", opacity: 0.75, clipPath: `inset(0 ${(1 - p) * 100}% 0 0)` }} />;
+              return <div key={j} style={{ position: "absolute", left: r.left, top: r.top + r.height + 2, width: r.width * p, height: 6, borderRadius: 3, background: color.finding }} />;
             })}
             {(c.boxes ?? []).map((bx, j) => {
               const p = interpolate(frame, [bx.f, bx.f + motion.boxDraw], [0, 1], clamp);
@@ -136,7 +140,7 @@ export const Crops = ({ src, crops, box, maxK = 3, credit, bg = "#fff", boxColor
               const r = local(bx.rect);
               return (
                 <svg key={`b${j}`} style={{ position: "absolute", left: r.left - 5, top: r.top - 5, overflow: "visible" }} width={r.width + 10} height={r.height + 10}>
-                  <rect x={5} y={5} width={r.width} height={r.height} rx={6} fill="none" stroke={boxColor} strokeWidth={7} pathLength={1} strokeDasharray={1} strokeDashoffset={1 - p} />
+                  <rect x={5} y={5} width={r.width} height={r.height} rx={8} fill="none" stroke={boxColor} strokeWidth={5} pathLength={1} strokeDasharray={1} strokeDashoffset={1 - p} />
                 </svg>
               );
             })}
@@ -170,7 +174,7 @@ export const Pair = ({ top, bottom, labels, at, split = 0.5, captions = true }: 
         return (
           <div key={i}>
             {label && f && lp > 0 && (
-              <div data-check="text" style={{ position: "absolute", left: p.x, top: p.y, width: p.w, ...DISPLAY, fontSize: f.size, lineHeight: 1.1, textTransform: "uppercase", color: color.text, textShadow: SHADOW, transform: `scale(${0.8 + 0.2 * lp})`, transformOrigin: "0 50%", whiteSpace: f.lines === 1 ? "nowrap" : "normal" }}>
+              <div data-check="text" style={{ position: "absolute", left: p.x, top: p.y, width: p.w, ...DISPLAY, fontSize: f.size, lineHeight: 1.1, color: color.text, transform: enter(lp), transformOrigin: "0 50%", whiteSpace: f.lines === 1 ? "nowrap" : "normal" }}>
                 {label}
               </div>
             )}
@@ -195,28 +199,34 @@ export const Hero = ({ value, what, place, period, at, tint = color.finding, cap
   const line = `${what}, ${place}, ${period}`;
   const sub = fit(line, z.w, 46, MIN.text, UI, ready);
   return (
-    <div style={{ position: "absolute", left: z.x, top: z.y, width: z.w, height: z.h, display: "flex", flexDirection: "column", justifyContent: "center", alignItems: "center", textAlign: "center", textShadow: SHADOW, transform: `scale(${0.8 + 0.2 * p})` }}>
+    <div style={{ position: "absolute", left: z.x, top: z.y, width: z.w, height: z.h, display: "flex", flexDirection: "column", justifyContent: "center", alignItems: "center", textAlign: "center", transform: enter(p) }}>
       <div data-check="text" style={{ ...DISPLAY, fontSize: big.size, lineHeight: 1, color: tint, fontVariantNumeric: "tabular-nums", whiteSpace: "nowrap" }}>{value}</div>
-      <div data-check="text" style={{ ...UI, fontWeight: 600, fontSize: sub.size, lineHeight: 1.2, color: color.text, marginTop: 24, textWrap: "balance" }}>{line}</div>
+      <div data-check="text" style={{ ...UI, fontWeight: 600, fontSize: sub.size, lineHeight: 1.2, color: color.secondary, marginTop: 24, textWrap: "balance" }}>{line}</div>
     </div>
   );
 };
 
-// Hook claim lines over the C1 zoom, each appearing on its spoken word. The first must land by 2s (framecheck).
-// Turn captions off for the hook row so the claim and the caption don't say the same thing twice.
-export const Hook = ({ lines, y = 0.17 }: { lines: [string, number][]; y?: number }) => {
+// Hook claim lines over the C1 zoom, on a white card so they read on any imagery. Each line appears on its word;
+// the first must land by 2s (framecheck). hookBox() lets the next shot take over the same spot.
+export const hookBox = (width: number, height: number): Box => {
+  const z = zone(width, height);
+  return { x: z.x, y: Math.round(height * 0.14), w: z.w, h: 420 };
+};
+export const Hook = ({ lines }: { lines: [string, number][] }) => {
   const frame = useCurrentFrame();
   const { width, height, fps } = useVideoConfig();
   const ready = useFaces();
-  const z = zone(width, height);
-  const size = Math.min(...lines.map(([t]) => fit(t, z.w, 80, 56, DISPLAY, ready).size));
+  const b = hookBox(width, height);
+  const pad = 48;
+  const size = Math.min(...lines.map(([t]) => fit(t, b.w - 2 * pad, 80, 56, DISPLAY, ready).size));
+  const cp = pop(frame, lines[0][1], fps);
+  if (cp <= 0) return null;
   return (
-    <div style={{ position: "absolute", left: z.x, width: z.w, top: Math.round(height * y), textAlign: "center", ...DISPLAY, fontSize: size, lineHeight: 1.1, textShadow: "0 3px 5px rgba(0,0,0,.9), 0 0 24px rgba(0,0,0,.7)" }}>
+    <div style={{ position: "absolute", left: b.x, top: b.y, width: b.w, height: b.h, ...CARD, padding: pad, display: "flex", flexDirection: "column", justifyContent: "center", transform: enter(cp) }}>
       {lines.map(([t, f0], i) => {
         const p = pop(frame, f0, fps);
-        if (p <= 0) return null;
         return (
-          <div key={i} data-check="hook" style={{ color: i ? color.finding : color.text, transform: `scale(${0.8 + 0.2 * p})` }}>
+          <div key={i} data-check="hook" style={{ ...DISPLAY, fontSize: size, lineHeight: 1.14, letterSpacing: "-0.02em", color: i === 1 ? color.finding : color.text, transform: enter(p), visibility: p > 0 ? "visible" : "hidden" }}>
             {t}
           </div>
         );
