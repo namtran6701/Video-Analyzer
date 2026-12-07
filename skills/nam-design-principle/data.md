@@ -38,11 +38,53 @@ Pick by the relationship you're showing, not by variety.
 | Values by place | Choropleth of normalized values; sorted bar when geography isn't the point | Raw counts on a map, bubble maps for rates |
 | Exact values | Table | A chart with every value labeled |
 
-- Bars, lines, and sparklines cover almost everything. No pies, donuts, gauges, 3D, or radar charts.
+- This table is the floor, not the goal. Start from the elevated form in [Make it visual](#make-it-visual) and fall back to the plain bar or line only when the elevated one reads slower.
+- Never: pies, donuts, gauges, 3D, or radar charts.
 - Horizontal bars when labels are long or there are more than about 7 categories.
 - Small multiples beat one chart with more than 4 series.
 - Likert: one style per deck, the same answer order and colors on every question, and the base shown.
 - Maps: normalized values only (per capita, share, rate), 5–7 classed steps, and a visible legend.
+
+## Make it visual
+
+A default chart is the failure mode. Ask what would make the finding felt, not just read, then pick the form that does it.
+
+- Every view gets one hero chart in an elevated form. Supporting charts can stay plain, but styled with the polish below.
+- At most two unusual forms per view, so the page still reads as one system.
+
+| Instead of | Try | When it wins |
+|---|---|---|
+| Grouped bars, two groups | Dumbbell | The gap between two groups or two periods is the point |
+| Before-and-after bars | Slope chart | 2–10 items, start vs now, crossings matter |
+| Long sorted bar | Lollipop or dot plot | 10+ items, bars feel heavy |
+| A single percentage tile | Waffle or unit chart (10×10 grid or 10 icons) | One share is the hero ("7 in 10 Pros…") |
+| Box plot or an average | Beeswarm or strip plot | Individual points matter, under about 500 of them |
+| Rank table over time | Bump chart | Rank changes, 10 items or fewer |
+| Line with 4+ series | Highlight-one small multiples | Each series has its own story |
+| 100% stacked bar | Treemap | 6 parts or fewer, each big enough to label inside |
+| Stage table | Sankey or alluvial | Where people move between stages, about 5 nodes per stage max |
+| KPI tile | Big-number hero with sparkline and context line | One number carries the whole view |
+
+**Polish that makes any chart look designed**
+- The title is the takeaway with its 1–3 key words emphasized (see key phrase emphasis in [foundations](foundations.md)). Make it larger than feels safe.
+- Strong contrast between the hero mark (`chart-1`, full saturation) and everything else (`chart-muted`, light). The contrast is what makes it look intentional.
+- Category labels get an icon from the one icon family, or the brand logo for brands.
+- Value labels sit on or at the end of the mark, in the mark's color; the hero value is bold and larger.
+- No chart chrome: no box, no background, minimal axes. Let the chart use the full width of its container.
+- Lines get rounded caps and an end dot with the label; bars get value labels instead of an axis when there are 12 or fewer.
+- An on-topic photo or illustration of the subject may sit beside the hero chart, never behind the data.
+- Charts build in their reading order (axes, context, hero last), per [Motion](#motion).
+
+**Guardrails**
+- Five-second test: the elevated form reads as fast as the plain one, or it goes.
+- Unfamiliar forms (beeswarm, bump, sankey) get a one-line "how to read" tooltip on the title.
+- No pure decoration: every shape, icon, and color maps to data or identity.
+- The [honesty check](#honesty-check) applies in full.
+
+**Where to find ideas**
+- Pick by data shape: [From Data to Viz](https://www.data-to-viz.com/), [Data Viz Project](https://datavizproject.com/), [Data Visualisation Catalogue](https://datavizcatalogue.com/), [FT Visual Vocabulary](https://github.com/Financial-Times/chart-doctor/tree/main/visual-vocabulary).
+- Inspiration: [Information is Beautiful Awards](https://www.informationisbeautifulawards.com/showcase), [The Pudding](https://pudding.cool/), [Visual Cinnamon](https://www.visualcinnamon.com/portfolio/), [Dear Data](https://www.dear-data.com/), [Flourish gallery](https://public.flourish.studio/).
+- Try unusual forms fast: [RAWGraphs](https://www.rawgraphs.io/).
 
 ## Telling the story on the chart
 
@@ -135,6 +177,20 @@ Status colors (`success`, `destructive`, `warning`, `info`) mean status only. Ch
 - Values within the margin of error are "about the same", never "higher". Show error bars when the gap is the point.
 - Ranges and error bars are thin and `chart-muted`, behind the point estimate.
 - Forecasts and projections are dashed with a shaded range, never solid.
+
+## Check it rendered
+
+Never call a chart done from the code. Open it in the browser (or render the frames, for video) and look at it.
+
+- Screenshot at the real size it ships: desktop width, phone width (375px), and inside its actual container or slide.
+- Five-second read: from the screenshot alone, the takeaway, the hero mark, and the key value are obvious. If not, fix the emphasis or the form.
+- Labels and annotations don't collide, clip, or overlap data; nothing truncates at phone width.
+- It fits its context: matches the surrounding page's type, colors, and density, and the chart form suits the audience.
+- Values on screen match the source data. Spot-check the hero value and one other.
+- Run color-blindness emulation (DevTools rendering panel or equivalent) and check that series stay distinct.
+- Hover and keyboard focus show correct tooltips; loading and empty states look right.
+- Video: render stills at the frame the finding lands and at the end of the hold, at final output size, and check them the same way.
+- Fix what you find and screenshot again. Report what you checked.
 
 ## States
 
