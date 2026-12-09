@@ -12,4 +12,4 @@
 
 ## My Voice (Gemini voice replication)
 - Never use my voice unless I explicitly ask for it in that request. When I do, use voice ID `voice_63z55ycwf22s` with model `gemini-3.8-flash-tts` (`speech_config.voice_config.voice`).
-- The voice is scoped to the AI Studio project behind `GEMINI_API_KEY` in `/Users/trannn23/Documents/Video-Analyzer/.env`. Use that key, never print it.
+- The voice is scoped to the AI Studio project behind `GEMINI_API_KEY` in the repo-root `.env`. Use that key, never print it.

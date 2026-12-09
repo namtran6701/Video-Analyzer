@@ -21,9 +21,9 @@ Four local MCP servers backed by Vertex AI (project `sf-internal-495418`). Every
 
 **Check Getty and Adobe Stock first** (see the Stock sourcing section in `motion-studio`, and the `getty-images` skill) when the image is a generic photo (objects, places, people, textures): Getty comps and free Adobe Stock only (never paid Adobe), and the user picks. Generate here when neither has a fit, or the image must be specific (the product, a brand scene, an edit of a reference).
 
-**Always use the newest top model**, drafts included: `gemini-nano-banana-2.1` (Oct 2026; leads `gemini-3-pro-image` on Google's preference benchmarks). Use `gemini-3-pro-image` only when the user asks for it or a 2.1 result falls short on a hard edit. Never use the lite or older flash tiers. Model lineups change fast: check the current docs before trusting this list.
+**Always use the newest top model**, drafts included: `gemini-nano-banana-3` (GA, the server's default and flagship as of Dec 2026; up to 8K, transparent backgrounds, mask edits). It runs in the `global` location only; the nanobanana server defaults to `global` when `LOCATION` is unset, so leave it unset. Fall back to `gemini-nano-banana-2.1` only if a 3 call fails. Never use the lite or older flash tiers. Model lineups change fast: check the current docs before trusting this list.
 
-**Duplicate risk:** thinking image models return **2 images for one request**, doubling cost (`gemini-nano-banana-2.1` did it on 4 of 4 calls on 2026-10-24, even with the line below). Include the count of 2 when you tell the user the cost. To limit it:
+**Duplicate risk:** thinking image models can return **2 images for one request**, doubling cost (`gemini-nano-banana-2.1` did it on 4 of 4 calls on 2026-10-24; `gemini-nano-banana-3` returned 1 of 1 on 2026-12-08). Mention the possible 2 when you tell the user the cost. To limit it:
 - End every prompt with: `Generate exactly one image. Do not produce variations.`
 - After the call, count the returned paths. If there are more than 1, keep `_1`, tell the user, and don't regenerate.
 
