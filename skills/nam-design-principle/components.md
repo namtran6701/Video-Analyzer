@@ -38,6 +38,17 @@ Each component lists when to use it, when not to, its required states, and acces
 - **States:** entering, visible, with optional Undo, dismissing.
 - **A11y:** `role="status"` (or `alert` for urgent); dismiss button; stays at least 5 seconds and pauses on hover and focus.
 
+## Tooltips
+
+- **Use:** extra context for something already on screen: a definition, the exact value, or who changed it and why.
+- **Structure:** always the same three parts, top to bottom.
+  1. **Header:** the title in bold on the left; the scope (period, unit) in secondary text on the right. Nothing else.
+  2. **Body:** label and value rows in a table, labels left in secondary text, values right-aligned and tabular. A result row gets a rule above it and weight 600. Put a shared qualifier (period, unit) in the header once, not in every label.
+  3. **Footer:** notes and attribution, below a hairline divider. Quote a note, then "who, when" in secondary text.
+- **Avoid:** text that restates the title or the trigger (a hand-edit pencil doesn't need "not calculated"); mixing prose and figures on one line; more than one total; actions or links (use a popover); content needed to complete a task.
+- **States:** hidden, shown on hover and focus, positioned to stay inside the viewport.
+- **A11y:** the trigger is focusable and shows the same tooltip on focus; Escape hides it; the trigger has an accessible name.
+
 ## Menus
 
 - **Use:** a list of actions or options tied to one control.
