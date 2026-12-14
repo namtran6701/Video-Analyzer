@@ -1,6 +1,6 @@
 # Motion Library
 
-Reusable moves, each a Remotion component built once per project. Frame counts at 30fps. Everything keys to a spoken word: `wordStart(i)` from `docs/vo_words.json` (see `toolchain.md`), so a move's frame 0 is the start of its word. Entrances use `pop()` + `enter()` from `kit/layouts.tsx` (ease-out cubic, 0.4s, no overshoot), per nam-design-principle Motion. The camera is locked on every shot (style guide, Locked camera); only C1, C14 and C15 move it, with the `cubic` ease (no overshoot). Cards use the one `CARD` style; props come from `kit/props.tsx`, icons from `kit/icons.tsx`. Nothing animates out.
+Reusable moves, each a Remotion component built once per project. Frame counts at 30fps. Everything keys to a spoken word: `wordStart(i)` from `docs/vo_words.json` (see `toolchain.md`), so a move's frame 0 is the start of its word. Entrances use `pop()` + `enter()` from `kit/layouts.tsx` (ease-out cubic, 0.4s, no overshoot), per nam-design-principle Motion. The camera is locked on every record, photo and aerial (style guide, Locked camera); only C1, C14 and C15 move it, with the `cubic` ease (no overshoot). Film beats (C19–C23, `kit/film.tsx`) sit on the studio void with the slow `Studio` push and focus-in entrances (style guide, Film beats). Cards use the one `CARD` style; props come from `kit/props.tsx`, icons from `kit/icons.tsx`. Nothing animates out.
 
 | # | Move | Used in |
 |---|---|---|
@@ -22,6 +22,15 @@ Reusable moves, each a Remotion component built once per project. Frame counts a
 | C16 | Gag cutaway | Punchline after an ironic fact or a botched response |
 | C17 | Built prop | Acting out a claim: a program switching off, a vote flipping, a deadline circled, a price question |
 | C18 | Callback | The ending answers the opening gag on screen |
+| C19 | Film headline | Any idea that fits in two short lines |
+| C20 | Count-up | A figure the narration builds toward |
+| C21 | Punchline snap | The episode's one key number, after the music drop |
+| C22 | Column compare | Two cases side by side on the void |
+| C23 | Hero object | The physical thing the story is about, lit like a product |
+| C24 | Push-through | Handing one idea to the next through a shared detail |
+| C25 | Spoken words | The hook line or a quote, word by word on the voice |
+| C26 | Keynote ratio | Two amounts compared at true length, with the multiple |
+| C27 | Lockup | The last 1.2s of every episode |
 
 ## Specs
 
@@ -74,7 +83,7 @@ Coastal cities: USGS ends in blocky steps over open water. Check the coast in st
 - Center the cluster in the zone; one scale for the header and the line under it. Always with C11.
 
 ### C7 Big number
-- The figure in `finding`, 600 weight, ~10–14% of frame height, with a short `secondary` label naming what, place and period. It can sit on the canvas or in one `CARD`. It rolls in with `Roll` (charts.tsx) and settles exactly on its spoken word. A small supporting graphic (icons, a bar) is fine if it doesn't imply a ratio the label doesn't state. No glow, no eyebrow.
+- In a film beat, use C20 or C21 instead. Elsewhere: the figure in `finding`, 600 weight, ~10–14% of frame height, with a short `secondary` label naming what, place and period. It can sit on the canvas or in one `CARD`. It rolls in with `Roll` (charts.tsx) and settles exactly on its spoken word. A small supporting graphic (icons, a bar) is fine if it doesn't imply a ratio the label doesn't state. No glow, no eyebrow.
 
 ### C8 Place label
 - Plain sentence-case type, 600 weight, ~3% of frame height: `text` on the canvas, `onImage` on aerials. No pill, no tinted wash, no colored rule. Pops with `pop()`/`enter()` on the name's first syllable. Sits next to the thing it names with a short leader line, never covering it, and inside 88% of the frame width.
@@ -115,3 +124,31 @@ Coastal cities: USGS ends in blocky steps over open water. Check the coast in st
 
 ### C18 Callback
 - When the opening sets up a gag or question, the ending brings the same visual back and resolves it on the word that names it (struck through, answered, switched), then cuts to the answer. Short: 1.5–2.5s.
+
+### C19 Film headline
+- `Headline` in `Studio`: one or two lines at ~84px, setup line in `setup`, the point in `text` (or `finding` if it is the answer). Each line slides up out of its mask on its word, ~10 frames apart. Top third of the frame, left-aligned at 72px; the rest of the frame stays empty or holds one number or object.
+
+### C20 Count-up
+- `Count` starts on the word that introduces the value and settles in ~0.6s on the verified number, with a `tick` in the mix where it lands. Always has a label under it (what, per what) and a `Proof` line above it when it is a change.
+
+### C21 Punchline snap
+- `Snap` in `finding`, ~170px, on the word that states it. The bed drops out 1–1.5s before (`film_mix.mjs --drop a,b --hit b`). Once per episode. The camera lean is back at center.
+
+### C22 Column compare
+- Two `Focus` columns (~450px each) split by a `Divider` that grows when the second case enters. Each column: line icons (lit in its tone on their words), a label, a `Proof` line, the number (C20 or C21), a short unit line. `Studio lean` keys favor the column being described by ~36px and return to 0 before the punchline.
+
+### C23 Hero object
+- `HeroObject3D` (real 3D, `film3d.tsx`) or the flat `HeroObject`, with the episode's object face built for its story. Present it once early (often in the hook, under a C19 headline) and change its state later (a line highlights in `finding`, a value changes) instead of adding new props. Keep it above the caption band.
+
+### C24 Push-through
+- `PushThrough at dur origin from to`: the outgoing shot accelerates into `origin` (8x, blurring past 40%) and the next shot resolves out of it from 55% of `dur` (focus-in, settling from 108%). With `HeroObject3D`, set its `dive` to the same `at` and `dur` with `uv` on the detail, and pass `zoom={1}`. 30–34 frames. A `--whoosh` peaking ~2/3 of the way in. One or two per episode.
+
+### C25 Spoken words
+- `Words`: each word focus-snaps in on its `wordStart()`; color the key words `finding`. Under ~8 words, in the top third.
+
+### C26 Keynote ratio
+- `Ratio`: two pill bars (56px, round ends) at true relative length growing on their words, the larger or newer in `finding`, the other in `faint`; the multiple snaps in above at ~170px; `note` states place, period and units.
+
+### C27 Lockup
+- `Lockup` on the studio void after the resource card, ~36 frames, with `--sting` (a low drop, never a chime) at its first frame. No source tag, no captions.
+

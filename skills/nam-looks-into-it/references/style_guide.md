@@ -40,13 +40,16 @@ Light mode only, values from nam-design-principle `foundations.md` and `data.md`
 
 | Role (`tokens.ts`) | Value | Use |
 |---|---|---|
-| `bg` | #f5f5f5 canvas | Frame background behind cards, charts and props |
+| `studio` | white radial void | Background of every film beat (`Studio` in `kit/film.tsx`). The only gradient allowed |
+| `bg` | #f5f5f5 canvas | Background behind record crops and charts outside film beats |
 | `surface` | #ffffff | Cards, record crops, props. One card style: `CARD` in `kit/layouts.tsx` (radius 24, hairline `separator` border, `shadow`) |
-| `text` | #1d1d1d label | Titles, numbers, labels |
+| `text` | #1d1d1f label | Titles, numbers, labels, the point half of a two-tone line |
+| `setup` | #86868b | The setup half of a two-tone line, big type only; proof lines under big numbers |
+| `faint` | #d2d2d7 | Unlit icons, dividers on the void |
 | `secondary` | #6e6e6e | Sub lines (units, place, period), axis labels, de-emphasized states |
 | `separator`, `separatorStrong` | #dedede, #c7c7c7 | Hairlines, baselines, dashed thresholds, empty slots, "off" switches, non-finding seats |
 | `fill`, `bubble` | #f1f1f1, #e9e9eb | Icon squares, placeholder lines, chat bubbles from the other side |
-| `finding` | #2b6cb0 (chart-1) | The answer: key bar, new value, rolled number, underline mark. Used sparingly |
+| `finding` | #0071e3 (chart-1) | The one accent: the answer, key bar, punchline number, underline mark. Used sparingly, never on two competing things in one frame |
 | `context` | #8a8a8a (chart-muted) | Everything compared against the finding |
 | `alert` | #d92d20 destructive | Status only: a failure, a no, a strike-through. Never for emphasis |
 | `success` | #16a34a | Status only: a yes, something that is on or passed |
@@ -57,7 +60,7 @@ Status colors always pair with an icon or a word (`Mark`, "Failed"). Source scre
 
 ## Type
 
-One family: Inter, weights 400, 500 and 600 only (`fonts.ts`), sentence case everywhere, no uppercase labels. Titles and numbers at 600 with -0.02em tracking; sub lines at 400–500 in `secondary`. Numbers use tabular figures. Big numbers carry place, period and units in a short sub line. Size floors per `kit/zone.ts` (`MIN`) and data.md's video sizes: titles 56px+, values 36px+, axis text 28px+ (34px framecheck floor).
+One family: Inter, weights 400, 500, 600 and 700 (`fonts.ts`), sentence case everywhere, no uppercase labels. Film headlines and big numbers at 700 with tracking that tightens with size (-0.045em at 80px+, `filmType()`); other titles and numbers at 600 with -0.02em tracking; sub lines at 400–500 in `secondary`. Numbers use tabular figures. Big numbers carry place, period and units in a short sub line. Size floors per `kit/zone.ts` (`MIN`) and data.md's video sizes: titles 56px+, values 36px+, axis text 28px+ (34px framecheck floor).
 
 ## Source tags
 
@@ -87,11 +90,12 @@ Motion communicates state; it never decorates (foundations.md, Motion). Every mo
 
 - Hard cut on the word is the default between shots.
 - The C1 zoom is continuous: one Earth Studio camera move, or on the fallback a globe-to-flat handoff that is the only cross-fade in the video (6 frames).
-- Entrances: `pop()` in `kit/layouts.tsx` is an ease-out cubic over 0.4s with no overshoot; apply it with `enter(p)` (rise 18px, scale 0.97 → 1). No bounce, no spring overshoot, no fades on overlays. Nothing animates out; everything leaves on the next cut.
+- Entrances on records, photos and aerials: `pop()` in `kit/layouts.tsx` is an ease-out cubic over 0.4s with no overshoot; apply it with `enter(p)` (rise 18px, scale 0.97 → 1). No bounce, no fades on these overlays.
+- Entrances in film beats: `Focus`, `Headline`, `Count` and `Snap` in `kit/film.tsx` come into focus on a critically damped spring (blur to sharp, rise, settle from 104%), no overshoot. Nothing animates out; everything leaves on the next cut.
 - State changes act out the claim on its word: something switches off, flips, fills, extends, prints, gets struck through or moves from one place to another. Short and eased (8–14 frames), landing on the word. One idea per beat; don't reuse a signature move across beats.
 - Before-and-after uses a wipe (C5). No other wipes, no whip pans, no glitch.
 - C15 snap punch-ins and C16 gag cutaways are hard cuts or 4–6 frame snaps, never fades.
-- **Locked camera.** Screenshots, records, line crops, photos and aerials sit still for their whole shot. No push, no drift, no scroll, no Ken Burns, and no motion-studio `drift()` on holds; this overrides motion-studio's "holds never sit dead still" rule. Every per-frame scale or sub-pixel move on text and fine detail reads as shake on a phone. The frame changes by cutting on the stressed word and by overlays and props acting on top. The only camera moves in an episode are the C1 zoom, the C14 tilt and C15 snaps; none of them move during a hold.
+- **Locked camera.** Screenshots, records, line crops, photos and aerials sit still for their whole shot. No push, no drift, no scroll, no Ken Burns, and no motion-studio `drift()` on holds; this overrides motion-studio's "holds never sit dead still" rule. Every per-frame scale or sub-pixel move on text and fine detail reads as shake on a phone. The frame changes by cutting on the stressed word and by overlays and props acting on top. The only camera moves on these are the C1 zoom, the C14 tilt and C15 snaps; none of them move during a hold. Film beats are the exception: they sit on the studio void with no fine detail, so `Studio` pushes in at most 3% over the shot and may lean toward the side that's talking, returning to center before a reveal. Check them muted at phone size for shimmer; if type shimmers, drop the push to 0 for that shot.
 - Keep transforms on whole pixels: round positions, and scale images once to their final size rather than animating `scale` on them.
 - Give viewers time: hold each settled frame at least ~1.5s, and the hero at least 2s after its finding lands (data.md, Charts in video). If a beat can't breathe, add a pause to the voiceover at the row gap or merge shots, not faster cuts.
 
@@ -123,22 +127,58 @@ Google Earth, Earth Studio and Google Maps are the default for the C1 zoom, aeri
 
 - The narrator voice on top, clean and consistent. Light noise cleanup only if needed.
 - A quiet, steady bed (Lyria per genmedia-assets, or a licensed track) ducked well under the voice.
-- SFX: a whoosh on the zoom and C15 snaps, a light tick on labels and the finding reveal, and a comedic sting (record scratch, buzzer, sad horn) on a C16 gag when it earns it. One sting every 15s at most.
+- The music drop, once per episode, on the punchline number: the bed fades out over ~5 frames at the start of the line that sets it up, the voice runs alone for 1–1.5s, the number snaps in (`Snap`) on its word with a low hit, and the bed returns over 0.5s. `scripts/film_mix.mjs --drop a,b --hit b`. A pause that already exists in the voiceover is the best place for it; don't retime the narration to make one.
+- SFX: a whoosh on the zoom and C15 snaps, a light tick on labels, a count landing and icons lighting (`--tick`), and a comedic sting (record scratch, buzzer, sad horn) on a C16 gag when it earns it. One sting every 15s at most.
 - Loudness about -14 LUFS per motion-studio.
 
 ## Design principles (nam-design-principle)
 
 The design system is the look, not a checklist bolted on at the end. Read `~/.claude/skills/nam-design-principle/SKILL.md`, `foundations.md` (color, type, layout, motion, icons, writing), `components.md` (cards) and `data.md` (Charts in video) at step 2; it is manual-only, so read the files directly. Where it conflicts with this guide, this guide wins only on format (9:16, safe zones, captions, the faint source tag); on look, copy, data and motion, the principles win.
 
-- **Light canvas, one card style.** `bg` canvas, `surface` cards from `CARD`. Not everything goes in a card: charts, quotes and photos sit on the canvas; cards hold a single number, a control-like prop, a list.
+- **Studio void, few cards.** Film beats sit on the `studio` void with type and numbers straight on it, never in a card. `CARD` is for props that are UI objects (a switch, a form, a list); charts, quotes and photos sit on the canvas.
 - **Icons and motion over sentences.** Nam reads text-heavy frames as lazy. Labels are a word or a number; a line of on-screen copy is a short pull quote or a resource row, never narration retyped. Name things with universally readable icons in one line family (`kit/icons.tsx` is the base; draw what the episode needs in the same 48-unit, stroke-3 style), and status with `Mark`. Introduce an icon next to its word once, then let the icon alone name that thing in later shots. Real people appear as themselves (a licensed photo or official portrait), not an initials avatar.
 - **No colored accent stripes and no tinted label boxes.** Labels are plain type. Emphasis on a record is a 6px `finding` underline or a 5px rounded `finding` box, not a highlighter wash.
 - **No middle dots** in on-screen text, labels or tags. Use commas, a line break, or a smaller second line.
 - **Copy:** sentence case, no "quiet" or "real" filler, no two-word sentence strings, no eyebrow stacked above a title (fold it into the sub line), no made-up stats. Emphasize 1–3 key words (600 weight plus underline), never a whole sentence.
 - **Props behave like real UI.** Borrow interface conventions people already know (switches, chat bubbles, calendars, checklists, receipts, progress) so a prop reads instantly. Destruction gags (paper tearing and falling) read as cheap; Nam rejected one.
-- **Surfaces:** no glows, no text shadows on the canvas, no cream backgrounds, no dithering, no sparkle icons, no pulsing dots, no gradients.
+- **Surfaces:** no glows, no text shadows on the canvas, no cream backgrounds, no dithering, no sparkle icons, no pulsing dots, no gradients except the studio void and the light on a `HeroObject`. Emoji never stand in for icons.
 - **No dead space:** fill an empty half with the evidence, a prop or the place; rebalance side-by-side boxes. Framecheck warns on halves under 12% covered.
-- **Captions** sit on `rgba(29,29,29,.82)` with radius 12 (`<Captions backing=... />`); they are the one dark element on the canvas.
+- **Captions:** on film beats, plain `text` with no box (`<Captions {...studioCaptions} />`). On aerials, photos and busy records they sit on `rgba(29,29,29,.82)` with radius 12.
+
+## Film beats (Apple-film look)
+
+The channel's signature, approved Dec. 2026. Apple films feel expensive because of restraint, not effects: one idea per frame, set huge, on empty space, with motion that settles instead of bouncing. Use film beats for every shot that carries an idea in type or a number (the hook claim, the finding, the comparison, the takeaway). Fireship tempo, gags and records stay as they are; the contrast between the two is part of the joke.
+
+- **One idea per frame, huge.** A headline at ~84px or a number at ~170px, with ~50–60% of the frame empty. If a frame needs a second idea, it is a second shot.
+- **Two-tone lines.** Setup in `setup` gray, the point in `text`: "Same rule. / Different outcome." The emphasis lives in the type, so no boxes, highlights or underlines on the void.
+- **One accent.** `finding` marks the one thing that matters in the frame (the punchline number, the answer). Everything else is ink and gray.
+- **Numbers that build count, the punchline snaps.** A figure the narration builds toward counts up (`Count`) and lands on its word. The episode's one punchline number arrives with no count: the music drops, then it snaps into focus (`Snap`) on its word. Under every big number that summarizes a change, keep its receipt (`Proof`: before → after) so the viewer sees where it came from.
+- **Hero object.** When an episode has a physical thing at its center (a document, a device, a sign, a ticket), build its face once and present it with `HeroObject`: tilted in 3D, lit from above, with a contact shadow. Change its state across the episode rather than introducing new props.
+- **Columns, not cards.** Compare two things as two columns on the void split by a `Divider`, each with its line icons (lit in its tone, unlit in `faint`), its label, its proof line and its number. The camera leans toward the column being described and is centered when the punchline lands.
+- **Motion:** entrances only, each on its word: lines slide up out of a mask (`Headline`), blocks come into focus (`Focus`). The `Studio` push runs the whole shot. Nothing bounces, nothing exits.
+- **Push-through between ideas.** One or two per episode, where one idea hands off to the next: the camera dives into the detail that connects them (the line on the object, the number) and the next shot resolves out of it (`PushThrough`; with `HeroObject3D` set `dive` and `zoom={1}`). The next shot's first element must be on screen when the handoff starts at 55% of the dive, or the frame goes empty. Never into or out of a gag; gags stay hard cuts so the contrast lands.
+- **Words in sync with the voice.** For the hook line or a short quote, each word appears on its own word timing (`Words`). Once or twice per episode; captions still run.
+- **Keynote comparison.** For "this vs that" amounts, pill bars at true relative length with the multiple set huge above them (`Ratio`), place, period and units in its note line. Use `Bars` when there are more than two cases.
+- **Hero object in 3D.** `HeroObject3D` renders the object in real 3D with React Three Fiber (no Blender): a thin slab with the face still on its front, studio-lit, turning slowly, with a floor shadow. Build the face as a 2D composition, render it once to `public/hero/face.png`, and keep the object above the caption band. Use the flat `HeroObject` when 3D adds nothing. Blender stays for photoreal plates only (style guide's Studio tools in toolchain.md).
+- **Lockup.** Every episode ends on the channel lockup (`Lockup`, ~1.2s) after the resource card, with the sting. Same words, same size, same sound every time: that's what makes the videos read as one series.
+
+## Shooting B-roll
+
+Five seconds of the real place beats any satellite still. When Nam can film: tripod or a locked phone, 4K at 60fps (slowed to 50% for a calm hold), the subject a third into the frame with clean space where type will go, golden hour or overcast light, close-ups with shallow focus on one detail (a sign, a meter, a door). No faces of residents without consent. In the edit, B-roll is locked like other imagery and carries the channel grade (`grade` in `tokens.ts`; `Backdrop grade`).
+
+## Channel grade
+
+Own footage and licensed photos get the one channel grade (`grade` in `tokens.ts`: slightly lifted, softer, less saturated) so they sit with the studio void. Never on records, screenshots, documents or Google imagery: evidence keeps its own colors.
+
+## Sound identity
+
+The same small set of sounds every episode, so the channel is recognizable with eyes closed: a dry click (labels, a count landing, icons lighting), a low hit (the punchline snap), a soft whoosh (push-throughs) and the sting, a low sub drop with a short air tail (the lockup).
+
+**No chimes.** Nam dislikes chime sounds: no chimes, bells, dings, glockenspiel, notification tones or melodic notes in sound effects, stings or transitions, whether synthesized, licensed or generated. Every sound effect is a click, a thump, air or a sub drop. Music beds are fine, but avoid beds built on bells or chimes. `scripts/film_mix.mjs` synthesizes all four, so nothing needs a license; drop licensed recordings into `public/sfx/<name>.wav` to replace any of them. The music drop happens once, before the punchline.
+
+## Polish pass
+
+Before the final render, check the storyboard stills at full size for what viewers feel but don't notice: big type optically aligned to the same left edge across shots (numbers with a "+" or "$" may need a few px of nudge), tight tracking on every headline, no orphan word on a line by itself, numbers in a column aligned on their right edge or centered as a group, the same top margin for headlines across film beats, icons on the same baseline, and nothing within 8px of another element's edge by accident.
 
 ## Animation variety
 

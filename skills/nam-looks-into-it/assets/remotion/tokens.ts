@@ -7,13 +7,15 @@ export const HEIGHT = 1920;
 export const color = {
   bg: "#f5f5f5", // canvas
   surface: "#ffffff",
-  text: "#1d1d1d", // label
+  text: "#1d1d1f", // label, and the point of a two-tone line
+  setup: "#86868b", // the setup half of a two-tone line, big type only (film.tsx)
+  faint: "#d2d2d7", // unlit icons, dividers on the studio void
   secondary: "#6e6e6e", // secondary-label
   separator: "#dedede",
   separatorStrong: "#c7c7c7", // dashed rules, empty slots
   bubble: "#e9e9eb", // message bubbles (the other side of a conversation)
   fill: "#f1f1f1",
-  finding: "#2b6cb0", // chart-1: the answer, key bar, new value
+  finding: "#0071e3", // chart-1: the answer, key bar, new value. The one accent
   context: "#8a8a8a", // chart-muted: everything compared against the finding
   alert: "#d92d20", // destructive: status only (a failure, a no)
   success: "#16a34a",
@@ -22,10 +24,17 @@ export const color = {
   shadow: "0 1px 2px rgba(0,0,0,.06), 0 8px 24px rgba(0,0,0,.08)", // the one card shadow
 } as const;
 
+// The studio void behind film beats: soft overhead light falling off to the floor. The only gradient in the look.
+export const studio = "radial-gradient(120% 70% at 50% 34%, #ffffff 0%, #fbfbfd 45%, #ececf0 100%)";
+
+// Channel grade for own B-roll and licensed photos so they sit with the studio void: a touch lifted, softer, less saturated.
+// CSS filter; for <OffthreadVideo> pass it in style. Never on records, screenshots or Google imagery.
+export const grade = "saturate(0.9) contrast(0.95) brightness(1.04)";
+
 export const radius = { control: 12, card: 24 } as const;
 
 export const font = {
-  display: "'Inter', -apple-system, 'Helvetica Neue', Arial, sans-serif", // titles, numbers (600)
+  display: "'Inter', -apple-system, 'Helvetica Neue', Arial, sans-serif", // titles (600); film headlines and big numbers (700)
   ui: "'Inter', -apple-system, 'Helvetica Neue', Arial, sans-serif", // body, captions, source tags
 } as const;
 

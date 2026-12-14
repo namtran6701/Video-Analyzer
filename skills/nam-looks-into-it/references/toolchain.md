@@ -4,7 +4,7 @@ Remotion is the whole pipeline: motion-studio's 2D lane, `@remotion/three` for t
 
 ## Setup
 
-Per motion-studio and the repo CLAUDE.md: a project in `projects/YYYY-MM-DD_news_<city-slug>/`, `npx create-video@latest` (blank), workspace install from the repo root, `npm i -E @remotion/media @remotion/three three @react-three/fiber` pinned to the project's Remotion, plus `gsap @remotion/gsap` when the lane plan uses GSAP. Copy motion-studio's `scripts/motion.ts`, `camera.ts`, `camera3d.tsx`, `kit.tsx`, `captions.tsx` and `finish.tsx` → `src/lib/`, and this skill's `tokens.ts` → `src/`.
+Per motion-studio and the repo CLAUDE.md: a project in `projects/YYYY-MM-DD_news_<city-slug>/`, `npx create-video@latest` (blank), workspace install from the repo root, `npm i -E @remotion/media @remotion/three three @react-three/fiber @react-three/drei` pinned to the project's Remotion, plus `gsap @remotion/gsap` when the lane plan uses GSAP. Copy motion-studio's `scripts/motion.ts`, `camera.ts`, `camera3d.tsx`, `kit.tsx`, `captions.tsx` and `finish.tsx` → `src/lib/`, and this skill's `tokens.ts` → `src/`.
 
 ## Who does what
 
@@ -30,7 +30,7 @@ Reach for a tool when it makes the shot clearly better, not by default. The lane
 |---|---|---|---|
 | GSAP via `@remotion/gsap` (`DrawSVGPlugin`, `MotionPathPlugin`, `SplitText`) | 2D | C2 boundary draw, C3 points staggering along a route, tracing a bus line or commute, C4 lines drawing, C9 arrows | stroke-dashoffset with `kit.tsx` |
 | `motion.ts` springs | 2D | Label, pin and card pops | none needed |
-| React Three Fiber | 3D real-time | C1 globe; a tilted map with data columns rising from the satellite image (counts per tract or intersection) | flat C3 |
+| React Three Fiber | 3D real-time | C1 globe; C23 hero object and its C24 dive (`film3d.tsx`); a tilted map with data columns rising from the satellite image (counts per tract or intersection) | flat C3; flat `HeroObject` |
 | Blender MCP (0 to 3 plates, built and rendered through the MCP per motion-studio `references/blender.md`) | 3D offline | A premium C1 globe (atmosphere glow, clouds, night lights); C14 terrain tilt for flooding, drainage or hills; a water level tied to a sourced flood elevation | R3F globe; C3 on flat imagery |
 | Adobe `media_enhance_speech` | audio | Cleaning Nam's take (room echo, phone mic) before transcription; keep the original and compare | ffmpeg high-pass plus loudness |
 | Adobe `image_remove_background` | asset | Nam cutout (C10); layering public photos for parallax | split layout |
@@ -148,6 +148,10 @@ await page.locator(selector).screenshot({ path: "public/evidence/r05-311-table.p
 | A number that counts up to its word | `Roll` in `charts.tsx` (SVG digit strips that settle right to left, plain text once landed) |
 | Naming a thing without words, a yes/no status | `Icon`, `Mark` in `icons.tsx`; add the icons an episode needs in the same 48-unit, stroke-3 line style |
 | A prop that acts out a claim | Build it per episode on `CARD`, `pop`/`enter` and the role colors (style guide, Built props) |
+| The story's object in real 3D, or a camera dive into it | `film3d.tsx`: `HeroObject3D face aspect at span center size turn dive`. Render the face first: a 2D composition sized like the face, `npx remotion still Face public/hero/face.png`. ThreeCanvas only draws on frame changes while rendering; the kit redraws once the texture loads |
+| Handing one idea to the next, words on the voice, two amounts at true length, the closing lockup | `film.tsx`: `PushThrough`, `Words`, `Ratio`, `Lockup` |
+| A film beat: headline, number, comparison or hero object on the void | `film.tsx`: `Studio` (void plus push, `span` = the shot's frames, optional `lean`), `Headline`, `Focus`, `Count`, `Snap`, `Proof`, `Divider`, `HeroObject`, `filmType()`, `studioCaptions` |
+| The sound identity: music drop, ticks, hit, whoosh, sting | `node ~/.claude/skills/nam-looks-into-it/scripts/film_mix.mjs --vo public/vo.wav --music public/music.wav --out public/mix.wav --drop a,b --hit b --tick t1,t2 --whoosh t --sting t` (seconds; `b` is the punchline word's start; `--vo none` for a section without narration). Files in `public/sfx/` (tick, hit, whoosh, sting) replace the built-in synths |
 
 `scripts/framecheck.mjs` renders frames with `inputProps { framecheck: true }`. `<CheckProbe />` then measures what the browser laid out, and the script reports problems by time range. It takes ~30s for 70 frames, and it skips frame 0 (the thumbnail) unless asked.
 

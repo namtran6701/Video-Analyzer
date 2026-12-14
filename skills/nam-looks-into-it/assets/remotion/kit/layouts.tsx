@@ -5,7 +5,7 @@ import { fitText, measureText } from "@remotion/layout-utils";
 import { useEffect, useState, type ReactNode } from "react";
 import { continueRender, delayRender, Img, interpolate, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { Easing } from "remotion";
-import { color, font, motion, radius } from "../tokens";
+import { color, font, grade as gradeFilter, motion, radius } from "../tokens";
 import { SourceTag } from "../ui";
 import { MIN, zone, type Box } from "./zone";
 
@@ -53,7 +53,8 @@ export const fit = (text: string, w: number, max: number, min: number, face: { f
 };
 
 // Full-frame photo or aerial behind a layout, cover-fit, dimmed so type and crops read on it. Locked: it never moves.
-export const Backdrop = ({ src, w, h, dim = 0.45, blur = 0, cx = 0.5, cy = 0.5 }: { src: string; w: number; h: number; dim?: number; blur?: number; cx?: number; cy?: number }) => {
+// `grade` applies the channel grade (tokens.ts) to own footage and licensed photos; never to records or Google imagery.
+export const Backdrop = ({ src, w, h, dim = 0.45, blur = 0, cx = 0.5, cy = 0.5, grade = false }: { src: string; w: number; h: number; dim?: number; blur?: number; cx?: number; cy?: number; grade?: boolean }) => {
   const { width, height } = useVideoConfig();
   const k = Math.max(width / w, height / h);
   const pw = Math.round(w * k);
@@ -62,7 +63,7 @@ export const Backdrop = ({ src, w, h, dim = 0.45, blur = 0, cx = 0.5, cy = 0.5 }
   const top = Math.round(Math.min(0, Math.max(height - ph, height / 2 - ph * cy)));
   return (
     <div data-check="fill" style={{ position: "absolute", inset: 0, overflow: "hidden" }}>
-      <Img src={staticFile(src)} style={{ position: "absolute", left, top, width: pw, height: ph, filter: blur ? `blur(${blur}px)` : undefined, transform: blur ? "scale(1.04)" : undefined }} />
+      <Img src={staticFile(src)} style={{ position: "absolute", left, top, width: pw, height: ph, filter: [blur ? `blur(${blur}px)` : "", grade ? gradeFilter : ""].join(" ").trim() || undefined, transform: blur ? "scale(1.04)" : undefined }} />
       <div style={{ position: "absolute", inset: 0, background: `rgba(0,0,0,${dim})` }} />
     </div>
   );
