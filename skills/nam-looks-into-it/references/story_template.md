@@ -37,14 +37,14 @@ Facts in a row read as a list; Nam called that "disconnected". Make the script o
 - **Bridge lines.** End each beat on the words that set up the next, and open the next on them (a consequence that raises "who decided that?", a rhetorical "why not just...?" that leads into the data).
 - **Name a resident post's role.** A resident post or complaint needs one clause tying it to the thread question, or it reads as a random aside.
 - **Gags carry the thread.** An opening gag works best when the ending can call it back and resolve it (C18).
-- **Jokes carry a number.** A jab line should also deliver the next fact, so the laugh and the finding land together.
+- **Choose who delivers the joke.** A straight factual line can set up a visual punchline. Keep facts independently sourced and legible.
 - Read the draft aloud for handoffs before recording; fixing flow after the voiceover costs a new take.
 
 ## Laying the script against the visuals
 
-- One spoken line per production-sheet row. Split a line into two rows if it needs two base visuals.
+- Map every spoken line to a production-sheet row. Several rows can share one evolving scene. Split a line only when a new image adds information.
 - The stressed word (usually the number or the place at the end of the sentence) is where the cut or reveal lands.
-- The hero visual gets the longest hold in the video (3 to 6s), from the line that sets up the measure through the line that states the finding.
+- Keep the hero visual through the setup, reveal and reading time. Follow **Pace** in the style guide and time the hold after the figure settles.
 - The limit gets its own on-screen moment (a C6 callout on the record's footnote or coverage note) so it's visible, not buried in narration.
 - Every line that states a fact sits on a shot carrying that fact's source tag (C11).
 - Narration verbs match the record. If a slide counts "calls", the script says calls, not "police received" or "complaints", unless the record says who received them.

@@ -9,12 +9,32 @@ Vertical, local, evidence-first, and built on Nam's design system. The viewer sh
 - Caption band per motion-studio `references/voiceover.md`: bottom band 62–78% of the height. Reserve it before laying out any scene.
 - Source tags sit at the true bottom-left of the frame (see Source tags). Place labels and chart annotations use the middle 12–60% of the frame.
 
+## Visual storytelling
+
+Boston V5 is a benchmark for how shots connect. Choose images and actions specific to the new episode.
+
+- **Show the stakes.** Pair an abstract cost with a familiar bill and calculate the gap. Label both periods and areas. A household anecdote and two public medians answer different questions. For a wait, an hourglass can count through one documented applicant’s experience. Attribute the case and keep any uncertainty about typical waits visible.
+- **Let one object carry the idea forward.** In Boston an educator helped a toddler stack blocks. One block became a grid of 406 funded spots. The same grid filled to the reported enrollment threshold. Empty cribs would have suggested vacancies. Check what the image implies even with all words hidden.
+- **Make the main number unmistakable.** Establish the denominator first. On “one,” light up a single child in a group of fifteen and let the eye find it. Keep the period and projection visible. A comparison of funding and a past waitlist cannot establish anyone’s odds.
+- **Give consequences a human action.** Let recognition lead to curiosity, frustration, a response that offers hope, then a check on who it reached. Choose an ending the evidence supports. A child clutching a toy as the family packs can illustrate a reported plan to move. Label the illustration and keep the plan distinct from a confirmed move.
+- **Let the picture deliver the joke.** When humor fits, let the voice stay straight. Boston’s daycare search came back as a rental search for “Anywhere my baby doesn’t need a job.” The changed search makes the callback work. Skip a repeat of the opening parent shot or a second explanation. Aim at the absurd situation and protect the resident’s dignity.
+
 ## Pace
 
 - Brisk narrator pace, ~175 wpm, from the script and the voice prompt. Don't speed up the audio file.
-- Base visual changes every 1.5–2.5s; an overlay, C15 snap or C16 gag lands in between. Dense, never cluttered: one thing to look at per moment.
-- The hero visual holds 3–6s while the finding lands. Record screenshots hold just long enough to read the highlighted part.
-- Cut on the stressed word (the number, the place, the agency). No frame sits unchanged for more than ~2.5s outside the hero hold.
+- Time changes to new information. A single scene can span several lines. Carry an object, position or action across the cut so viewers know where to look. Remove stale labels when the question changes.
+- Start with these ranges and adjust after a phone-size playback. For anything viewers must read, count from when the necessary words and figures settle. Budget extra time for entrances and typing.
+
+| Visual | Starting range |
+|---|---|
+| Simple illustration | 2–3s |
+| Animated comparison | 3–5s |
+| Document or report excerpt | 4–6s for the relevant lines |
+| Main statistical reveal | 3–5s with the final value visible |
+| Human reaction or consequential action | 4–6s for the action and reaction |
+| Written visual punchline | 2–3s after the last word appears |
+
+A short C16 reaction clip follows its own timing. If a shot feels rushed, simplify the crop, merge scenes or leave a natural pause. Check whether a viewer can take in the main point and the caption in one pass.
 
 ## Tone
 
@@ -92,12 +112,12 @@ Motion communicates state; it never decorates (foundations.md, Motion). Every mo
 - The C1 zoom is continuous: one Earth Studio camera move, or on the fallback a globe-to-flat handoff that is the only cross-fade in the video (6 frames).
 - Entrances on records, photos and aerials: `pop()` in `kit/layouts.tsx` is an ease-out cubic over 0.4s with no overshoot; apply it with `enter(p)` (rise 18px, scale 0.97 → 1). No bounce, no fades on these overlays.
 - Entrances in film beats: `Focus`, `Headline`, `Count` and `Snap` in `kit/film.tsx` come into focus on a critically damped spring (blur to sharp, rise, settle from 104%), no overshoot. Nothing animates out; everything leaves on the next cut.
-- State changes act out the claim on its word: something switches off, flips, fills, extends, prints, gets struck through or moves from one place to another. Short and eased (8–14 frames), landing on the word. One idea per beat; don't reuse a signature move across beats.
+- A simple UI change can settle in 8–14 frames on its cue. Start a longer physical action early enough for the decisive moment to land on the spoken word. Give a character time to anticipate, act and react.
 - Before-and-after uses a wipe (C5). No other wipes, no whip pans, no glitch.
 - C15 snap punch-ins and C16 gag cutaways are hard cuts or 4–6 frame snaps, never fades.
 - **Locked camera.** Screenshots, records, line crops, photos and aerials sit still for their whole shot. No push, no drift, no scroll, no Ken Burns, and no motion-studio `drift()` on holds; this overrides motion-studio's "holds never sit dead still" rule. Every per-frame scale or sub-pixel move on text and fine detail reads as shake on a phone. The frame changes by cutting on the stressed word and by overlays and props acting on top. The only camera moves on these are the C1 zoom, the C14 tilt and C15 snaps; none of them move during a hold. Film beats are the exception: they sit on the studio void with no fine detail, so `Studio` pushes in at most 3% over the shot and may lean toward the side that's talking, returning to center before a reveal. Check them muted at phone size for shimmer; if type shimmers, drop the push to 0 for that shot.
 - Keep transforms on whole pixels: round positions, and scale images once to their final size rather than animating `scale` on them.
-- Give viewers time: hold each settled frame at least ~1.5s, and the hero at least 2s after its finding lands (data.md, Charts in video). If a beat can't breathe, add a pause to the voiceover at the row gap or merge shots, not faster cuts.
+- Use the reading ranges in **Pace**. Keep the main result readable for at least two seconds after the reveal settles.
 
 ## Asset rules
 
@@ -136,10 +156,10 @@ Google Earth, Earth Studio and Google Maps are the default for the C1 zoom, aeri
 The design system is the look, not a checklist bolted on at the end. Read `~/.claude/skills/nam-design-principle/SKILL.md`, `foundations.md` (color, type, layout, motion, icons, writing), `components.md` (cards) and `data.md` (Charts in video) at step 2; it is manual-only, so read the files directly. Where it conflicts with this guide, this guide wins only on format (9:16, safe zones, captions, the faint source tag); on look, copy, data and motion, the principles win.
 
 - **Studio void, few cards.** Film beats sit on the `studio` void with type and numbers straight on it, never in a card. `CARD` is for props that are UI objects (a switch, a form, a list); charts, quotes and photos sit on the canvas.
-- **Icons and motion over sentences.** Nam reads text-heavy frames as lazy. Labels are a word or a number; a line of on-screen copy is a short pull quote or a resource row, never narration retyped. Name things with universally readable icons in one line family (`kit/icons.tsx` is the base; draw what the episode needs in the same 48-unit, stroke-3 style), and status with `Mark`. Introduce an icon next to its word once, then let the icon alone name that thing in later shots. Real people appear as themselves (a licensed photo or official portrait), not an initials avatar.
+- **Icons and motion over sentences.** Nam reads text-heavy frames as lazy. Keep labels short. Reserve longer copy for a useful quote, resource or in-scene detail such as a search query. Let captions carry the narration. Name things with universally readable icons in one line family (`kit/icons.tsx` is the base; draw what the episode needs in the same 48-unit, stroke-3 style), and status with `Mark`. Introduce an icon next to its word once, then let the icon alone name that thing in later shots. Real people appear as themselves (a licensed photo or official portrait), not an initials avatar.
 - **No colored accent stripes and no tinted label boxes.** Labels are plain type. Emphasis on a record is a 6px `finding` underline or a 5px rounded `finding` box, not a highlighter wash.
 - **No middle dots** in on-screen text, labels or tags. Use commas, a line break, or a smaller second line.
-- **Copy:** sentence case, no "quiet" or "real" filler, no two-word sentence strings, no eyebrow stacked above a title (fold it into the sub line), no made-up stats. Emphasize 1–3 key words (600 weight plus underline), never a whole sentence.
+- **Copy:** sentence case, no "quiet" or "real" filler, no two-word sentence strings, no eyebrow stacked above a title (fold it into the sub line), no made-up stats. Use an underline sparingly to locate a specific phrase in a record. For a comparison, show the difference directly.
 - **Props behave like real UI.** Borrow interface conventions people already know (switches, chat bubbles, calendars, checklists, receipts, progress) so a prop reads instantly. Destruction gags (paper tearing and falling) read as cheap; Nam rejected one.
 - **Surfaces:** no glows, no text shadows on the canvas, no cream backgrounds, no dithering, no sparkle icons, no pulsing dots, no gradients except the studio void and the light on a `HeroObject`. Emoji never stand in for icons.
 - **No dead space:** fill an empty half with the evidence, a prop or the place; rebalance side-by-side boxes. Framecheck warns on halves under 12% covered.
@@ -177,6 +197,10 @@ The same small set of sounds every episode, so the channel is recognizable with 
 **No chimes.** Nam dislikes chime sounds: no chimes, bells, dings, glockenspiel, notification tones or melodic notes in sound effects, stings or transitions, whether synthesized, licensed or generated. Every sound effect is a click, a thump, air or a sub drop. Music beds are fine, but avoid beds built on bells or chimes. `scripts/film_mix.mjs` synthesizes all four, so nothing needs a license; drop licensed recordings into `public/sfx/<name>.wav` to replace any of them. The music drop happens once, before the punchline.
 
 ## Polish pass
+
+Watch once muted at phone size. Can a new viewer tell what changed, who is affected and why the last image answers the first? Check the frames between settled poses. Clear outgoing text before incoming labels occupy the same space. Keep screen direction, eye lines, expressions and the relative scale of props consistent.
+
+For a lift or handoff, inspect the approach, grip, movement, support and release. Keep feet planted under weight, hands touching the object until it is supported, and the object still after release. In Boston the whole carton had to clear the truck opening, sit on the cargo floor and stay there as the hand withdrew. Check depth, occlusion and contact shadows from the viewer’s angle.
 
 Before the final render, check the storyboard stills at full size for what viewers feel but don't notice: big type optically aligned to the same left edge across shots (numbers with a "+" or "$" may need a few px of nudge), tight tracking on every headline, no orphan word on a line by itself, numbers in a column aligned on their right edge or centered as a group, the same top margin for headlines across film beats, icons on the same baseline, and nothing within 8px of another element's edge by accident.
 

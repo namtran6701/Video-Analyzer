@@ -2,7 +2,9 @@
 
 City: __, Runtime: ~60s, 1080x1920, 30fps, Words: __ (target 160–180 at ~175 wpm), Thread question: __, Finding: __
 
-One row per spoken line. Est (s) = words ÷ 2.2 until the narration exists; then real durations from `vo_words.json`.
+Map each spoken line to a row. Reuse a scene across rows when the action continues. Estimate speech at ~175 words per minute plus pauses, then use the recorded durations from `vo_words.json`.
+
+In **Base visual**, describe what the viewer gains beyond the narration. In **Overlays**, note the cue, what carries into the next shot and how long the settled result remains readable. Use the style guide’s **Pace** ranges. Cite facts added on screen in **Source #** alongside the spoken claims.
 
 | Row | Beat | Line (exact) | Source # | Base visual (move) | Lane | Overlays (move on word) | Source tag text (C11) | Labels: place, period, units | Asset, license | Cut on word | Est (s) | Real (s) |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -13,7 +15,7 @@ One row per spoken line. Est (s) = words ÷ 2.2 until the narration exists; then
 | 5 | Records | (limit) | 2 | C6 footnote | 2D | highlight on "<word>" | Source: <Publisher>, <record> | | public/evidence/r05-… | | | |
 | 6 | Takeaway | | | C18 callback, then C12 resource card | 2D | | Source: <each resource's publisher> | | photo of the city | | | |
 
-Check: Est sums to ~60s within 5% (flag over ~75s). Each row's idea is a chart, prop or icon set, not a line of text. Every pair of rows has a bridge (story template, Story flow). Every line stating a fact has a source # and a source tag. Every number has place, period and units on screen. The C1 zoom lands by ~5s. The hero visual holds 4–8s and reveals on its word. Open claims appear nowhere as fact. Takeaway pays off the hook.
+Check: Est sums to ~60s within 5% (flag over ~75s). Each row's idea is a chart, prop or icon set, not a line of text. Every pair of rows has a bridge (story template, Story flow). Every line stating a fact has a source # and a source tag. Every number has place, period and units on screen. The C1 zoom lands by ~5s. The hero reveal lands on its word and stays readable after the motion settles. Open claims appear nowhere as fact. Takeaway pays off the hook.
 
 ## Requests needing Nam's OK
 | What | Why | Source | Count |

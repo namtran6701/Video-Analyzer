@@ -116,14 +116,14 @@ Coastal cities: USGS ends in blocky steps over open water. Check the coast in st
 ### C16 Gag cutaway
 - A meme, reaction image or movie/TV clip, full frame or a hard-cut insert over the record, 0.5–1.5s, on the beat right after the line it reacts to. Optional comedic sting (style guide, Audio).
 - It reacts to a sourced fact already on screen; it never states a fact itself. Aim it at the decision or the agency, never at residents.
-- Different gag every time, two or three per episode. A short caption only if the gag needs it. Clip music muted. Origin logged in `docs/assets.md`; no C11 tag on screen.
+- Use a cutaway only when it adds a distinct reaction. A short caption only if the gag needs it. Clip music muted. Origin logged in `docs/assets.md`; no C11 tag on screen.
 
 ### C17 Built prop
 - A small piece of familiar UI or a simple object, built for this episode on `CARD`, `pop`/`enter`, the icon family and the role colors, that acts out the claim with one state change on its word (on to off, blank to marked, empty to full, here to there). Design it from the claim, not from a past episode.
-- One prop idea per beat. Props carry no fact the narration doesn't state, and every factual prop shot keeps its C11 tag.
+- A prop can add a verified comparison or context beyond the narration. Keep the C11 tag for factual details. Label illustrative reconstructions and keep invented dialogue or searches separate from evidence.
 
 ### C18 Callback
-- When the opening sets up a gag or question, the ending brings the same visual back and resolves it on the word that names it (struck through, answered, switched), then cuts to the answer. Short: 1.5–2.5s.
+- Bring back the opening object or action in a changed state that answers the question. Match the decisive change to its spoken cue. For a typed joke, hold the completed line for the reading time in the style guide’s **Pace** section.
 
 ### C19 Film headline
 - `Headline` in `Studio`: one or two lines at ~84px, setup line in `setup`, the point in `text` (or `finding` if it is the answer). Each line slides up out of its mask on its word, ~10 frames apart. Top third of the frame, left-aligned at 72px; the rest of the frame stays empty or holds one number or object.
