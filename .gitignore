@@ -36,3 +36,6 @@ projects/*/.claude/
 projects/*/.agents/
 *.wav
 *.mp3
+
+# Python bytecode
+__pycache__/

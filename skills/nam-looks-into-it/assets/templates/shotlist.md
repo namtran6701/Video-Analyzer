@@ -4,6 +4,8 @@ City: __, Runtime: ~60s, 1080x1920, 30fps, Words: __ (target 160–180 at ~175 w
 
 Map each spoken line to a row. Reuse a scene across rows when the action continues. Estimate speech at ~175 words per minute plus pauses, then use the recorded durations from `vo_words.json`.
 
+For a short pivot or payoff, include any pause in **Est (s)** and fill **Cut on word** when the line cues a new visual. It can also land over a hold on the current shot. See **Narration rhythm** in the story template.
+
 In **Base visual**, describe what the viewer gains beyond the narration. In **Overlays**, note the cue, what carries into the next shot and how long the settled result remains readable. Use the style guide’s **Pace** ranges. Cite facts added on screen in **Source #** alongside the spoken claims.
 
 | Row | Beat | Line (exact) | Source # | Base visual (move) | Lane | Overlays (move on word) | Source tag text (C11) | Labels: place, period, units | Asset, license | Cut on word | Est (s) | Real (s) |

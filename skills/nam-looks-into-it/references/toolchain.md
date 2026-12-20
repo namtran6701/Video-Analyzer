@@ -10,7 +10,7 @@ Per motion-studio and the repo CLAUDE.md: a project in `projects/YYYY-MM-DD_news
 
 | Need | Tool | Why |
 |---|---|---|
-| Voice | `gemini_audio_tts`, `gemini-3.8-flash-tts`, voice `Iapetus` (SKILL.md step 3), or Nam's recording when supplied | One consistent narrator across episodes. Never a clone of a real person. |
+| Voice | Nam's own recording (SKILL.md step 3); `gemini_audio_tts` `Iapetus` only for a scratch timing track | One consistent narrator across episodes. Never TTS in the final, never a clone of a real person. |
 | Word timings | `gemini_transcribe` with `enable_word_timestamps: true` (genmedia-assets) | Every cut and overlay keys to a word. |
 | Globe-to-city zoom, aerials, map bases | Google Earth Studio exports, Google Earth or Maps captures (motion_library C1) | Best-looking imagery; allowed in editorial video with on-screen Google attribution (style guide) |
 | Fallback zoom imagery; city boundary always | `scripts/city_zoom.mjs` | NASA Blue Marble, USGS orthoimagery, Census TIGER: public domain, no key |

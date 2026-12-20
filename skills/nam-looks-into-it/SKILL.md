@@ -49,10 +49,14 @@ Before showing it, check the script against the story template's Story flow (one
 
 Also put in the sheet two or three ending options (see `references/story_template.md`, Takeaway) and the thumbnail plan, so the ending and cover are chosen before anything is rendered; endings were the most-revised part of past episodes.
 
+Read the narration aloud for the long–short rhythm in the story template's **Narration rhythm** section. Follow a longer setup or explanation with a spoken sentence of five words or fewer to land a turn, reaction or reveal, then return to a fuller sentence. Propose any changes to approved wording in the production sheet for Nam's approval before recording.
+
 Show Nam the production sheet and asset list, then **stop and wait for approval**.
 
 ### 3. Recording
-Default voice is the channel's TTS narrator: genmedia-assets `gemini_audio_tts`, model `gemini-3.8-flash-tts`, voice `Iapetus`, prompt `brisk, dry, deadpan local news explainer, quick and crisp, a little sarcastic`, written to `public/vo.wav`. Use the same voice and prompt every episode; don't audition others unless Nam asks. Never clone a real person's voice. If Nam supplies a recording instead (`public/nam.mp4` or `public/vo.wav`), use it; give Nam a recording sheet first (numbered lines, ~175 wpm, 9:16 framing with eyes a third down if on camera) and clean echo or hiss with Adobe `media_enhance_speech`, keeping the original. Then follow `references/toolchain.md`: extract audio, transcribe with word timestamps through genmedia-assets, align to the script, write `docs/vo_words.json`. If Nam changed a factual word while recording (a number, a name, a period), flag it before building. Real durations replace the estimates.
+Nam records every episode in their own voice (`public/nam.mp4` or `public/vo.wav`); never use TTS for the final narration and never clone a real person's voice. Give Nam a recording sheet first (numbered lines, ~175 wpm, 9:16 framing with eyes a third down if on camera) and clean echo or hiss with Adobe `media_enhance_speech`, keeping the original. For a timing draft before the take, a scratch track from genmedia-assets `gemini_audio_tts` (model `gemini-3.8-flash-tts`, voice `Iapetus`) is fine; it never ships. Then follow `references/toolchain.md`: extract audio, transcribe with word timestamps through genmedia-assets, align to the script, write `docs/vo_words.json`. If Nam changed a factual word while recording (a number, a name, a period), flag it before building. Real durations replace the estimates.
+
+Mark brief pauses on the recording sheet. Listen back for a conversational delivery that gives important figures and short payoff lines room to land. Use the recorded timing to carry the visual through a pause or cue a reveal on the stressed word.
 
 ### 4. Assets (gate)
 - C1 zoom: Google Earth Studio first (`references/motion_library.md`, C1). Nam registers the project and runs or approves the export in their own account; Claude can set up the keyframes in Nam's Chrome when Nam is signed in. Still run `scripts/city_zoom.mjs` (public domain, no key) for the boundary and the fallback.
@@ -94,6 +98,7 @@ Run motion-studio's critique loop (minimum 3 rounds, every score 8+, logged in `
 - a jab at the government with no record behind it, a claim about motive the records don't show, or humor aimed at residents or victims
 - a C16 reaction insert over 1.5s, a visual joke that repeats the voice or a typed punchline that disappears before viewers can read it
 - a rushed reveal, a cut made only to keep the timer moving, or a hold that outlasts the action, reading time and emotional beat
+- a stretch of similarly long spoken sentences, a short line that sounds like filler, or a pause or cut that swallows a quick turn or payoff
 - a transition that briefly stacks two labels, or an action where hands, feet, props, gaze or expressions break continuity
 - anything on the nam-design-principle don't-list or its AI-slop tells: colored accent stripes, tinted label boxes, middle dots, "quiet"/"real" filler, glows or text shadows on the canvas, any gradient other than the studio void, overlays that bounce (film-beat focus-ins are the only fades), uppercase labels, status colors used for emphasis, empty halves of the frame
 - a text-heavy frame: sentences in cards, narration retyped on screen, or a label where an icon, number or prop would do

@@ -40,6 +40,22 @@ Facts in a row read as a list; Nam called that "disconnected". Make the script o
 - **Choose who delivers the joke.** A straight factual line can set up a visual punchline. Keep facts independently sourced and legible.
 - Read the draft aloud for handoffs before recording; fixing flow after the voiceover costs a new take.
 
+## Narration rhythm
+
+Use a long–short–long–short pattern where the story turns. Give the longer sentence enough room to explain the setup, evidence or consequence. Follow it with a sentence of **five words or fewer** that advances the story as a question, pivot, dry reaction or payoff. Return to a longer line that follows through. Start with the hook and the main reveal, then listen for stretches in the middle where every sentence takes the same breath. Let the story guide where the pattern repeats.
+
+Example for a hypothetical library story:
+
+> Could I spend an entire night studying at a public library in this city?
+>
+> Let's find out.
+>
+> I started with the branch closest to campus and checked when it closed.
+>
+> Before my shift ended.
+
+Read the passage aloud and mark where to breathe, where to stress a word and where to let a figure or punchline land. Keep dates, figures, source attribution and qualifiers attached to the claims they support when splitting a sentence. A factual short line needs the same evidence as a longer one.
+
 ## Laying the script against the visuals
 
 - Map every spoken line to a production-sheet row. Several rows can share one evolving scene. Split a line only when a new image adds information.
