@@ -4,7 +4,7 @@ Reusable moves, each a Remotion component built once per project. Frame counts a
 
 | # | Move | Used in |
 |---|---|---|
-| C1 | Globe-to-city zoom | Hook, every episode |
+| C1 | Globe-to-city zoom | Optional, when city geography explains the evidence |
 | C2 | City lock (boundary, pin, name) | End of C1; reusable for a neighborhood or street |
 | C3 | Map layer reveal | Hero visual: where it happens |
 | C4 | Chart reveal | Hero visual: how much, compared to what |
@@ -35,7 +35,7 @@ Reusable moves, each a Remotion component built once per project. Frame counts a
 ## Specs
 
 ### C1 Globe-to-city zoom
-**Default: Google Earth Studio plate.** 2.5 to 4s under the hook line, landing as the city's name is spoken.
+Use this move when viewers need to see the city to understand the finding. **First choice for C1: Google Earth Studio plate.** Allow 2.5 to 4s, landing as the city's name is spoken.
 1. In Earth Studio (Chrome, Nam's registered account), start from the "Zoom To" quick start on the city, 1080x1920, 30fps. Keyframe a single move from the globe (~10,000 km altitude) to the city, ending **top-down (tilt 0°, heading 0°)** at an altitude that frames the whole city with ~10% margin. Ease in and out; no spin past 90°.
 2. Add 3D track points at the city centroid and at two opposite corners of the city's bounding box. Export the image sequence (JPEG, attribution overlay on) to `public/earth/c1/####.jpg` plus the 3D tracking data (JSON) to `public/earth/c1/track.json`. Save the `.esp` project to `docs/` so it re-renders the same.
 3. Play the sequence with `<Img>` per frame (or a lossless MP4 via `<OffthreadVideo>`). Hold the last frame still while C2 plays (no push).
@@ -98,7 +98,7 @@ Coastal cities: USGS ends in blocky steps over open water. Check the coast in st
 - Spec in the style guide (Source tags): one small, low-opacity line at the true bottom-left, no pill or icon. Present on every shot that shows sourced material; the text comes from the production sheet's tag column and must match `docs/sources.md`. Appears and cuts with its shot.
 
 ### C12 Resource card
-- The ending: a grouped list `CARD` of up to three verified next steps (what to do, who, a URL or phone number), each row with a line icon in a `fill` square, over a recognizable city photo dimmed ≤ 20%. A small save cue that reacts on "Save". Held ~1.2s past the last word. Every row's number and URL is checked against its primary source on the day of the render.
+- Use when the verified next step benefits from a resource on screen. Put the relevant action, eligibility detail, URL or phone number in a short `CARD` alongside the opening receipt, lease, or other visual when it fits. Verify contact details and deadlines against the primary source on the day of the render and hold the card long enough to read.
 
 ### C13 Illustration tag
 - Same slot and style as C11 with the text "Illustration". Mandatory on every generated image.

@@ -1,10 +1,14 @@
 # Brief
 
-Filled from the city-investigations output. Production adds only the sections marked (production).
+Fill from the consumer-investigations brief or approved script and sources.
 
-- City, state:
 - Question:
-- Who feels the problem:
+- Who pays or faces the trap:
+- Advertised price or expectation:
+- Required total, added charge, or consequence:
+- Government action and current status:
+- Who got relief, who still pays, and what the records leave open:
+- Applicable jurisdiction, dates and eligibility:
 - Finding (one sentence):
 - Main limit:
 - Runtime: ~60s · 1080x1920 · 30fps
@@ -13,13 +17,15 @@ Filled from the city-investigations output. Production adds only the sections ma
   2.
   3.
 
-## Hero visual
-- Type: map / chart / before-and-after
+## Opening and hero visual
+- Opening artifact and first on-screen line:
+- Decisive evidence line or comparison:
 - What it shows:
-- Place (geography actually measured):
+- Scope (company, product, or jurisdiction):
 - Period:
 - Units:
 - Reveal on the word:
+- Closing check or action and how the opening image returns:
 
 ## Sources
 One row per material claim or number in the script. Calculated figures list inputs and the calculation.
@@ -44,8 +50,7 @@ One line per sentence, numbered.
 ## Assets (production)
 | File | Rows | Source URL | Owner | License | Credit line | Status |
 |---|---|---|---|---|---|---|
-| public/earth/c1/* | 1 | Google Earth Studio | Google and imagery providers | Google Geo Guidelines, editorial use | Google, <providers> | requested |
-| public/map/place.geojson | 1 | city_zoom.mjs | U.S. Census | Public domain | U.S. Census boundary | fetched |
+| | | | | | | |
 
 ## Intake check results (production)
 -

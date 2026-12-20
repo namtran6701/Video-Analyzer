@@ -1,6 +1,6 @@
 # Style Guide: Nam Looks Into It
 
-Vertical, local, evidence-first, and built on Nam's design system. The viewer should finish knowing where this is, what the records say and where that came from. The look is **nam-design-principle in light mode**: an Apple-style canvas, one card style, Inter, color only for meaning, icons and motion instead of sentences. The channel skin (role colors, radii, fonts) lives in `assets/remotion/tokens.ts`; this file sets the roles and rules. Every episode builds its own visuals for its own story; nothing here is a template to copy from a past episode.
+Vertical consumer reporting built on Nam's design system. The viewer should finish knowing what the charge is, what the government did, and whose bill or options it changed. Use **nam-design-principle in light mode** for the canvas, cards, Inter, role colors and motion. The channel skin lives in `assets/remotion/tokens.ts`. Build visuals around the transaction and records for each episode.
 
 ## Format
 
@@ -13,6 +13,8 @@ Vertical, local, evidence-first, and built on Nam's design system. The viewer sh
 
 Boston V5 is a benchmark for how shots connect. Choose images and actions specific to the new episode.
 
+- **Open on the transaction.** Show the line a viewer would actually see on a listing, checkout, lease, or bill. Redact private details and label recreated screens. Keep the starting price and final required amount together when the comparison carries the answer.
+- **Let the record change what the viewer sees.** Match the operative line to the spoken finding and keep coverage and dates legible if they affect the result. Return to the opening artifact at the end and highlight the exact charge, clause, or check the viewer can now use.
 - **Show the stakes.** Pair an abstract cost with a familiar bill and calculate the gap. Label both periods and areas. A household anecdote and two public medians answer different questions. For a wait, an hourglass can count through one documented applicant’s experience. Attribute the case and keep any uncertainty about typical waits visible.
 - **Let one object carry the idea forward.** In Boston an educator helped a toddler stack blocks. One block became a grid of 406 funded spots. The same grid filled to the reported enrollment threshold. Empty cribs would have suggested vacancies. Check what the image implies even with all words hidden.
 - **Make the main number unmistakable.** Establish the denominator first. On “one,” light up a single child in a group of fifteen and let the eye find it. Keep the period and projection visible. A comparison of funding and a past waitlist cannot establish anyone’s odds.
@@ -21,7 +23,7 @@ Boston V5 is a benchmark for how shots connect. Choose images and actions specif
 
 ## Pace
 
-- Brisk narrator pace, ~175 wpm, from the script and the voice prompt. Don't speed up the audio file.
+- Use a conversational read with short pauses for figures, comparisons and jokes. Let the visual cuts move faster when the viewer has already understood the shot.
 - Time changes to new information. A single scene can span several lines. Carry an object, position or action across the cut so viewers know where to look. Remove stale labels when the question changes.
 - Start with these ranges and adjust after a phone-size playback. For anything viewers must read, count from when the necessary words and figures settle. Budget extra time for entrances and typing.
 
@@ -41,15 +43,14 @@ A short C16 reaction clip follows its own timing. If a shot feels rushed, simpli
 Borrowed from Fireship-style explainers: speed, deadpan delivery and visual punchlines. Not the code editor or dark-theme look.
 - **No intro.** The first sentence is the hook. No "hey guys", no channel name.
 - **Deadpan asides.** State the fact straight, then let a dry half-sentence or a C16 gag land the irony ("The fix? A second committee.").
-- **Skeptical of the response.** Every episode asks what the government actually did about it, and judges that by records: budgets, votes, timelines, outcomes. When it got it wrong, show the receipt plainly. When something actually helped, say so in one line and move on.
-- **Every jab rests on a record.** Mockery targets documented decisions, spending and outcomes. No claims of motive, corruption or intent the records don't show. Named officials get criticized for documented actions only.
-- **Punch up.** Agencies, councils and decisions are fair game. Residents, victims and people complaining never are.
+- **Show what happened.** Use the original rule, order, or case record and show what it changed. Label scope and status when they affect who is protected.
+- **Every jab rests on a record.** Aim humor at documented company practices, agency decisions, or absurd results. Treat the people who paid the charge plainly and with dignity.
 
 ## Layouts
 
 | Layout | When |
 |---|---|
-| Full-frame visual | Zoom, hero visual, evidence. Default for voice-only episodes. |
+| Full-frame visual | Opening artifact, hero comparison, or official evidence. Default for voice-only episodes. |
 | Nam full frame | Hook or takeaway when Nam recorded on camera. Captions still on. |
 | Split: visual top 58%, Nam bottom 42% | Explaining a record while Nam talks to camera. The visual keeps its source tag. |
 | Nam cutout over visual | Short asides. Cutout via `image_remove_background` on a still or a keyed clip, lower-left, never covering the evidence's key part. |
@@ -180,11 +181,11 @@ The channel's signature, approved Dec. 2026. Apple films feel expensive because 
 - **Words in sync with the voice.** For the hook line or a short quote, each word appears on its own word timing (`Words`). Once or twice per episode; captions still run.
 - **Keynote comparison.** For "this vs that" amounts, pill bars at true relative length with the multiple set huge above them (`Ratio`), place, period and units in its note line. Use `Bars` when there are more than two cases.
 - **Hero object in 3D.** `HeroObject3D` renders the object in real 3D with React Three Fiber (no Blender): a thin slab with the face still on its front, studio-lit, turning slowly, with a floor shadow. Build the face as a 2D composition, render it once to `public/hero/face.png`, and keep the object above the caption band. Use the flat `HeroObject` when 3D adds nothing. Blender stays for photoreal plates only (style guide's Studio tools in toolchain.md).
-- **Lockup.** Every episode ends on the channel lockup (`Lockup`, ~1.2s) after the resource card, with the sting. Same words, same size, same sound every time: that's what makes the videos read as one series.
+- **Lockup.** End on the channel lockup (`Lockup`, ~1.2s) after the takeaway has had time to land, with the channel sting.
 
 ## Shooting B-roll
 
-Five seconds of the real place beats any satellite still. When Nam can film: tripod or a locked phone, 4K at 60fps (slowed to 50% for a calm hold), the subject a third into the frame with clean space where type will go, golden hour or overcast light, close-ups with shallow focus on one detail (a sign, a meter, a door). No faces of residents without consent. In the edit, B-roll is locked like other imagery and carries the channel grade (`grade` in `tokens.ts`; `Backdrop grade`).
+Film a real action that clarifies the transaction, such as comparing a listing to a bill or finding an add-on on a contract. Use a tripod or locked phone and frame the relevant detail with room for type. Keep private information out of frame and get consent for identifiable people. Treat footage of a recreation as illustrative. Apply the channel grade to original B-roll (`grade` in `tokens.ts`; `Backdrop grade`).
 
 ## Channel grade
 
@@ -211,13 +212,13 @@ Before the final render, check the storyboard stills at full size for what viewe
 
 ## Framing and imagery
 
-- Frame the finding at the level the record covers. A citywide rule is told citywide; a single neighborhood, street or business appears only when the finding is about it, or it reads as if the rule applies only there.
-- Photos should show the episode's city. An out-of-town stand-in (a generic sign photographed elsewhere) is a last resort, and its tag names where it was taken.
+- Frame the finding at the level the record covers. Use a labeled map or place shot when jurisdiction changes what someone pays or who qualifies. A company-specific order should visually read as company-specific.
+- Make archival, original, and illustrative transaction images identifiable by their source tags. Use original records for the decisive story beats. Cut generic footage that leaves the viewer with no additional information.
 
 ## Do / Don't
 
 **Do**
-- Locate the city in the first 3–5 seconds.
+- Make the charge or decision recognizable in the first few seconds.
 - Name things with icons and numbers; let captions carry the words.
 - Put a small bottom-left source tag on every sourced shot.
 - Show the limit on screen, not just in narration.
@@ -226,7 +227,7 @@ Before the final render, check the storyboard stills at full size for what viewe
 
 **Don't**
 - Don't let a gag carry a fact, or aim one at residents.
-- Don't show a number without place, period and units.
+- Keep the relevant scope, period and units visible for numbers that need them.
 - Don't use generated images for anything real.
 - Don't crowd the frame: one label set per shot, and labels go on the thing they name.
 - Don't retype the narration on screen, or stack sentences in cards.

@@ -1,10 +1,10 @@
 # Toolchain
 
-Remotion is the whole pipeline: motion-studio's 2D lane, `@remotion/three` for the globe in C1, and any other lane or connected tool the lane plan calls for (see Studio tools). Production basics (setup, determinism, sound, critique loop, delivery) follow **`motion-studio`**; transcription, music and any generated image follow **`genmedia-assets`**. This file adds what's specific here: Nam's recording drives the timeline, the map comes from public data, and every asset carries its source.
+Use Remotion's 2D lane for the transaction and evidence, and add other lanes when the production sheet calls for them (see Studio tools). Follow **`motion-studio`** for production and **`genmedia-assets`** for transcription, music and generated images. Nam's recording drives the timeline. Log the source for each screenshot, record, and asset.
 
 ## Setup
 
-Per motion-studio and the repo CLAUDE.md: a project in `projects/YYYY-MM-DD_news_<city-slug>/`, `npx create-video@latest` (blank), workspace install from the repo root, `npm i -E @remotion/media @remotion/three three @react-three/fiber @react-three/drei` pinned to the project's Remotion, plus `gsap @remotion/gsap` when the lane plan uses GSAP. Copy motion-studio's `scripts/motion.ts`, `camera.ts`, `camera3d.tsx`, `kit.tsx`, `captions.tsx` and `finish.tsx` → `src/lib/`, and this skill's `tokens.ts` → `src/`.
+Per motion-studio and the repo CLAUDE.md, create `projects/YYYY-MM-DD_news_<episode-slug>/` and install from the workspace root, pinning Remotion packages to the project version. Copy motion-studio's `scripts/motion.ts`, `camera.ts`, `kit.tsx`, `captions.tsx` and `finish.tsx` into `src/lib/`, and this skill's `tokens.ts` into `src/`. For a 3D lane, add the libraries the shot uses from `@remotion/three`, `three`, `@react-three/fiber`, and `@react-three/drei`. Copy `camera3d.tsx` or `film3d.tsx` only when the lane uses it. Add `gsap` and `@remotion/gsap` when the lane uses GSAP.
 
 ## Who does what
 
@@ -13,7 +13,7 @@ Per motion-studio and the repo CLAUDE.md: a project in `projects/YYYY-MM-DD_news
 | Voice | Nam's own recording (SKILL.md step 3); `gemini_audio_tts` `Iapetus` only for a scratch timing track | One consistent narrator across episodes. Never TTS in the final, never a clone of a real person. |
 | Word timings | `gemini_transcribe` with `enable_word_timestamps: true` (genmedia-assets) | Every cut and overlay keys to a word. |
 | Globe-to-city zoom, aerials, map bases | Google Earth Studio exports, Google Earth or Maps captures (motion_library C1) | Best-looking imagery; allowed in editorial video with on-screen Google attribution (style guide) |
-| Fallback zoom imagery; city boundary always | `scripts/city_zoom.mjs` | NASA Blue Marble, USGS orthoimagery, Census TIGER: public domain, no key |
+| Fallback zoom imagery or city boundary for a map shot | `scripts/city_zoom.mjs` | NASA Blue Marble, USGS orthoimagery, Census TIGER: public domain, no key |
 | Neighborhood or project shapes, data layers | The city/county GIS or open-data portal, downloaded as GeoJSON/CSV | The same records the finding rests on |
 | Evidence | Playwright screenshots at 2x, or files from Nam | Fresh, sharp, readable at phone size |
 | Public photos | Agency sites, Wikimedia Commons, per the style guide's asset rules | Licensed per file |
@@ -74,7 +74,7 @@ Shots are `<Sequence from={wordStart(a)} durationInFrames={wordStart(b) - wordSt
 node ~/.claude/skills/nam-looks-into-it/scripts/city_zoom.mjs "Raleigh" NC public/map 12
 ```
 
-Run it every episode for `place.geojson` (the C2 outline over Earth Studio frames too) and so the fallback zoom is ready. Earth Studio output goes in `public/earth/`; the steps are in `motion_library.md`, C1.
+Run this when the sheet calls for a city boundary or a C1 zoom. The `place.geojson` also supports the C2 outline over Earth Studio frames. Store Earth Studio output in `public/earth/` using the steps in `motion_library.md`, C1.
 
 - Looks the city up in Census TIGER (incorporated places, then census-designated places) by name and state, so use the Census name ("Winston-Salem", not "Winston Salem"). If several match, it warns and takes the first; check `manifest.name`.
 - Writes `globe.jpg`, `z00.jpg…` (NASA, 6000 km down to ~200 km) and `…zNN.png` (USGS, transparent where there's no data) down to the end width in km (default 12), plus `place.geojson` and `manifest.json` with level bboxes in Web Mercator and the credit line. About 1 minute and ~55 MB; keep `public/map/` out of version control.
@@ -117,8 +117,8 @@ await page.locator(selector).screenshot({ path: "public/evidence/r05-311-table.p
   docs/  shotlist.md  script.txt  vo_words.json  sources.md  assets.md  review_log.md
   public/
     nam.mp4  vo.wav  bed.wav  mix.wav
-    earth/             # Earth Studio sequences and track.json, Google captures
-    map/               # city_zoom.mjs output, dem.tif
+    earth/             # optional Earth Studio sequences and track.json, Google captures
+    map/               # optional city_zoom.mjs output, dem.tif
     plates/            # Blender renders, <shot>/####.png
     evidence/          # rNN-<slug>.png, named by production-sheet row
     photos/            # public and licensed images
@@ -126,7 +126,7 @@ await page.locator(selector).screenshot({ path: "public/evidence/r05-311-table.p
   src/
     tokens.ts  words.ts  lib/
     kit/               # copied from the skill: zone, layouts, charts, icons, check (CheckProbe)
-    map/               # Globe, ZoomStack, CityLock, MapLayer
+    map/               # optional Globe, ZoomStack, CityLock, MapLayer
     ui.tsx             # SourceTag, PlaceLabel
     Main.tsx           # the cut: shots keyed to vo_words.json; episode-only props live beside it
     Root.tsx           # one 1080x1920 <Composition>, <Audio src={staticFile('mix.wav')} />
@@ -144,7 +144,7 @@ await page.locator(selector).screenshot({ path: "public/evidence/r05-311-table.p
 | Two things to compare | `Pair`: two stacked panels, each with a label that pops on its word |
 | One number | `Hero` |
 | Bar, line or before/after chart | `Bars` (`dir="h"` for long labels), `Line`, `BeforeAfter` |
-| Hook claim over the zoom | `Hook` (white card at `hookBox`, line 2 in `finding`) |
+| Hook claim over the opening artifact | `Hook` (white card at `hookBox`, line 2 in `finding`). Frame the artifact so the relevant price or clause stays clear of the card and captions. |
 | A number that counts up to its word | `Roll` in `charts.tsx` (SVG digit strips that settle right to left, plain text once landed) |
 | Naming a thing without words, a yes/no status | `Icon`, `Mark` in `icons.tsx`; add the icons an episode needs in the same 48-unit, stroke-3 line style |
 | A prop that acts out a claim | Build it per episode on `CARD`, `pop`/`enter` and the role colors (style guide, Built props) |
@@ -183,4 +183,4 @@ npx remotion render Main out/final.mp4 --codec=h264 --crf=16 --color-space=bt709
 ffprobe -v error -show_entries stream=width,height,r_frame_rate,duration -of default=nw=1 out/final.mp4
 ```
 
-Expect 1080x1920 at 30fps and a duration matching the narration. Copy the final to `deliverables/YYYY-MM-DD_<city-slug>_9x16.mp4` per the repo CLAUDE.md.
+Expect 1080x1920 at 30fps and a duration matching the narration. Copy the final to `deliverables/YYYY-MM-DD_<episode-slug>_9x16.mp4` per the repo CLAUDE.md.
