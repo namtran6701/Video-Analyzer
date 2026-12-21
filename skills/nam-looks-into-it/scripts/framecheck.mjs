@@ -4,7 +4,7 @@
 // Frame 0 is the thumbnail (its own rules), so sampling skips it unless --frames or --from says otherwise.
 // Renders the chosen frames with inputProps { framecheck: true }, reads what the browser laid out, and reports
 // safe-zone and caption-band intrusions, overflowing or overlapping text, small type, unreadable or clipped record crops,
-// empty halves of the frame, and a missing hook claim in the first 2s. Exits 1 if anything fails.
+// empty halves of the frame, text-heavy frames, and a missing hook claim in the first 2s. Exits 1 if anything fails.
 import { createRequire } from "node:module";
 import { mkdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
@@ -109,6 +109,14 @@ for (const { frame, items } of results) {
     if (top < 0.12) add(frame, "warn", "empty top half", `${Math.round(top * 100)}% covered`);
     if (bottom < 0.12) add(frame, "warn", "empty bottom half", `${Math.round(bottom * 100)}% covered`);
   }
+  // Text-heavy frame (style guide, Show, don't tell), outside the hook, captions and source tags. Big numbers and
+  // headlines (72px+) are the visual, and record crops are images, so neither counts toward the area.
+  const words = items.filter((it) => it.kind === "text");
+  const inked = words.filter((it) => it.fs < 72).reduce((s, it) => s + area(it.r), 0) / (ZONE.w * ZONE.h);
+  const count = words.reduce((s, it) => s + (it.words ?? 0), 0);
+  if (inked > 0.15) add(frame, "warn", "text-heavy frame", `small type covers ${Math.round(inked * 100)}% of the zone; show it as a visual`);
+  if (count > 20) add(frame, "warn", "too many words", `${count} words on screen; one label set per shot`);
+  for (const it of words) if ((it.words ?? 0) >= 10) add(frame, "warn", "sentence on screen", `${name(it)}: let the caption carry it, or make it a prop`);
 }
 const early = results.filter((r) => r.frame <= 2 * fps);
 if (early.length && !early.some((r) => r.items.some((it) => it.kind === "hook"))) add(early[0].frame, "fail", "no hook claim by 2s", "add <Hook> lines on the hook's words");

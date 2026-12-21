@@ -21,6 +21,33 @@ Boston V5 is a benchmark for how shots connect. Choose images and actions specif
 - **Give consequences a human action.** Let recognition lead to curiosity, frustration, a response that offers hope, then a check on who it reached. Choose an ending the evidence supports. A child clutching a toy as the family packs can illustrate a reported plan to move. Label the illustration and keep the plan distinct from a confirmed move.
 - **Let the picture deliver the joke.** When humor fits, let the voice stay straight. Boston’s daycare search came back as a rental search for “Anywhere my baby doesn’t need a job.” The changed search makes the callback work. Skip a repeat of the opening parent shot or a second explanation. Aim at the absurd situation and protect the resident’s dignity.
 
+## Show, don't tell
+
+Viewers should understand the problem from the picture before they read a word. Every fact gets a visual form; text is the last resort, not the default.
+
+- **Three-second muted test.** Hide captions and narration. If a new viewer can't say what the shot means in three seconds, redesign it. If the shot only works once the label is read, the label is doing the visual's job.
+- **Translate the information, don't transcribe it.**
+
+| Information | Show it as |
+|---|---|
+| A price, fee or total | The receipt, checkout or bill line itself, then the number growing or splitting into its parts |
+| A comparison | Two objects, bars or stacks side by side at true scale, the gap lit in `finding` |
+| A share or odds ("1 in 15") | A counted group of icons or people with the one lit (C28 `IconArray`) |
+| A wait or a deadline | A calendar flipping or a clock running (C30 `Wait`), a progress bar stalling |
+| Scale ("406 spots") | A grid of units filling, set against a familiar object (C29 `UnitGrid`) |
+| A rule or protection | The decisive line cropped from the record, underlined, with a `Mark` for what it does or doesn't cover |
+| Who's covered and who isn't | A map or a group split in two, lit and unlit |
+| A process or loophole | The real UI flow (form, toggle, checkbox) acted out step by step |
+| Cause and effect | One object transforming into the next shot, not a "because" sentence |
+| Money in perspective | The amount converted into a familiar thing (months of groceries, tanks of gas) shown as that thing (C31 `Equivalent`) |
+
+- **Text budget.** At most one label set per shot: a number, a word or two, and the place and period line. No sentences on screen except the decisive record line or a short quote. If a frame needs more words, split it into two shots or turn the words into a prop.
+- **Records: crop to the line.** Show the one operative sentence large, not the full page. Use the full page only as a one-beat establishing shot before cutting to the crop.
+- **Shot-size rhythm.** The camera stays locked, so scale is what keeps the cut alive. Alternate wide, medium and close: the full record, then the cropped line, then the big number; the map, then the pin, then the face. Never three shots of the same scale in a row. Mark each row's scale (W, M, C) in the shotlist.
+- **Props have depth, type stays flat.** Built props (switches, receipts, phones, calendars) sit in the space with a soft contact shadow and a drop that settles on their word (`Grounded`). Type, charts and icons on the canvas never get shadows or glows.
+- **Benchmark against approved frames.** `references/visual_board/` holds settled stills Nam approved in past episodes. Compare each storyboard frame against the board before showing Nam, and give the board to every critique reviewer as the taste reference.
+- **Build the visual first.** In the production sheet, describe each shot's image before its label. A row whose visual column is mostly text ("title card with…", "text reads…") gets redesigned before Nam sees it.
+
 ## Pace
 
 - Use a conversational read with short pauses for figures, comparisons and jokes. Let the visual cuts move faster when the viewer has already understood the shot.

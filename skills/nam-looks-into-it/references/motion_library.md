@@ -31,6 +31,10 @@ Reusable moves, each a Remotion component built once per project. Frame counts a
 | C25 | Spoken words | The hook line or a quote, word by word on the voice |
 | C26 | Keynote ratio | Two amounts compared at true length, with the multiple |
 | C27 | Lockup | The last 1.2s of every episode |
+| C28 | Counted group | Odds and shares: "1 in 15" |
+| C29 | Filling grid | Scale: "406 spots", "1,200 applicants" |
+| C30 | Wait | A documented wait or deadline |
+| C31 | Money in perspective | An amount as familiar things: months of groceries, tanks of gas |
 
 ## Specs
 
@@ -119,7 +123,7 @@ Coastal cities: USGS ends in blocky steps over open water. Check the coast in st
 - Use a cutaway only when it adds a distinct reaction. A short caption only if the gag needs it. Clip music muted. Origin logged in `docs/assets.md`; no C11 tag on screen.
 
 ### C17 Built prop
-- A small piece of familiar UI or a simple object, built for this episode on `CARD`, `pop`/`enter`, the icon family and the role colors, that acts out the claim with one state change on its word (on to off, blank to marked, empty to full, here to there). Design it from the claim, not from a past episode.
+- A small piece of familiar UI or a simple object, built for this episode on `CARD`, `pop`/`enter`, the icon family and the role colors, that acts out the claim with one state change on its word (on to off, blank to marked, empty to full, here to there). Design it from the claim, not from a past episode. Wrap it in `Grounded` (`kit/visuals.tsx`) so it drops in and sits on a soft contact shadow, like a real object in the space.
 - A prop can add a verified comparison or context beyond the narration. Keep the C11 tag for factual details. Label illustrative reconstructions and keep invented dialogue or searches separate from evidence.
 
 ### C18 Callback
@@ -151,4 +155,18 @@ Coastal cities: USGS ends in blocky steps over open water. Check the coast in st
 
 ### C27 Lockup
 - `Lockup` on the studio void after the resource card, ~36 frames, with `--sting` (a low drop, never a chime) at its first frame. No source tag, no captions.
+
+C28 to C31 live in `kit/visuals.tsx`. Each requires `note` (place, period, units) and throws without it. Use them before reaching for a sentence (style guide, Show, don't tell).
+
+### C28 Counted group
+- `IconArray`: the whole group staggers in from `at` in `context`, establishing the denominator; on `litAt` (the word "one") the lit members turn `finding` and lift a few px. Keep the group under ~40 icons so each reads as a person or thing; use C29 above that. Pick the icon that names the group (`person`, `home`).
+
+### C29 Filling grid
+- `UnitGrid`: `total` faint outline cells; each segment fills in reading order and finishes on its `at`. Use two segments for "funded vs needed" (the gap stays empty, which is the point). Put a familiar object in `beside` (a school bus, a classroom) only when its size is verified. Pair with a C20 count when the number itself matters.
+
+### C30 Wait
+- `Wait mode="calendar"`: a calendar page flips from `from` to `to`, accelerating then braking, and the day count lands in `finding` on `land`. `mode="clock"` runs the hands through `hours` for waits under a few days. One documented case: say whose wait it is in `note`, and keep any uncertainty about typical waits visible.
+
+### C31 Money in perspective
+- `Equivalent`: icons land one by one between `at` and `land`, a fractional `count` ending on a partly drawn icon, and `each` shows the conversion ("1 bag = $85, USDA thrifty plan") so viewers can check it. Both prices need sources and matching periods and places.
 

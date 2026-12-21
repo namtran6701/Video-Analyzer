@@ -71,5 +71,7 @@ Read the passage aloud and mark where to breathe, where to stress a word and whe
 Give three title options in the brief. Lead with the charge, question, or surprise. Use one idea on the thumbnail, anchored in a recognizable object or price from the story. Include the jurisdiction when it changes the promise made by the title.
 
 - Build it during step 6 as a `Thumb` still in `Root.tsx` and overlay it on frame 0 of `Main` (one frame), so platforms that default to the first frame use it as the cover.
-- Keep every key element inside the center 3:4 (y 240 to 1680 at 1080x1920), which profile grids crop to.
+- Keep every key element inside the center 3:4 (y 240 to 1680 at 1080x1920), which profile grids crop to. Lay the thumbnail out in that box, not the full frame: keep 60px of margin inside it (nothing above y 300 or below y 1620), center the stack vertically so the tile isn't top-heavy with an empty lower half, and keep the bottom-left of the box clear for the grid's view count.
+- Nothing covers the detail the hook depends on. A cursor, hand or sticker points at it from beside it.
+- Check it at grid size before the final render, and again on the rendered file: `ffmpeg -y -i out/final.mp4 -frames:v 1 -vf "crop=1080:1440:0:240,scale=360:-1" out/review/grid-tile.png`. Read the tile and fix the layout if any text is clipped, the subject reads small, or the key detail is hidden. Send the tile to Nam with `out/thumb.png`.
 - A CC BY photo's credit goes on the image itself (small, faint, bottom-left) so the post caption can stay short.

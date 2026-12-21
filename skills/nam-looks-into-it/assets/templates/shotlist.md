@@ -8,13 +8,13 @@ For a short pivot or payoff, include any pause in **Est (s)** and fill **Cut on 
 
 In **Base visual**, describe what the viewer gains beyond the narration. In **Overlays**, note the cue, what carries into the next shot and how long the settled result remains readable. Use the style guide’s **Pace** ranges. Cite facts added on screen in **Source #** alongside the spoken claims.
 
-| Row | Beat | Line (exact) | Source # | Base visual (move) | Lane | Overlays (move on word) | Source tag text (C11) | Labels: scope, period, units | Asset, license | Cut on word | Est (s) | Real (s) |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 1 | Hook | | | Listing, lease, receipt, or checkout detail | 2D | First `Hook` line by 2s | Source: <artifact> | | <redacted capture or labeled recreation> | | | |
-| 2 | Wallet hit | | | Required charge and total | 2D | C6 on "<charge>" | Source: <transaction or attributed account> | <amount and basis> | <receipt or comparison> | | | |
-| 3 | Government response | | | C6 on the decisive rule, order or exhibit | 2D | Highlight "<operative line>" | Source: <publisher, record, section> | <status, scope, date> | <evidence crop> | | | |
-| 4 | Who still pays | | | Return to transaction or show relief comparison | 2D | C6 or C22 on "<result>" | Source: <outcome record> | <who is covered and when> | <record or comparison> | | | |
-| 5 | Takeaway | | | C18 callback, C12 if a verified resource helps | 2D | Show the exact line to check | Source: <record or official resource> | | <opening artifact> | | | |
+| Row | Beat | Line (exact) | Source # | Base visual (move) | Scale | Lane | Overlays (move on word) | Source tag text (C11) | Labels: scope, period, units | Asset, license | Cut on word | Est (s) | Real (s) |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | Hook | | | Listing, lease, receipt, or checkout detail | C | 2D | First `Hook` line by 2s | Source: <artifact> | | <redacted capture or labeled recreation> | | | |
+| 2 | Wallet hit | | | Required charge and total | M | 2D | C6 on "<charge>" | Source: <transaction or attributed account> | <amount and basis> | <receipt or comparison> | | | |
+| 3 | Government response | | | C6 on the decisive rule, order or exhibit | C | 2D | Highlight "<operative line>" | Source: <publisher, record, section> | <status, scope, date> | <evidence crop> | | | |
+| 4 | Who still pays | | | Return to transaction or show relief comparison | W | 2D | C6 or C22 on "<result>" | Source: <outcome record> | <who is covered and when> | <record or comparison> | | | |
+| 5 | Takeaway | | | C18 callback, C12 if a verified resource helps | M | 2D | Show the exact line to check | Source: <record or official resource> | | <opening artifact> | | | |
 
 Check: The estimate follows the approved runtime at a conversational pace. Every beat hands off to the next (story template, Story flow). Every factual line has a source number and tag. The opening and ending show the same purchase, charge, or choice. The decisive crop lands on its word and holds long enough to read. Show dates, units, and the rule's scope wherever they change the answer.
 

@@ -36,6 +36,31 @@ const paths: Record<string, ReactNode> = {
       <path d="M7 19h34M16 6v8M32 6v8" />
     </>
   ),
+  home: (
+    <>
+      <path d="M6 22 24 8l18 14" />
+      <path d="M11 18v23h26V18" />
+      <path d="M20 41V29h8v12" />
+    </>
+  ),
+  bag: (
+    <>
+      <path d="M9 16h30l-3 26H12z" />
+      <path d="M17 20v-6a7 7 0 0 1 14 0v6" />
+    </>
+  ),
+  fuel: (
+    <>
+      <rect x="8" y="6" width="22" height="36" rx="3" />
+      <path d="M8 20h22M30 16l6 5v15a3 3 0 0 0 6 0V18l-5-6" />
+    </>
+  ),
+  clock: (
+    <>
+      <circle cx="24" cy="24" r="18" />
+      <path d="M24 13v11l7 5" />
+    </>
+  ),
 };
 
 export type IconName = keyof typeof paths;

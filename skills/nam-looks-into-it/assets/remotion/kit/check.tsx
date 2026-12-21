@@ -4,7 +4,7 @@
 import { useLayoutEffect } from "react";
 import { continueRender, delayRender, getInputProps, useCurrentFrame, useVideoConfig } from "remotion";
 
-type Item = { kind: string; r: [number, number, number, number]; text?: string; fs?: number; overflow?: boolean; clip?: string[]; line?: number };
+type Item = { kind: string; r: [number, number, number, number]; text?: string; words?: number; fs?: number; overflow?: boolean; clip?: string[]; line?: number };
 
 const box = (r: DOMRect): Item["r"] => [Math.round(r.x), Math.round(r.y), Math.round(r.width), Math.round(r.height)];
 
@@ -78,7 +78,7 @@ const measure = async (frameH: number): Promise<Item[]> => {
       const scale = el.offsetWidth ? r.width / el.offsetWidth : 1;
       const fs = parseFloat(getComputedStyle(el).fontSize) * scale;
       const kind = el.closest("[data-check=caption]") ? "caption" : el.closest("[data-check=hook]") ? "hook" : fs < frameH * 0.015 && o < 0.75 ? "tag" : "text";
-      items.push({ kind, r: box(tr), text: el.textContent!.trim().slice(0, 60), fs: Math.round(fs), overflow: el.scrollWidth > el.clientWidth + 2 && getComputedStyle(el).overflow === "visible" && el.clientWidth > 0 });
+      items.push({ kind, r: box(tr), text: el.textContent!.trim().slice(0, 60), words: textNodes.map((n) => n.textContent).join(" ").split(/\s+/).filter((w) => /[a-z]/i.test(w)).length, fs: Math.round(fs), overflow: el.scrollWidth > el.clientWidth + 2 && getComputedStyle(el).overflow === "visible" && el.clientWidth > 0 });
     }
     if (o < 0.3) continue;
     const full = r.width * r.height > window.innerWidth * window.innerHeight * 0.95;
