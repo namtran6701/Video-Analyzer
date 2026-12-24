@@ -13,7 +13,7 @@ Reusable moves, each a Remotion component built once per project. Frame counts a
 | C7 | Big number | The key figure |
 | C8 | Place label | Streets, neighborhoods, agencies, people |
 | C9 | Arrow | Pointing at a place or from cause to effect |
-| C10 | Nam layouts | On-camera episodes |
+| C10 | Character scene | The hook, the main turn, the last line, and two-character scenes |
 | C11 | Source tag | Every sourced shot |
 | C12 | Resource card | Takeaway: verified next steps to save |
 | C13 | Illustration tag | Every generated image |
@@ -39,7 +39,7 @@ Reusable moves, each a Remotion component built once per project. Frame counts a
 ## Specs
 
 ### C1 Globe-to-city zoom
-Use this move when viewers need to see the city to understand the finding. **First choice for C1: Google Earth Studio plate.** Allow 2.5 to 4s, landing as the city's name is spoken.
+Use this move when viewers need to see the city to understand the finding. Never the opening shot as a city introduction; the hook comes first (`viral_formats.md`). **First choice for C1: Google Earth Studio plate.** Allow 2.5 to 4s, landing as the city's name is spoken.
 1. In Earth Studio (Chrome, Nam's registered account), start from the "Zoom To" quick start on the city, 1080x1920, 30fps. Keyframe a single move from the globe (~10,000 km altitude) to the city, ending **top-down (tilt 0°, heading 0°)** at an altitude that frames the whole city with ~10% margin. Ease in and out; no spin past 90°.
 2. Add 3D track points at the city centroid and at two opposite corners of the city's bounding box. Export the image sequence (JPEG, attribution overlay on) to `public/earth/c1/####.jpg` plus the 3D tracking data (JSON) to `public/earth/c1/track.json`. Save the `.esp` project to `docs/` so it re-renders the same.
 3. Play the sequence with `<Img>` per frame (or a lossless MP4 via `<OffthreadVideo>`). Hold the last frame still while C2 plays (no push).
@@ -95,8 +95,8 @@ Coastal cities: USGS ends in blocky steps over open water. Check the coast in st
 ### C9 Arrow
 - Clean curved SVG path in `text`, 5px, arrowhead drawn last. Stroke draws over 7 frames, head over 3, on the word it points to.
 
-### C10 Nam layouts
-- Full frame, split (visual top 58% / Nam bottom 42%, hard edge, no gutter) or cutout (lower-left, ~45% of frame height) per the style guide's layout table. Cut between layouts on sentence boundaries. Nam's footage plays in sync with `public/nam.mp4` audio; the mix's voice track comes from the same file.
+### C10 Character scene
+- The illustrated character with the object, on screen for the hook, the main turn and the last line. For a two-character scene, give each a fixed side, a matching eye line and a distinct silhouette, and hard cut on the reply.
 
 ### C11 Source tag
 - Spec in the style guide (Source tags): one small, low-opacity line at the true bottom-left, no pill or icon. Present on every shot that shows sourced material; the text comes from the production sheet's tag column and must match `docs/sources.md`. Appears and cuts with its shot.

@@ -10,7 +10,7 @@ Per motion-studio and the repo CLAUDE.md, create `projects/YYYY-MM-DD_news_<epis
 
 | Need | Tool | Why |
 |---|---|---|
-| Voice | Nam's own recording for publication (SKILL.md step 3). Default to `Algenib` for scratch tracks with `gemini_audio_tts`. | One consistent narrator across episodes. Never TTS in the final, never a clone of a real person. |
+| Voice | `Algenib` with `gemini_audio_tts` for the published narration (SKILL.md step 3). | One consistent narrator across episodes. Never a clone of a real person. |
 | Word timings | `gemini_transcribe` with `enable_word_timestamps: true` (genmedia-assets) | Every cut and overlay keys to a word. |
 | Globe-to-city zoom, aerials, map bases | Google Earth Studio exports, Google Earth or Maps captures (motion_library C1) | Best-looking imagery; allowed in editorial video with on-screen Google attribution (style guide) |
 | Fallback zoom imagery or city boundary for a map shot | `scripts/city_zoom.mjs` | NASA Blue Marble, USGS orthoimagery, Census TIGER: public domain, no key |
@@ -32,8 +32,7 @@ Reach for a tool when it makes the shot clearly better, not by default. The lane
 | `motion.ts` springs | 2D | Label, pin and card pops | none needed |
 | React Three Fiber | 3D real-time | C1 globe; C23 hero object and its C24 dive (`film3d.tsx`); a tilted map with data columns rising from the satellite image (counts per tract or intersection) | flat C3; flat `HeroObject` |
 | Blender MCP (0 to 3 plates, built and rendered through the MCP per motion-studio `references/blender.md`) | 3D offline | A premium C1 globe (atmosphere glow, clouds, night lights); C14 terrain tilt for flooding, drainage or hills; a water level tied to a sourced flood elevation | R3F globe; C3 on flat imagery |
-| Adobe `media_enhance_speech` | audio | Cleaning Nam's take (room echo, phone mic) before transcription; keep the original and compare | ffmpeg high-pass plus loudness |
-| Adobe `image_remove_background` | asset | Nam cutout (C10); layering public photos for parallax | split layout |
+| Adobe `image_remove_background` | asset | Layering public photos for parallax | crop |
 | Adobe `image_vectorize` | asset | Icons and simple map symbols to animatable SVG. City seals and logos only with the city's permission | hand-drawn SVG |
 | Adobe Stock (free only), Getty | asset | B-roll per motion-studio `references/stock.md` | public images, illustration |
 | genmedia-assets | audio, asset | `gemini_transcribe` word timings, the Lyria bed, illustrations | a licensed track |
@@ -43,18 +42,18 @@ Integrity rules that override motion-studio for this channel:
 - Looks (halftone, color, grain) on illustration and b-roll only, never on a record or an evidence photo.
 - 3D data (columns, water levels, terrain) comes from the sourced numbers. Show any vertical exaggeration on screen ("Elevation ×3") and tag the source.
 
-## Recording pipeline
+## Voiceover pipeline
 
-1. Write the final script to `docs/script.txt`, one numbered line per production-sheet row, and hand Nam the recording sheet (SKILL.md step 3).
-2. Audio from an on-camera take: `ffmpeg -i public/nam.mp4 -vn -ac 1 -ar 48000 public/vo.wav`. Keep `nam.mp4` for the picture.
-3. Transcribe `public/vo.wav` with word timestamps. Align to the script in order, forcing timestamps to increase. Where Nam's words differ from the script, keep what Nam said and update `docs/script.txt` to match; if a differing word is a number, name, place or period, stop and flag it. Write `docs/vo_words.json`:
+1. Write the final script to `docs/script.txt`, one numbered line per production-sheet row (SKILL.md step 3).
+2. Generate the narration with Algenib and save it as `public/vo.wav` (mono, 48 kHz).
+3. Transcribe `public/vo.wav` with word timestamps. Align to the script in order, forcing timestamps to increase. Where the audio differs from the script, regenerate that line, always when the word is a number, name, place or period. Write `docs/vo_words.json`:
 
 ```json
 [{ "i": 0, "row": 1, "word": "Raleigh", "start": 0.12, "end": 0.58, "stress": true }]
 ```
 
 4. Mark `stress: true` on the words the sheet cuts or reveals on. Cuts land on those words' `start`.
-5. Re-recording a line means re-transcribing; the edit re-times itself.
+5. Regenerating a line means re-transcribing; the edit re-times itself.
 
 ## Using word timings
 
@@ -116,7 +115,7 @@ await page.locator(selector).screenshot({ path: "public/evidence/r05-311-table.p
   data/                # downloaded datasets, untouched
   docs/  shotlist.md  script.txt  vo_words.json  sources.md  assets.md  review_log.md
   public/
-    nam.mp4  vo.wav  bed.wav  mix.wav
+    vo.wav  bed.wav  mix.wav
     earth/             # optional Earth Studio sequences and track.json, Google captures
     map/               # optional city_zoom.mjs output, dem.tif
     plates/            # Blender renders, <shot>/####.png

@@ -2,6 +2,10 @@
 
 Fill from the consumer-investigations brief or approved script and sources.
 
+- "Did you know ___?" line (true as written, no names to explain):
+- What most people assume instead:
+- Format and engine (viral_formats.md):
+- Character(s) and what they're trying to do:
 - Question:
 - Who pays or faces the trap:
 - Advertised price or expectation:
@@ -11,7 +15,7 @@ Fill from the consumer-investigations brief or approved script and sources.
 - Applicable jurisdiction, dates and eligibility:
 - Finding (one sentence):
 - Main limit:
-- Runtime: ~60s · 1080x1920 · 30fps
+- Runtime: 45 to 60s · 1080x1920 · 30fps
 - Title options (3):
   1.
   2.
@@ -42,10 +46,10 @@ Labeled open in the investigation; kept out of the hook and the takeaway.
 One line per sentence, numbered.
 1.
 
-## Recording (production)
-- On camera or voice only:
+## Voiceover (production)
+- Voice (default Algenib):
 - File delivered:
-- Lines re-recorded:
+- Lines regenerated:
 
 ## Assets (production)
 | File | Rows | Source URL | Owner | License | Credit line | Status |

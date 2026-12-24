@@ -1,0 +1,131 @@
+# Viral Formats
+
+How to shape an episode so strangers watch it and send it. Read at step 1 (premise) and step 2 (format). The look stays in the style guide; this file decides the idea, the character on screen and the structure.
+
+## Where this comes from
+
+Nine top Shorts from four channels, transcripts read and eight sampled frame by frame on Dec. 24, 2026. They are survivors, so read the patterns as strong bets, not proof. Views come from each YouTube page.
+
+| Channel | Short | Views | Length | Engine |
+|---|---|---|---|---|
+| Good Work | Employee Social Experiment! | 70M | 59s | One question repeated to new people while a running total doubles |
+| Good Work | How MUCH to Rent this in NYC? | 45M | 58s | A familiar interview format played straight on the wrong subject |
+| Cleo Abram | What If You Dig A Hole Through The Earth? | 93M | 50s | One question, three guesses, then the journey |
+| Cleo Abram | Why Can't Robots Check "I'm Not A Robot"? | 34M | 48s | A thing everyone has clicked, explained |
+| Maxinomics | The Catfish Effect | 4.9M | 81s | One odd metaphor that opens, explains and closes the story |
+| Maxinomics | The Struggle of Southwest Airlines | 3.3M | 59s | Two numbers that shouldn't match |
+| Planet Money | If you pay your CEO more, you pay less in taxes | 2.7M | 104s | A scene where a naive character keeps asking why |
+| Planet Money | Stores CAN'T write-off those checkout line donations | 1.7M | 87s | A checkout argument that corrects a common belief |
+| Planet Money | Credit cards are a tax on the poor | 558K | not checked | A cashier explains who pays for your points |
+
+Our own numbers stay out of this repo. Pull them from Buffer when needed (see Learn from each post).
+
+## What repeats
+
+1. **Someone to follow.** All eight Shorts in this table have the host on screen at 0s, but the wider hook sample shows that a face alone doesn't separate hits from misses (see Hooks). It helps carry a scene. Nam stays off camera, so an illustrated character does this job; that substitution is our bet.
+2. **The premise lands in the first sentence and is complete by about 5s.** A question, a contradiction or a scene already in progress. No setup, place introduction or credentials first.
+3. **One engine runs the whole video.** One metaphor, scene, journey or repeated question. Each beat moves it forward instead of bringing a new gag.
+4. **The viewer's objection is spoken out loud.** A second character, or the host, says what the viewer is thinking, and the answer moves the story.
+5. **The picture and the person trade places.** Explainers cut to the visual while it explains, then back to the face for the turn, the aside or the verdict.
+6. **Few numbers.** The most-watched explainers use a handful of figures. When a number carries the video, it is one comparison or one running total.
+7. **Handmade beats polished for jokes.** Cardboard signs, marker drawings, one actor in two jackets. The facts stay careful while the props look cheap on purpose.
+8. **They stop on the turn.** The last line is a punchline, a reversal or the opening image again. None recaps.
+
+## The premise gate (step 1)
+
+Pass all four before writing the production sheet. If one fails, reframe the premise or tell Nam it is weak and why.
+
+- **Send test.** Finish this as a viewer would text it: "Did you know ___?" It must make sense with no city, agency or program name explained, and it must be true as written.
+- **Already in their life.** The viewer has paid it, clicked it, stood in it or argued about it this year.
+- **A gap.** It contradicts what most people assume, or two facts shouldn't both be true. "Prices went up" has no gap.
+- **One engine.** Name the single scene, metaphor, journey or running total that can carry it from first frame to last.
+
+Advice ("how to spot...") is a takeaway, not a premise. Lead with the thing that is happening to people.
+
+## Hooks
+
+From the opening lines of 50 Shorts on the same four channels (30 of the most viewed, 20 of the least viewed among each channel's 134 to 190 loaded Shorts), plus first frames for 16 of them, checked Dec. 24, 2026. Upload dates and audience size were not controlled.
+
+**What the hits share and the misses often lack**
+
+1. **The first sentence stands alone.** It is a full question, claim or exchange that needs no news background. Misses often opened inside a story the viewer hadn't followed: a monthly report, a port reopening, a named company's outlook.
+2. **The subject is already in the viewer's head.** Rent, salary, a checkbox, the ocean, a tax bracket. Technical terms come after the hook, if at all.
+3. **There is a gap in it.** An absolute ("nobody has ever"), a limit ("just one"), a contradiction ("sold for the same price as its parts") or a question the viewer realizes they can't answer.
+4. **The picture performs the sentence by about 1.5s.** The map draws the river as the line names it. The box gets checked as the question is asked. A picture that only sets the mood wastes the slot.
+5. **Titles state the claim.** Planet Money's hits are named for the surprise. Several of its least viewed Shorts are named for the textbook term.
+
+**What did not separate hits from misses**
+
+- **A face at 0s.** Misses opened on the host too, and two of the biggest map stories opened on a moving map with nobody in frame.
+- **Asking a question.** Both groups do it. The subject and the gap matter more than the question mark.
+- **The hook alone.** One channel's biggest Short was posted twice with the same opening script: 93M views and 170K. Distribution and luck are large, so never promise Nam a result from a hook.
+
+**Hook types**
+
+| Type | Build | Fits |
+|---|---|---|
+| **Impossible pair** | Two true facts that shouldn't both be true, in one sentence | Two numbers that shouldn't match, running total |
+| **Everyday mystery** | "Why can't / how does" about something everyone has touched, shown being touched | One dumb question |
+| **What would happen if** | A physical or absurd scenario, then two or three quick guesses | One dumb question, odd metaphor |
+| **Absolute** | Nobody, only, every, never, biggest. The record must support the word exactly | Two numbers, one dumb question |
+| **Mid-argument** | The first line is already dialogue, and the second line disagrees with it | Counter scene |
+| **Blunt question, fast answer** | A question people avoid asking, answered within about 2s, and the answer is the surprise | Put it in their terms, running total |
+| **Strange name** | An odd term, immediately shown as a thing | Odd metaphor |
+
+**Building ours**
+
+- Write five hooks using at least three types. Say each aloud, cut it to one breath (aim for 15 words or fewer), and put the surprise in the first sentence. Our electricity episode saved "you used less and owe more" for about 10s in; that contradiction was the hook.
+- Test each with the picture hidden, then with the sound off. Either one alone should make the subject clear.
+- Kill a hook that opens with "Imagine", a date, an agency, a program, a city introduction or "a new report". The city can come right after the gap.
+- Lines 2 and 3 make it worse or raise the obvious objection. They do not explain background.
+- Pay the hook off with the exact thing it promised. If the evidence supports a smaller claim, shrink the hook.
+- Show Nam the best three with their first frames in the production sheet and recommend one. Nam picks before the voiceover.
+
+## Formats
+
+Pick one per episode and write it at the top of the production sheet. Rotate; don't use the same one three times in a row.
+
+| Format | Use when | Shape |
+|---|---|---|
+| **The counter scene** | A rule, fee or loophole hides in a transaction | Two illustrated characters face off. The customer asks what the viewer would ask; the clerk, agency or company answers with what the record says. The answers get worse. |
+| **One dumb question** | A thing everyone has seen and nobody questions | The narrator asks it, offers two or three guesses, then follows the money, the object or the form to the answer. |
+| **Two numbers that shouldn't match** | The finding is a contradiction in the data | The narrator says both numbers in one breath. The rest explains the gap. |
+| **The odd metaphor** | The mechanism is abstract | Open on the strange thing itself, map it to the story once, bring it back at the turn and the end. |
+| **The running total** | A cost stacks up | One action repeats and the total stays on screen. Break the pattern on the last repeat. |
+| **Put it in their terms** | A company or agency has written terms that sound normal until someone else uses them | A character applies the actual terms, quoted from the record, to an ordinary situation between friends or neighbors. Label it as a skit. |
+
+The voice-and-visuals explainer remains the fallback when no format fits. Say so in the sheet.
+
+## The character on screen
+
+Nam does not appear on camera, film their hands or record narration. An illustrated character carries the human side and Algenib narrates.
+
+- **Default for scenes:** the character is on screen at 0s, mid-action, using the object the story is about, while the hook plays. For other formats, open on whatever performs the hook sentence best, which can be the object or a moving map. They come back for the main turn and the last shot. About a third of the runtime is enough.
+- **Give them a want and a face.** They are trying to do something ordinary and the system gets in the way. Hold on the reaction (the pause, the look at the bill) long enough to read at phone size.
+- **Consistent within the episode.** Lock the design, outfit and proportions before drawing poses. Design a new character for a new story unless Nam asks for a recurring one.
+- **Two characters:** make the silhouettes and one color clearly different, keep each on their own side with matching eye lines, and hard cut on the reply.
+- **Motion over polish.** A few clear poses with a blink, a head turn or a hand reaching beat a stiff detailed render.
+- Tag generated art "Illustration". Never draw a real private person, and never pass a character off as a documented resident.
+- Stock footage of strangers is not a substitute for the character. A map or chart can open only when it is the subject of the hook and changes on the first words. A globe zoom that introduces the city, or a title card, is never the first shot.
+
+## Writing the scene
+
+- Put the exposition in an answer. If a line explains something nobody asked, give someone the question or cut it.
+- The straight character says only what the record supports. The other one gets to be wrong, stubborn or offended.
+- A company or agency character is a role, not a real named employee. Never invent a quote and attribute it to a real person or organization; paraphrase the record and keep its source tag up.
+- Start inside the action. Cut the greeting, the walk-in and the first line if the second one works alone.
+- One running bit. Beyond it, at most two C16 gags.
+- Three figures at most, spoken or on screen, plus whatever sits inside a record crop. Move the rest to the description.
+- End on the turn. Then the resource card or save prompt may run silently or under one short line. Never a recap.
+
+## Length
+
+Aim for 45 to 60s. Go to 75s only when a scene is still escalating. Finish the main reveal by 30s. A second reveal has to earn anything after it.
+
+## Learn from each post
+
+Before scripting, pull metrics from Buffer (`list_posts` with `includeMetrics`) for the last five episodes and compare average watch time, shares per reach and views by format and topic. After posting, wait at least 72 hours before judging an episode. Change one thing at a time (opening, format or length) so the result says something, and tell Nam when the sample is too small to call. Report results to Nam in chat; never write our metrics into this skill, which is public.
+
+## Keep it ours
+
+Borrow the structure, never another creator's script, jokes, props, character or graphics. Our difference is the record on screen: every one of these formats still lands on a sourced line, with the studio look for the evidence and a handmade scene around it.

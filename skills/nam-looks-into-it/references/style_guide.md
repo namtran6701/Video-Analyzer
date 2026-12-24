@@ -4,7 +4,7 @@ Vertical consumer reporting built on Nam's design system. The viewer should fini
 
 ## Format
 
-- 1080x1920, 30fps, ~60s. One `Composition`. Captions burned in (most vertical viewing is muted).
+- 1080x1920, 30fps, 45 to 60s. One `Composition`. Captions burned in (most vertical viewing is muted).
 - Safe zone per motion-studio: keep type, labels, tags and faces out of the top 10%, the bottom 20% and the right 12%. Backgrounds and imagery can bleed.
 - Caption band per motion-studio `references/voiceover.md`: bottom band 62–78% of the height. Reserve it before laying out any scene.
 - Source tags sit at the true bottom-left of the frame (see Source tags). Place labels and chart annotations use the middle 12–60% of the frame.
@@ -13,7 +13,7 @@ Vertical consumer reporting built on Nam's design system. The viewer should fini
 
 Boston V5 is a benchmark for how shots connect. Choose images and actions specific to the new episode.
 
-- **Open on the transaction.** Show the line a viewer would actually see on a listing, checkout, lease, or bill. Redact private details and label recreated screens. Keep the starting price and final required amount together when the comparison carries the answer.
+- **Open on the hook happening.** The first frame performs the first sentence, usually the episode's character using the object (`viral_formats.md`, Hooks). Show the line a viewer would actually see on a listing, checkout, lease, or bill. Redact private details and label recreated screens. Keep the starting price and final required amount together when the comparison carries the answer.
 - **Let the record change what the viewer sees.** Match the operative line to the spoken finding and keep coverage and dates legible if they affect the result. Return to the opening artifact at the end and highlight the exact charge, clause, or check the viewer can now use.
 - **Show the stakes.** Pair an abstract cost with a familiar bill and calculate the gap. Label both periods and areas. A household anecdote and two public medians answer different questions. For a wait, an hourglass can count through one documented applicant’s experience. Attribute the case and keep any uncertainty about typical waits visible.
 - **Let one object carry the idea forward.** In Boston an educator helped a toddler stack blocks. One block became a grid of 406 funded spots. The same grid filled to the reported enrollment threshold. Empty cribs would have suggested vacancies. Check what the image implies even with all words hidden.
@@ -77,10 +77,9 @@ Borrowed from Fireship-style explainers: speed, deadpan delivery and visual punc
 
 | Layout | When |
 |---|---|
-| Full-frame visual | Opening artifact, hero comparison, or official evidence. Default for voice-only episodes. |
-| Nam full frame | Hook or takeaway when Nam recorded on camera. Captions still on. |
-| Split: visual top 58%, Nam bottom 42% | Explaining a record while Nam talks to camera. The visual keeps its source tag. |
-| Nam cutout over visual | Short asides. Cutout via `image_remove_background` on a still or a keyed clip, lower-left, never covering the evidence's key part. |
+| Character with the object | Default for the hook, the main turn and the last line. Captions still on. |
+| Scene, one character per shot | The counter scene format. Each character keeps their side of the frame, eye line and one wardrobe item. |
+| Full-frame visual | Hero comparison or official evidence. Cut here while the visual explains, then return to the character for the reaction or verdict. |
 
 ## Palette roles
 
@@ -143,6 +142,7 @@ Motion communicates state; it never decorates (foundations.md, Motion). Every mo
 - A simple UI change can settle in 8–14 frames on its cue. Start a longer physical action early enough for the decisive moment to land on the spoken word. Give a character time to anticipate, act and react.
 - Before-and-after uses a wipe (C5). No other wipes, no whip pans, no glitch.
 - C15 snap punch-ins and C16 gag cutaways are hard cuts or 4–6 frame snaps, never fades.
+- **Characters can move.** Characters act, gesture and react, and props inside a scene can look handmade (marker signs, cardboard). They set up the joke; the evidence still gets the studio look and a locked frame.
 - **Locked camera.** Screenshots, records, line crops, photos and aerials sit still for their whole shot. No push, no drift, no scroll, no Ken Burns, and no motion-studio `drift()` on holds; this overrides motion-studio's "holds never sit dead still" rule. Every per-frame scale or sub-pixel move on text and fine detail reads as shake on a phone. The frame changes by cutting on the stressed word and by overlays and props acting on top. The only camera moves on these are the C1 zoom, the C14 tilt and C15 snaps; none of them move during a hold. Film beats are the exception: they sit on the studio void with no fine detail, so `Studio` pushes in at most 3% over the shot and may lean toward the side that's talking, returning to center before a reveal. Check them muted at phone size for shimmer; if type shimmers, drop the push to 0 for that shot.
 - Keep transforms on whole pixels: round positions, and scale images once to their final size rather than animating `scale` on them.
 - Use the reading ranges in **Pace**. Keep the main result readable for at least two seconds after the reveal settles.
@@ -212,6 +212,8 @@ The channel's signature, approved Dec. 2026. Apple films feel expensive because 
 
 ## Shooting B-roll
 
+Only when Nam offers footage; never plan an episode around it.
+
 Film a real action that clarifies the transaction, such as comparing a listing to a bill or finding an add-on on a contract. Use a tripod or locked phone and frame the relevant detail with room for type. Keep private information out of frame and get consent for identifiable people. Treat footage of a recreation as illustrative. Apply the channel grade to original B-roll (`grade` in `tokens.ts`; `Backdrop grade`).
 
 ## Channel grade
@@ -245,7 +247,7 @@ Before the final render, check the storyboard stills at full size for what viewe
 ## Do / Don't
 
 **Do**
-- Make the charge or decision recognizable in the first few seconds.
+- Perform the hook on screen by about 1.5s and make the charge or decision recognizable by 5s.
 - Name things with icons and numbers; let captions carry the words.
 - Put a small bottom-left source tag on every sourced shot.
 - Show the limit on screen, not just in narration.
@@ -253,6 +255,7 @@ Before the final render, check the storyboard stills at full size for what viewe
 - Show what the government did about it, with its source tag.
 
 **Don't**
+- Don't open on a globe that introduces the city or on a title card. Open on a map or chart only when it is the hook.
 - Don't let a gag carry a fact, or aim one at residents.
 - Keep the relevant scope, period and units visible for numbers that need them.
 - Don't use generated images for anything real.
