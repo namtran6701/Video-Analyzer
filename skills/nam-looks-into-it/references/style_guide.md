@@ -9,11 +9,24 @@ Vertical consumer reporting built on Nam's design system. The viewer should fini
 - Caption band per motion-studio `references/voiceover.md`: bottom band 62–78% of the height. Reserve it before laying out any scene.
 - Source tags sit at the true bottom-left of the frame (see Source tags). Place labels and chart annotations use the middle 12–60% of the frame.
 
+## It must not look like an ad
+
+Viewers swipe past anything that looks like it's selling something. A clean white void, a floating product, big two-tone type and a blue button are the language of ads, so the channel is built from real places and real paper instead. This section wins over anything below it.
+
+- **Open on something real.** The first shot is a real photo, own footage, a map of the actual place, or the actual document, filling the frame. No studio void, illustration or generated image in the first 5 seconds.
+- **No sales furniture.** Never open on a product cutout, star rating, price card, shopping page or Buy button. If the story is about shopping, show the store, the shelf, the package or the complaint first. Later, use a screenshot of the actual page.
+- **Real pages.** Show a record as the page it is: its letterhead, stamps, page edge and typeface, large enough to believe, then cut close to the line. Never retype a record line onto a blank canvas.
+- **Mark it like a person would.** One hand-drawn pen circle or underline per record, clearly ours. Never add creases, stamps, stains or signatures the record doesn't have.
+- **The void is for one number.** At most one studio-void shot per episode, for the punchline figure. Everything else sits on a photo, footage, a map, a page or a desk surface.
+- **Illustration is support.** The character can act out what no photo or record can show, after the opening, inside a drawn setting and never as a cutout on white.
+- **No brand ending.** Stop on the turn or the resource card. No lockup, logo or tagline.
+- **Ad test.** Show the first frame and three random stills to someone for one second each. If any could be a store, bank or app ad, redesign it.
+
 ## Visual storytelling
 
 Boston V5 is a benchmark for how shots connect. Choose images and actions specific to the new episode.
 
-- **Open on the hook happening.** The first frame performs the first sentence, usually the episode's character using the object (`viral_formats.md`, Hooks). Show the line a viewer would actually see on a listing, checkout, lease, or bill. Redact private details and label recreated screens. Keep the starting price and final required amount together when the comparison carries the answer.
+- **Open on the hook happening.** The first frame performs the first sentence, with a real photo, footage, map or document (It must not look like an ad). Show the line a viewer would actually see on a listing, checkout, lease, or bill. Redact private details and label recreated screens. Keep the starting price and final required amount together when the comparison carries the answer.
 - **Let the record change what the viewer sees.** Match the operative line to the spoken finding and keep coverage and dates legible if they affect the result. Return to the opening artifact at the end and highlight the exact charge, clause, or check the viewer can now use.
 - **Show the stakes.** Pair an abstract cost with a familiar bill and calculate the gap. Label both periods and areas. A household anecdote and two public medians answer different questions. For a wait, an hourglass can count through one documented applicant’s experience. Attribute the case and keep any uncertainty about typical waits visible.
 - **Let one object carry the idea forward.** In Boston an educator helped a toddler stack blocks. One block became a grid of 406 funded spots. The same grid filled to the reported enrollment threshold. Empty cribs would have suggested vacancies. Check what the image implies even with all words hidden.
@@ -42,7 +55,7 @@ Viewers should understand the problem from the picture before they read a word. 
 | Money in perspective | The amount converted into a familiar thing (months of groceries, tanks of gas) shown as that thing (C31 `Equivalent`) |
 
 - **Text budget.** At most one label set per shot: a number, a word or two, and the place and period line. No sentences on screen except the decisive record line or a short quote. If a frame needs more words, split it into two shots or turn the words into a prop.
-- **Records: crop to the line.** Show the one operative sentence large, not the full page. Use the full page only as a one-beat establishing shot before cutting to the crop.
+- **Records: crop to the line.** Establish the actual page for a beat, then cut close to the operative sentence on that same page, with its paper, margins and neighboring lines still visible.
 - **Shot-size rhythm.** The camera stays locked, so scale is what keeps the cut alive. Alternate wide, medium and close: the full record, then the cropped line, then the big number; the map, then the pin, then the face. Never three shots of the same scale in a row. Mark each row's scale (W, M, C) in the shotlist.
 - **Props have depth, type stays flat.** Built props (switches, receipts, phones, calendars) sit in the space with a soft contact shadow and a drop that settles on their word (`Grounded`). Type, charts and icons on the canvas never get shadows or glows.
 - **Benchmark against approved frames.** `references/visual_board/` holds settled stills Nam approved in past episodes. Compare each storyboard frame against the board before showing Nam, and give the board to every critique reviewer as the taste reference.
@@ -77,7 +90,8 @@ Borrowed from Fireship-style explainers: speed, deadpan delivery and visual punc
 
 | Layout | When |
 |---|---|
-| Character with the object | Default for the hook, the main turn and the last line. Captions still on. |
+| Real photo, footage or page | Default for the hook, the evidence and the last line. Captions still on. |
+| Character with the object | A beat no photo or record can show, after the opening. |
 | Scene, one character per shot | The counter scene format. Each character keeps their side of the frame, eye line and one wardrobe item. |
 | Full-frame visual | Hero comparison or official evidence. Cut here while the visual explains, then return to the character for the reaction or verdict. |
 
@@ -87,8 +101,8 @@ Light mode only, values from nam-design-principle `foundations.md` and `data.md`
 
 | Role (`tokens.ts`) | Value | Use |
 |---|---|---|
-| `studio` | white radial void | Background of every film beat (`Studio` in `kit/film.tsx`). The only gradient allowed |
-| `bg` | #f5f5f5 canvas | Background behind record crops and charts outside film beats |
+| `studio` | white radial void | Background of the one number shot (`Studio` in `kit/film.tsx`). The only gradient allowed |
+| `bg` | #f5f5f5 canvas | Fallback behind a chart when no photo, map or page fits |
 | `surface` | #ffffff | Cards, record crops, props. One card style: `CARD` in `kit/layouts.tsx` (radius 24, hairline `separator` border, `shadow`) |
 | `text` | #1d1d1f label | Titles, numbers, labels, the point half of a two-tone line |
 | `setup` | #86868b | The setup half of a two-tone line, big type only; proof lines under big numbers |
@@ -142,7 +156,7 @@ Motion communicates state; it never decorates (foundations.md, Motion). Every mo
 - A simple UI change can settle in 8–14 frames on its cue. Start a longer physical action early enough for the decisive moment to land on the spoken word. Give a character time to anticipate, act and react.
 - Before-and-after uses a wipe (C5). No other wipes, no whip pans, no glitch.
 - C15 snap punch-ins and C16 gag cutaways are hard cuts or 4–6 frame snaps, never fades.
-- **Characters can move.** Characters act, gesture and react, and props inside a scene can look handmade (marker signs, cardboard). They set up the joke; the evidence still gets the studio look and a locked frame.
+- **Characters can move.** Characters act, gesture and react, and props inside a scene can look handmade (marker signs, cardboard). They set up the joke; the evidence still gets its real page and a locked frame.
 - **Locked camera.** Screenshots, records, line crops, photos and aerials sit still for their whole shot. No push, no drift, no scroll, no Ken Burns, and no motion-studio `drift()` on holds; this overrides motion-studio's "holds never sit dead still" rule. Every per-frame scale or sub-pixel move on text and fine detail reads as shake on a phone. The frame changes by cutting on the stressed word and by overlays and props acting on top. The only camera moves on these are the C1 zoom, the C14 tilt and C15 snaps; none of them move during a hold. Film beats are the exception: they sit on the studio void with no fine detail, so `Studio` pushes in at most 3% over the shot and may lean toward the side that's talking, returning to center before a reveal. Check them muted at phone size for shimmer; if type shimmers, drop the push to 0 for that shot.
 - Keep transforms on whole pixels: round positions, and scale images once to their final size rather than animating `scale` on them.
 - Use the reading ranges in **Pace**. Keep the main result readable for at least two seconds after the reveal settles.
@@ -183,7 +197,7 @@ Google Earth, Earth Studio and Google Maps are the default for the C1 zoom, aeri
 
 The design system is the look, not a checklist bolted on at the end. Read `~/.claude/skills/nam-design-principle/SKILL.md`, `foundations.md` (color, type, layout, motion, icons, writing), `components.md` (cards) and `data.md` (Charts in video) at step 2; it is manual-only, so read the files directly. Where it conflicts with this guide, this guide wins only on format (9:16, safe zones, captions, the faint source tag); on look, copy, data and motion, the principles win.
 
-- **Studio void, few cards.** Film beats sit on the `studio` void with type and numbers straight on it, never in a card. `CARD` is for props that are UI objects (a switch, a form, a list); charts, quotes and photos sit on the canvas.
+- **Few cards.** The one number shot sits on the `studio` void, never in a card. `CARD` is for props that are UI objects (a switch, a form, a list). Charts sit over a photo, map or page that belongs to the story.
 - **Icons and motion over sentences.** Nam reads text-heavy frames as lazy. Keep labels short. Reserve longer copy for a useful quote, resource or in-scene detail such as a search query. Let captions carry the narration. Name things with universally readable icons in one line family (`kit/icons.tsx` is the base; draw what the episode needs in the same 48-unit, stroke-3 style), and status with `Mark`. Introduce an icon next to its word once, then let the icon alone name that thing in later shots. Real people appear as themselves (a licensed photo or official portrait), not an initials avatar.
 - **No colored accent stripes and no tinted label boxes.** Labels are plain type. Emphasis on a record is a 6px `finding` underline or a 5px rounded `finding` box, not a highlighter wash.
 - **No middle dots** in on-screen text, labels or tags. Use commas, a line break, or a smaller second line.
@@ -195,20 +209,19 @@ The design system is the look, not a checklist bolted on at the end. Read `~/.cl
 
 ## Film beats (Apple-film look)
 
-The channel's signature, approved Dec. 2026. Apple films feel expensive because of restraint, not effects: one idea per frame, set huge, on empty space, with motion that settles instead of bouncing. Use film beats for every shot that carries an idea in type or a number (the hook claim, the finding, the comparison, the takeaway). Fireship tempo, gags and records stay as they are; the contrast between the two is part of the joke.
+One shot per episode, for the punchline number (It must not look like an ad). The rules below describe that shot and any type set over a photo. Apple films feel expensive because of restraint, not effects: one idea per frame, set huge, on empty space, with motion that settles instead of bouncing. Fireship tempo, gags and records carry the rest.
 
 - **One idea per frame, huge.** A headline at ~84px or a number at ~170px, with ~50–60% of the frame empty. If a frame needs a second idea, it is a second shot.
 - **Two-tone lines.** Setup in `setup` gray, the point in `text`: "Same rule. / Different outcome." The emphasis lives in the type, so no boxes, highlights or underlines on the void.
 - **One accent.** `finding` marks the one thing that matters in the frame (the punchline number, the answer). Everything else is ink and gray.
 - **Numbers that build count, the punchline snaps.** A figure the narration builds toward counts up (`Count`) and lands on its word. The episode's one punchline number arrives with no count: the music drops, then it snaps into focus (`Snap`) on its word. Under every big number that summarizes a change, keep its receipt (`Proof`: before → after) so the viewer sees where it came from.
-- **Hero object.** When an episode has a physical thing at its center (a document, a device, a sign, a ticket), build its face once and present it with `HeroObject`: tilted in 3D, lit from above, with a contact shadow. Change its state across the episode rather than introducing new props.
-- **Columns, not cards.** Compare two things as two columns on the void split by a `Divider`, each with its line icons (lit in its tone, unlit in `faint`), its label, its proof line and its number. The camera leans toward the column being described and is centered when the punchline lands.
+- **Hero object.** When an episode has a physical thing at its center (a document, a device, a sign, a ticket), use a photo of the real thing or the real page and return to it. Don't float it on white or light it like a product; `HeroObject` is only for something that can't be photographed.
+- **Columns, not cards.** Compare two things as two columns, over a photo or page unless this is the one void shot, split by a `Divider`, each with its line icons (lit in its tone, unlit in `faint`), its label, its proof line and its number. The camera leans toward the column being described and is centered when the punchline lands.
 - **Motion:** entrances only, each on its word: lines slide up out of a mask (`Headline`), blocks come into focus (`Focus`). The `Studio` push runs the whole shot. Nothing bounces, nothing exits.
 - **Push-through between ideas.** One or two per episode, where one idea hands off to the next: the camera dives into the detail that connects them (the line on the object, the number) and the next shot resolves out of it (`PushThrough`; with `HeroObject3D` set `dive` and `zoom={1}`). The next shot's first element must be on screen when the handoff starts at 55% of the dive, or the frame goes empty. Never into or out of a gag; gags stay hard cuts so the contrast lands.
 - **Words in sync with the voice.** For the hook line or a short quote, each word appears on its own word timing (`Words`). Once or twice per episode; captions still run.
 - **Keynote comparison.** For "this vs that" amounts, pill bars at true relative length with the multiple set huge above them (`Ratio`), place, period and units in its note line. Use `Bars` when there are more than two cases.
-- **Hero object in 3D.** `HeroObject3D` renders the object in real 3D with React Three Fiber (no Blender): a thin slab with the face still on its front, studio-lit, turning slowly, with a floor shadow. Build the face as a 2D composition, render it once to `public/hero/face.png`, and keep the object above the caption band. Use the flat `HeroObject` when 3D adds nothing. Blender stays for photoreal plates only (style guide's Studio tools in toolchain.md).
-- **Lockup.** End on the channel lockup (`Lockup`, ~1.2s) after the takeaway has had time to land, with the channel sting.
+- **Hero object in 3D.** Only for something that can't be photographed, never in the opening. `HeroObject3D` renders the object in real 3D with React Three Fiber (no Blender): a thin slab with the face still on its front, studio-lit, turning slowly, with a floor shadow. Build the face as a 2D composition, render it once to `public/hero/face.png`, and keep the object above the caption band. Use the flat `HeroObject` when 3D adds nothing. Blender stays for photoreal plates only (style guide's Studio tools in toolchain.md).
 
 ## Shooting B-roll
 
@@ -218,13 +231,13 @@ Film a real action that clarifies the transaction, such as comparing a listing t
 
 ## Channel grade
 
-Own footage and licensed photos get the one channel grade (`grade` in `tokens.ts`: slightly lifted, softer, less saturated) so they sit with the studio void. Never on records, screenshots, documents or Google imagery: evidence keeps its own colors.
+Own footage and licensed photos get the one channel grade (`grade` in `tokens.ts`). Keep it light: natural contrast, grain and imperfect light should survive. Never on records, screenshots, documents or Google imagery: evidence keeps its own colors.
 
 ## Sound identity
 
-The same small set of sounds every episode, so the channel is recognizable with eyes closed: a dry click (labels, a count landing, icons lighting), a low hit (the punchline snap), a soft whoosh (push-throughs) and the sting, a low sub drop with a short air tail (the lockup).
+The same small set of sounds every episode, so the channel is recognizable with eyes closed: a dry click (labels, a count landing, icons lighting), a low hit (the punchline snap), and a soft whoosh (push-throughs).
 
-**No chimes.** Nam dislikes chime sounds: no chimes, bells, dings, glockenspiel, notification tones or melodic notes in sound effects, stings or transitions, whether synthesized, licensed or generated. Every sound effect is a click, a thump, air or a sub drop. Music beds are fine, but avoid beds built on bells or chimes. `scripts/film_mix.mjs` synthesizes all four, so nothing needs a license; drop licensed recordings into `public/sfx/<name>.wav` to replace any of them. The music drop happens once, before the punchline.
+**No chimes.** Nam dislikes chime sounds: no chimes, bells, dings, glockenspiel, notification tones or melodic notes in sound effects, stings or transitions, whether synthesized, licensed or generated. Every sound effect is a click, a thump, air or a sub drop. Music beds are fine, but avoid beds built on bells or chimes. `scripts/film_mix.mjs` synthesizes them, so nothing needs a license; drop licensed recordings into `public/sfx/<name>.wav` to replace any of them. The music drop happens once, before the punchline.
 
 ## Polish pass
 

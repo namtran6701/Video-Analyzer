@@ -21,7 +21,7 @@ The format chosen in `viral_formats.md` decides the order. These are the jobs a 
 
 | Beat | Time | Job | Visual |
 |---|---|---|---|
-| Hook | 0–5s | Open on a recognizable charge or trap and the question the story can answer. | The picture that performs the hook at 0s, usually the episode's character using the listing, checkout, lease, or receipt, with a short `Hook` line by 2s. Keep the relevant price or clause visible. |
+| Hook | 0–5s | Open on a recognizable charge or trap and the question the story can answer. | The picture that performs the hook at 0s, a real photo, footage, map or the actual listing, lease or receipt, with a short `Hook` line by 2s. Keep the relevant price or clause visible. |
 | Wallet hit | 5–15s | Show who pays, when the charge appears, and how much it changes the total. | Compare the advertised and required amounts or show a sourced example. Distinguish required and optional lines. |
 | Government response | 15–35s | Show what the regulator, legislature or court did, when it applies, and what it requires. | Crop the decisive line of the rule, order, or exhibit. Hold it through the spoken reveal and reading time. |
 | Who still pays | 35–50s | Show what changed, who received relief where documented, and who still faces the charge. | Return to the transaction or add one comparison that establishes who is covered. Label the relevant jurisdiction when it matters. |

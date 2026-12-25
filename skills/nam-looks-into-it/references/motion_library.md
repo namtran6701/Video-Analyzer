@@ -1,6 +1,6 @@
 # Motion Library
 
-Reusable moves, each a Remotion component built once per project. Frame counts at 30fps. Everything keys to a spoken word: `wordStart(i)` from `docs/vo_words.json` (see `toolchain.md`), so a move's frame 0 is the start of its word. Entrances use `pop()` + `enter()` from `kit/layouts.tsx` (ease-out cubic, 0.4s, no overshoot), per nam-design-principle Motion. The camera is locked on every record, photo and aerial (style guide, Locked camera); only C1, C14 and C15 move it, with the `cubic` ease (no overshoot). Film beats (C19–C23, `kit/film.tsx`) sit on the studio void with the slow `Studio` push and focus-in entrances (style guide, Film beats). Cards use the one `CARD` style; props come from `kit/props.tsx`, icons from `kit/icons.tsx`. Nothing animates out.
+Reusable moves, each a Remotion component built once per project. Frame counts at 30fps. Everything keys to a spoken word: `wordStart(i)` from `docs/vo_words.json` (see `toolchain.md`), so a move's frame 0 is the start of its word. Entrances use `pop()` + `enter()` from `kit/layouts.tsx` (ease-out cubic, 0.4s, no overshoot), per nam-design-principle Motion. The camera is locked on every record, photo and aerial (style guide, Locked camera); only C1, C14 and C15 move it, with the `cubic` ease (no overshoot). Film beats (C19–C23, `kit/film.tsx`) are for the episode's one number shot and sit on the studio void with the slow `Studio` push and focus-in entrances (style guide, Film beats). Cards use the one `CARD` style; props come from `kit/props.tsx`, icons from `kit/icons.tsx`. Nothing animates out.
 
 | # | Move | Used in |
 |---|---|---|
@@ -13,7 +13,7 @@ Reusable moves, each a Remotion component built once per project. Frame counts a
 | C7 | Big number | The key figure |
 | C8 | Place label | Streets, neighborhoods, agencies, people |
 | C9 | Arrow | Pointing at a place or from cause to effect |
-| C10 | Character scene | The hook, the main turn, the last line, and two-character scenes |
+| C10 | Character scene | After the opening, for beats no photo or record can show, and two-character scenes |
 | C11 | Source tag | Every sourced shot |
 | C12 | Resource card | Takeaway: verified next steps to save |
 | C13 | Illustration tag | Every generated image |
@@ -25,12 +25,12 @@ Reusable moves, each a Remotion component built once per project. Frame counts a
 | C19 | Film headline | Any idea that fits in two short lines |
 | C20 | Count-up | A figure the narration builds toward |
 | C21 | Punchline snap | The episode's one key number, after the music drop |
-| C22 | Column compare | Two cases side by side on the void |
-| C23 | Hero object | The physical thing the story is about, lit like a product |
+| C22 | Column compare | Two cases side by side, over a photo or page unless it is the one void shot |
+| C23 | Hero object | Only for a thing that cannot be photographed; never lit like a product |
 | C24 | Push-through | Handing one idea to the next through a shared detail |
 | C25 | Spoken words | The hook line or a quote, word by word on the voice |
 | C26 | Keynote ratio | Two amounts compared at true length, with the multiple |
-| C27 | Lockup | The last 1.2s of every episode |
+| C27 | Lockup | Retired; only if Nam asks |
 | C28 | Counted group | Odds and shares: "1 in 15" |
 | C29 | Filling grid | Scale: "406 spots", "1,200 applicants" |
 | C30 | Wait | A documented wait or deadline |
@@ -96,7 +96,7 @@ Coastal cities: USGS ends in blocky steps over open water. Check the coast in st
 - Clean curved SVG path in `text`, 5px, arrowhead drawn last. Stroke draws over 7 frames, head over 3, on the word it points to.
 
 ### C10 Character scene
-- The illustrated character with the object, on screen for the hook, the main turn and the last line. For a two-character scene, give each a fixed side, a matching eye line and a distinct silhouette, and hard cut on the reply.
+- The illustrated character with the object, for beats after the opening that no photo or record can show. For a two-character scene, give each a fixed side, a matching eye line and a distinct silhouette, and hard cut on the reply.
 
 ### C11 Source tag
 - Spec in the style guide (Source tags): one small, low-opacity line at the true bottom-left, no pill or icon. Present on every shot that shows sourced material; the text comes from the production sheet's tag column and must match `docs/sources.md`. Appears and cuts with its shot.
@@ -142,7 +142,7 @@ Coastal cities: USGS ends in blocky steps over open water. Check the coast in st
 - Two `Focus` columns (~450px each) split by a `Divider` that grows when the second case enters. Each column: line icons (lit in its tone on their words), a label, a `Proof` line, the number (C20 or C21), a short unit line. `Studio lean` keys favor the column being described by ~36px and return to 0 before the punchline.
 
 ### C23 Hero object
-- `HeroObject3D` (real 3D, `film3d.tsx`) or the flat `HeroObject`, with the episode's object face built for its story. Present it once early (often in the hook, under a C19 headline) and change its state later (a line highlights in `finding`, a value changes) instead of adding new props. Keep it above the caption band.
+- `HeroObject3D` (real 3D, `film3d.tsx`) or the flat `HeroObject`, with the episode's object face built for its story. Never in the opening 5s, and only when the thing can't be photographed. Present it once and change its state later (a line highlights in `finding`, a value changes) instead of adding new props. Keep it above the caption band.
 
 ### C24 Push-through
 - `PushThrough at dur origin from to`: the outgoing shot accelerates into `origin` (8x, blurring past 40%) and the next shot resolves out of it from 55% of `dur` (focus-in, settling from 108%). With `HeroObject3D`, set its `dive` to the same `at` and `dur` with `uv` on the detail, and pass `zoom={1}`. 30–34 frames. A `--whoosh` peaking ~2/3 of the way in. One or two per episode.
@@ -154,7 +154,7 @@ Coastal cities: USGS ends in blocky steps over open water. Check the coast in st
 - `Ratio`: two pill bars (56px, round ends) at true relative length growing on their words, the larger or newer in `finding`, the other in `faint`; the multiple snaps in above at ~170px; `note` states place, period and units.
 
 ### C27 Lockup
-- `Lockup` on the studio void after the resource card, ~36 frames, with `--sting` (a low drop, never a chime) at its first frame. No source tag, no captions.
+- Retired; use only if Nam asks. `Lockup` on the studio void after the resource card, ~36 frames, with `--sting` (a low drop, never a chime) at its first frame. No source tag, no captions.
 
 C28 to C31 live in `kit/visuals.tsx`. Each requires `note` (place, period, units) and throws without it. Use them before reaching for a sentence (style guide, Show, don't tell).
 

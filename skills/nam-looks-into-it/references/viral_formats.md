@@ -22,7 +22,7 @@ Our own numbers stay out of this repo. Pull them from Buffer when needed (see Le
 
 ## What repeats
 
-1. **Someone to follow.** All eight Shorts in this table have the host on screen at 0s, but the wider hook sample shows that a face alone doesn't separate hits from misses (see Hooks). It helps carry a scene. Nam stays off camera, so an illustrated character does this job; that substitution is our bet.
+1. **Someone to follow.** All eight Shorts in this table have the host on screen at 0s, but the wider hook sample shows that a face alone doesn't separate hits from misses (see Hooks). It helps carry a scene. Nam stays off camera, so real places and documents open the episode and an illustrated character helps later; that substitution is our bet.
 2. **The premise lands in the first sentence and is complete by about 5s.** A question, a contradiction or a scene already in progress. No setup, place introduction or credentials first.
 3. **One engine runs the whole video.** One metaphor, scene, journey or repeated question. Each beat moves it forward instead of bringing a new gag.
 4. **The viewer's objection is spoken out loud.** A second character, or the host, says what the viewer is thinking, and the answer moves the story.
@@ -87,7 +87,7 @@ Pick one per episode and write it at the top of the production sheet. Rotate; do
 
 | Format | Use when | Shape |
 |---|---|---|
-| **The counter scene** | A rule, fee or loophole hides in a transaction | Two illustrated characters face off. The customer asks what the viewer would ask; the clerk, agency or company answers with what the record says. The answers get worse. |
+| **The counter scene** | A rule, fee or loophole hides in a transaction | Open on the real counter, form or receipt, then two illustrated characters face off. The customer asks what the viewer would ask; the clerk, agency or company answers with what the record says. The answers get worse. |
 | **One dumb question** | A thing everyone has seen and nobody questions | The narrator asks it, offers two or three guesses, then follows the money, the object or the form to the answer. |
 | **Two numbers that shouldn't match** | The finding is a contradiction in the data | The narrator says both numbers in one breath. The rest explains the gap. |
 | **The odd metaphor** | The mechanism is abstract | Open on the strange thing itself, map it to the story once, bring it back at the turn and the end. |
@@ -98,9 +98,9 @@ The voice-and-visuals explainer remains the fallback when no format fits. Say so
 
 ## The character on screen
 
-Nam does not appear on camera, film their hands or record narration. An illustrated character carries the human side and Algenib narrates.
+Nam does not appear on camera, film their hands or record narration. Algenib narrates, and an illustrated character can carry the human side after the opening.
 
-- **Default for scenes:** the character is on screen at 0s, mid-action, using the object the story is about, while the hook plays. For other formats, open on whatever performs the hook sentence best, which can be the object or a moving map. They come back for the main turn and the last shot. About a third of the runtime is enough.
+- **After the opening.** The first 5 seconds are a real photo, footage, map or document that performs the hook (style guide, It must not look like an ad). The character enters after that, mid-action, for beats no photo or record can show. Under a quarter of the runtime is enough.
 - **Give them a want and a face.** They are trying to do something ordinary and the system gets in the way. Hold on the reaction (the pause, the look at the bill) long enough to read at phone size.
 - **Consistent within the episode.** Lock the design, outfit and proportions before drawing poses. Design a new character for a new story unless Nam asks for a recurring one.
 - **Two characters:** make the silhouettes and one color clearly different, keep each on their own side with matching eye lines, and hard cut on the reply.
@@ -128,4 +128,4 @@ Before scripting, pull metrics from Buffer (`list_posts` with `includeMetrics`) 
 
 ## Keep it ours
 
-Borrow the structure, never another creator's script, jokes, props, character or graphics. Our difference is the record on screen: every one of these formats still lands on a sourced line, with the studio look for the evidence and a handmade scene around it.
+Borrow the structure, never another creator's script, jokes, props, character or graphics. Our difference is the record on screen: every one of these formats still lands on a sourced line, with the evidence shown as its actual page and real photos around it.

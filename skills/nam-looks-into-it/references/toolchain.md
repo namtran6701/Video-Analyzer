@@ -148,7 +148,7 @@ await page.locator(selector).screenshot({ path: "public/evidence/r05-311-table.p
 | Naming a thing without words, a yes/no status | `Icon`, `Mark` in `icons.tsx`; add the icons an episode needs in the same 48-unit, stroke-3 line style |
 | A prop that acts out a claim | Build it per episode on `CARD`, `pop`/`enter` and the role colors (style guide, Built props) |
 | The story's object in real 3D, or a camera dive into it | `film3d.tsx`: `HeroObject3D face aspect at span center size turn dive`. Render the face first: a 2D composition sized like the face, `npx remotion still Face public/hero/face.png`. ThreeCanvas only draws on frame changes while rendering; the kit redraws once the texture loads |
-| Handing one idea to the next, words on the voice, two amounts at true length, the closing lockup | `film.tsx`: `PushThrough`, `Words`, `Ratio`, `Lockup` |
+| Handing one idea to the next, words on the voice, two amounts at true length | `film.tsx`: `PushThrough`, `Words`, `Ratio` |
 | A film beat: headline, number, comparison or hero object on the void | `film.tsx`: `Studio` (void plus push, `span` = the shot's frames, optional `lean`), `Headline`, `Focus`, `Count`, `Snap`, `Proof`, `Divider`, `HeroObject`, `filmType()`, `studioCaptions` |
 | The sound identity: music drop, ticks, hit, whoosh, sting | `node ~/.claude/skills/nam-looks-into-it/scripts/film_mix.mjs --vo public/vo.wav --music public/music.wav --out public/mix.wav --drop a,b --hit b --tick t1,t2 --whoosh t --sting t` (seconds; `b` is the punchline word's start; `--vo none` for a section without narration). Files in `public/sfx/` (tick, hit, whoosh, sting) replace the built-in synths |
 
