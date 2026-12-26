@@ -102,7 +102,7 @@ If no format fits, keep the viewer in one scene and build around that. A straigh
 
 ## The character on screen
 
-Nam does not appear on camera, film their hands or record narration. Algenib narrates, and an illustrated character can carry the human side after the opening.
+Nam does not appear on camera, film their hands or record narration. Leda narrates, and an illustrated character can carry the human side after the opening.
 
 - **After the opening.** The first 5 seconds are a real photo, footage, map or document that performs the hook (style guide, It must not look like an ad). The character enters after that, mid-action, for beats no photo or record can show. Under a quarter of the runtime is enough.
 - **Give them a want and a face.** They are trying to do something ordinary and the system gets in the way. Hold on the reaction (the pause, the look at the bill) long enough to read at phone size.

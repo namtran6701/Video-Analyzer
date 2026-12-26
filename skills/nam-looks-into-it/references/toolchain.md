@@ -1,6 +1,6 @@
 # Toolchain
 
-Use Remotion's 2D lane for the transaction and evidence, and add other lanes when the production sheet calls for them (see Studio tools). Follow **`motion-studio`** for production and **`genmedia-assets`** for transcription and music, and its Codex script for generated images. Nam's recording drives the timeline. Log the source for each screenshot, record, and asset.
+Use Remotion's 2D lane for the transaction and evidence, and add other lanes when the production sheet calls for them (see Studio tools). Follow **`motion-studio`** for production and **`genmedia-assets`** for transcription and music, and its Codex script for generated images. The Leda voiceover drives the timeline. Log the source for each screenshot, record, and asset.
 
 ## Setup
 
@@ -10,7 +10,7 @@ Per motion-studio and the repo CLAUDE.md, create `projects/YYYY-MM-DD_news_<epis
 
 | Need | Tool | Why |
 |---|---|---|
-| Voice | `Algenib` with `gemini_audio_tts` for the published narration (SKILL.md step 3). | One consistent narrator across episodes. Never a clone of a real person. |
+| Voice | Google's `Leda` with `gemini_audio_tts` for the published narration (SKILL.md step 3). | One consistent narrator across episodes. Never a clone of a real person. |
 | Word timings | `gemini_transcribe` with `enable_word_timestamps: true` (genmedia-assets) | Every cut and overlay keys to a word. |
 | Globe-to-city zoom, aerials, map bases | Google Earth Studio exports, Google Earth or Maps captures (motion_library C1) | Best-looking imagery; allowed in editorial video with on-screen Google attribution (style guide) |
 | Fallback zoom imagery or city boundary for a map shot | `scripts/city_zoom.mjs` | NASA Blue Marble, USGS orthoimagery, Census TIGER: public domain, no key |
@@ -45,7 +45,7 @@ Integrity rules that override motion-studio for this channel:
 ## Voiceover pipeline
 
 1. Write the final script to `docs/script.txt`, one numbered line per production-sheet row (SKILL.md step 3).
-2. Generate the narration with Algenib and save it as `public/vo.wav` (mono, 48 kHz).
+2. Generate the narration with Leda and save it as `public/vo.wav` (mono, 48 kHz).
 3. Transcribe `public/vo.wav` with word timestamps. Align to the script in order, forcing timestamps to increase. Where the audio differs from the script, regenerate that line, always when the word is a number, name, place or period. Write `docs/vo_words.json`:
 
 ```json
@@ -165,7 +165,7 @@ FAIL: text or crops in the right 12%, top 10% or bottom 20%, or under the captio
 - **Word references:** `at(row, word)` matches the transcript token, punctuation included ("seven," not "7"). Before any render, run a quick script that resolves every `at()` call in `src/` against `vo_words.json`; a missing word otherwise crashes the render minutes in.
 - **genmedia paths** (TTS `output_directory`, transcribe input, Lyria `local_path`) must be relative to the folder Claude Code was launched in; `..` and absolute paths are rejected.
 - **Lyria:** `lyria.py` needs `GEMINI_API_KEY` in the environment or the project `.env`; without it you fall back to the MCP's `lyria-3-pro-preview`. To lengthen a take, splice two parts with a 3s crossfade so it keeps its natural ending.
-- **Voice library quota.** Pass the prebuilt voice name `Algenib` directly. No Extended Voice Library lookup is needed.
+- **Voice library quota.** Pass the prebuilt voice name `Leda` directly. No Extended Voice Library lookup is needed.
 - **`interpolate` ranges** must be strictly increasing: a zero-length animation (e.g. a zoom with `end={0}`) throws. Use at least 1 frame.
 - **Shot boundaries:** when one row is split into sub-shots, set `fromF`/`toF` so they meet exactly, or a black frame shows between them. Check stills at every cut.
 - **Scaled-down props:** an SVG scene drawn for a full panel clips in a small one; scale its contents instead of cropping.
