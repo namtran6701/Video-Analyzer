@@ -1,6 +1,6 @@
 # Toolchain
 
-Use Remotion's 2D lane for the transaction and evidence, and add other lanes when the production sheet calls for them (see Studio tools). Follow **`motion-studio`** for production and **`genmedia-assets`** for transcription, music and generated images. Nam's recording drives the timeline. Log the source for each screenshot, record, and asset.
+Use Remotion's 2D lane for the transaction and evidence, and add other lanes when the production sheet calls for them (see Studio tools). Follow **`motion-studio`** for production and **`genmedia-assets`** for transcription and music, and its Codex script for generated images. Nam's recording drives the timeline. Log the source for each screenshot, record, and asset.
 
 ## Setup
 
@@ -18,7 +18,7 @@ Per motion-studio and the repo CLAUDE.md, create `projects/YYYY-MM-DD_news_<epis
 | Evidence | Playwright screenshots at 2x, or files from Nam | Fresh, sharp, readable at phone size |
 | Public photos | Agency sites, Wikimedia Commons, per the style guide's asset rules | Licensed per file |
 | Stock | Getty via motion-studio `references/stock.md` | Nam picks and confirms each license |
-| Illustration | genmedia-assets image generation | Last resort, tagged "Illustration" |
+| Illustration | OpenAI through Codex, `~/.claude/skills/genmedia-assets/scripts/codex_image.sh` | Last resort, tagged "Illustration" |
 | Bed + SFX | motion-studio sound section, Lyria via genmedia-assets | Quiet bed, few SFX |
 | Checks | ffprobe, loudness per motion-studio | 1080x1920, 30fps, -14 LUFS |
 
@@ -35,7 +35,7 @@ Reach for a tool when it makes the shot clearly better, not by default. The lane
 | Adobe `image_remove_background` | asset | Layering public photos for parallax | crop |
 | Adobe `image_vectorize` | asset | Icons and simple map symbols to animatable SVG. City seals and logos only with the city's permission | hand-drawn SVG |
 | Adobe Stock (free only), Getty | asset | B-roll per motion-studio `references/stock.md` | public images, illustration |
-| genmedia-assets | audio, asset | `gemini_transcribe` word timings, the Lyria bed, illustrations | a licensed track |
+| genmedia-assets | audio, asset | `gemini_transcribe` word timings, the Lyria bed | a licensed track |
 
 Integrity rules that override motion-studio for this channel:
 - No generative expand, generative fill or AI upscaling on real photos, records or satellite imagery; they invent pixels. Reframe a horizontal real photo to 9:16 with a blurred copy of itself behind it, a crop or a split layout.

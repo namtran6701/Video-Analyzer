@@ -33,14 +33,15 @@ Our own numbers stay out of this repo. Pull them from Buffer when needed (see Le
 
 ## The premise gate (step 1)
 
-Pass all four before writing the production sheet. If one fails, reframe the premise or tell Nam it is weak and why.
+Run it on each angle before pitching it. If none pass, say so and pitch different angles on the same topic.
 
-- **Send test.** Finish this as a viewer would text it: "Did you know ___?" It must make sense with no city, agency or program name explained, and it must be true as written.
-- **Already in their life.** The viewer has paid it, clicked it, stood in it or argued about it this year.
-- **A gap.** It contradicts what most people assume, or two facts shouldn't both be true. "Prices went up" has no gap.
+- **Has a point.** "This video is about ___, and you'll leave knowing ___" fills in cleanly, and the second blank is worth knowing.
+- **On topic.** It passes the swap test (`story_template.md`, Stay on the topic).
+- **Already in their life.** Eight in ten viewers have had this exact thing happen to them this month, not just heard of it (`story_template.md`, Make it relatable).
+- **A feeling in the first seconds.** Annoyed, called out, amused or suspicious. "Interesting" is not a feeling.
+- **A gap.** Something doesn't add up, or it goes against what most people assume.
+- **Retellable.** Someone could tell it to a friend in one sentence with no company, agency or program to explain, and it's true as told.
 - **One engine.** Name the single scene, metaphor, journey or running total that can carry it from first frame to last.
-
-Advice ("how to spot...") is a takeaway, not a premise. Lead with the thing that is happening to people.
 
 ## Hooks
 
@@ -64,6 +65,7 @@ From the opening lines of 50 Shorts on the same four channels (30 of the most vi
 
 | Type | Build | Fits |
 |---|---|---|
+| **You, in the moment** | Two or three quick lines that put the viewer in a familiar scene, then it turns on them | Any everyday cost, scam or annoyance |
 | **Impossible pair** | Two true facts that shouldn't both be true, in one sentence | Two numbers that shouldn't match, running total |
 | **Everyday mystery** | "Why can't / how does" about something everyone has touched, shown being touched | One dumb question |
 | **What would happen if** | A physical or absurd scenario, then two or three quick guesses | One dumb question, odd metaphor |
@@ -74,27 +76,29 @@ From the opening lines of 50 Shorts on the same four channels (30 of the most vi
 
 **Building ours**
 
-- Write five hooks using at least three types. Say each aloud, cut it to one breath (aim for 15 words or fewer), and put the surprise in the first sentence. Our electricity episode saved "you used less and owe more" for about 10s in; that contradiction was the hook.
+- Write five hooks using at least three types. Say each aloud and cut it to one breath per line. The first line either holds the surprise or puts the viewer in the moment that is about to go wrong.
 - Test each with the picture hidden, then with the sound off. Either one alone should make the subject clear.
-- Kill a hook that opens with "Imagine", a date, an agency, a program, a city introduction or "a new report". The city can come right after the gap.
+- Dropping the viewer into a scene works, including "Imagine", when it's a moment they've lived and it goes wrong within two or three lines. Cut it if the scene is only a wind-up.
+- Kill a hook that opens with a date, an agency, a fine, a program, a city introduction or "a new report". The city can come right after the gap.
 - Lines 2 and 3 make it worse or raise the obvious objection. They do not explain background.
 - Pay the hook off with the exact thing it promised. If the evidence supports a smaller claim, shrink the hook.
-- Show Nam the best three with their first frames in the production sheet and recommend one. Nam picks before the voiceover.
+- Show Nam the best three with the script and recommend one. Nam picks before the voiceover.
 
 ## Formats
 
-Pick one per episode and write it at the top of the production sheet. Rotate; don't use the same one three times in a row.
+Pick one per episode. Rotate; don't use the same one three times in a row.
 
 | Format | Use when | Shape |
 |---|---|---|
-| **The counter scene** | A rule, fee or loophole hides in a transaction | Open on the real counter, form or receipt, then two illustrated characters face off. The customer asks what the viewer would ask; the clerk, agency or company answers with what the record says. The answers get worse. |
+| **The counter scene** | A rule, fee or loophole hides in a transaction | Open on the real counter, form or receipt, then two illustrated characters face off. The customer asks what the viewer would ask; the other side answers with what is actually true. The answers get worse. |
 | **One dumb question** | A thing everyone has seen and nobody questions | The narrator asks it, offers two or three guesses, then follows the money, the object or the form to the answer. |
 | **Two numbers that shouldn't match** | The finding is a contradiction in the data | The narrator says both numbers in one breath. The rest explains the gap. |
 | **The odd metaphor** | The mechanism is abstract | Open on the strange thing itself, map it to the story once, bring it back at the turn and the end. |
 | **The running total** | A cost stacks up | One action repeats and the total stays on screen. Break the pattern on the last repeat. |
 | **Put it in their terms** | A company or agency has written terms that sound normal until someone else uses them | A character applies the actual terms, quoted from the record, to an ordinary situation between friends or neighbors. Label it as a skit. |
+| **The odd cut** | There's no villain, or the surprise is a connection nobody expects | Two everyday scenes that build on each other, then a cut to something that seems unrelated, then the line that ties them together. The unrelated part still has to be about Nam's topic, and the connection lands within about 10 seconds. |
 
-The voice-and-visuals explainer remains the fallback when no format fits. Say so in the sheet.
+If no format fits, keep the viewer in one scene and build around that. A straight explainer is the last resort.
 
 ## The character on screen
 
@@ -116,16 +120,16 @@ Nam does not appear on camera, film their hands or record narration. Algenib nar
 - Start inside the action. Cut the greeting, the walk-in and the first line if the second one works alone.
 - One running bit. Beyond it, at most two C16 gags.
 - Three figures at most, spoken or on screen, plus whatever sits inside a record crop. Move the rest to the description.
-- End on the turn. Then the resource card or save prompt may run silently or under one short line. Never a recap.
+- End on the turn. Nothing is spoken after it. A resource card may follow silently when viewers need one. Never a recap.
 
 ## Length
 
-Aim for 45 to 60s. Go to 75s only when a scene is still escalating. Finish the main reveal by 30s. A second reveal has to earn anything after it.
+As long as it keeps escalating, usually 60 to 90 seconds. Don't cut jokes or scene to hit a number; cut facts. A short draft that reads like a summary is worse than a longer one people stay in. Every stretch past 60s still needs something new every 8 to 10 seconds.
 
 ## Learn from each post
 
-Before scripting, pull metrics from Buffer (`list_posts` with `includeMetrics`) for the last five episodes and compare average watch time, shares per reach and views by format and topic. After posting, wait at least 72 hours before judging an episode. Change one thing at a time (opening, format or length) so the result says something, and tell Nam when the sample is too small to call. Report results to Nam in chat; never write our metrics into this skill, which is public.
+Before pitching, pull metrics from Buffer (`list_posts` with `includeMetrics`) for the posted episodes and compare average watch time, shares per reach and views. Reread the scripts of the top two and bottom two, and use what separates them. Our own results beat a rule in this file when they disagree; tell Nam and propose the rule change. After posting, wait at least 72 hours before judging an episode. Change one thing at a time (opening, format or length) so the result says something, and tell Nam when the sample is too small to call. Report results to Nam in chat; never write our metrics into this skill, which is public.
 
 ## Keep it ours
 
-Borrow the structure, never another creator's script, jokes, props, character or graphics. Our difference is the record on screen: every one of these formats still lands on a sourced line, with the evidence shown as its actual page and real photos around it.
+Borrow the structure, never another creator's script, jokes, props, character or graphics. Our difference is that the facts hold up: the jokes run on something true, and the proof is there in the corner for anyone who pauses.

@@ -1,10 +1,10 @@
 # Style Guide: Nam Looks Into It
 
-Vertical consumer reporting built on Nam's design system. The viewer should finish knowing what the charge is, what the government did, and whose bill or options it changed. Use **nam-design-principle in light mode** for the canvas, cards, Inter, role colors and motion. The channel skin lives in `assets/remotion/tokens.ts`. Build visuals around the transaction and records for each episode.
+Entertaining vertical shorts built on Nam's design system. The viewer should have a good time and leave with one thing they'd repeat to a friend. Use **nam-design-principle in light mode** for the canvas, cards, Inter, role colors and motion. The channel skin lives in `assets/remotion/tokens.ts`. Build visuals around the moment the story happens in. Records back it up.
 
 ## Format
 
-- 1080x1920, 30fps, 45 to 60s. One `Composition`. Captions burned in (most vertical viewing is muted).
+- 1080x1920, 30fps, usually 60 to 90s. One `Composition`. Captions burned in (most vertical viewing is muted).
 - Safe zone per motion-studio: keep type, labels, tags and faces out of the top 10%, the bottom 20% and the right 12%. Backgrounds and imagery can bleed.
 - Caption band per motion-studio `references/voiceover.md`: bottom band 62–78% of the height. Reserve it before laying out any scene.
 - Source tags sit at the true bottom-left of the frame (see Source tags). Place labels and chart annotations use the middle 12–60% of the frame.
@@ -13,7 +13,7 @@ Vertical consumer reporting built on Nam's design system. The viewer should fini
 
 Viewers swipe past anything that looks like it's selling something. A clean white void, a floating product, big two-tone type and a blue button are the language of ads, so the channel is built from real places and real paper instead. This section wins over anything below it.
 
-- **Open on something real.** The first shot is a real photo, own footage, a map of the actual place, or the actual document, filling the frame. No studio void, illustration or generated image in the first 5 seconds.
+- **Open on something real.** The first shot is something from the viewer's own life: a real photo, own footage, the actual screen, bill or message, or a map of the actual place, filling the frame. A government page, court filing or report is never the opening shot. No studio void, illustration or generated image in the first 5 seconds.
 - **No sales furniture.** Never open on a product cutout, star rating, price card, shopping page or Buy button. If the story is about shopping, show the store, the shelf, the package or the complaint first. Later, use a screenshot of the actual page.
 - **Real pages.** Show a record as the page it is: its letterhead, stamps, page edge and typeface, large enough to believe, then cut close to the line. Never retype a record line onto a blank canvas.
 - **Mark it like a person would.** One hand-drawn pen circle or underline per record, clearly ours. Never add creases, stamps, stains or signatures the record doesn't have.
@@ -24,10 +24,10 @@ Viewers swipe past anything that looks like it's selling something. A clean whit
 
 ## Visual storytelling
 
-Boston V5 is a benchmark for how shots connect. Choose images and actions specific to the new episode.
+The Boston examples below show how shots connect, not how to tell a story. Choose images and actions specific to the new episode.
 
 - **Open on the hook happening.** The first frame performs the first sentence, with a real photo, footage, map or document (It must not look like an ad). Show the line a viewer would actually see on a listing, checkout, lease, or bill. Redact private details and label recreated screens. Keep the starting price and final required amount together when the comparison carries the answer.
-- **Let the record change what the viewer sees.** Match the operative line to the spoken finding and keep coverage and dates legible if they affect the result. Return to the opening artifact at the end and highlight the exact charge, clause, or check the viewer can now use.
+- **Records are receipts.** Show one when seeing it is the punchline or nobody would believe the line otherwise. One or two document shots per episode is plenty; a run of pages is a slideshow. Everywhere else, the corner source tag does the job. Return to the opening moment at the end.
 - **Show the stakes.** Pair an abstract cost with a familiar bill and calculate the gap. Label both periods and areas. A household anecdote and two public medians answer different questions. For a wait, an hourglass can count through one documented applicant’s experience. Attribute the case and keep any uncertainty about typical waits visible.
 - **Let one object carry the idea forward.** In Boston an educator helped a toddler stack blocks. One block became a grid of 406 funded spots. The same grid filled to the reported enrollment threshold. Empty cribs would have suggested vacancies. Check what the image implies even with all words hidden.
 - **Make the main number unmistakable.** Establish the denominator first. On “one,” light up a single child in a group of fifteen and let the eye find it. Keep the period and projection visible. A comparison of funding and a past waitlist cannot establish anyone’s odds.
@@ -83,8 +83,8 @@ A short C16 reaction clip follows its own timing. If a shot feels rushed, simpli
 Borrowed from Fireship-style explainers: speed, deadpan delivery and visual punchlines. Not the code editor or dark-theme look.
 - **No intro.** The first sentence is the hook. No "hey guys", no channel name.
 - **Deadpan asides.** State the fact straight, then let a dry half-sentence or a C16 gag land the irony ("The fix? A second committee.").
-- **Show what happened.** Use the original rule, order, or case record and show what it changed. Label scope and status when they affect who is protected.
-- **Every jab rests on a record.** Aim humor at documented company practices, agency decisions, or absurd results. Treat the people who paid the charge plainly and with dignity.
+- **Funny friend, not a reporter.** Annoyed on the viewer's behalf, plays out the scene, says what they're thinking (story template, Sound like a person).
+- **Every factual jab is true.** Aim humor at whoever is pulling the trick or at the absurd result. Treat the people it happened to with dignity.
 
 ## Layouts
 
@@ -170,7 +170,7 @@ In priority order. Log every file in `docs/assets.md` with source URL, owner, li
 3. **City, county and state images.** Not automatically free: copyright in state and local government works varies by state and by page, and many official sites carry contractor or stock photos. Use one only when the page states a license or public-domain dedication, or the city grants permission (city communications office). Record which. If unclear, list it for Nam to decide.
 4. **Open-licensed images.** Wikimedia Commons and similar with a public-domain or CC license. CC BY / BY-SA need the exact credit line on screen in the source tag. Official portraits of federal officials (for example U.S. Senate or House photographers) are federal works: download after Nam's OK, credit the photographer office in the tag, and use a real face instead of an initials or name card when a named official acts in the story.
 5. **Getty.** Through motion-studio's `references/stock.md` and the `getty-images` notes. Editorial images of real local places and events suit news and commentary; creative images suit generic b-roll. Nam decides and confirms each license.
-6. **Generated images (genmedia-assets).** Last resort, for abstract or generic illustration only (a generic commute, a concept). Never a real place, person, event, document or satellite view, never presented as evidence, always tagged "Illustration".
+6. **Generated images (OpenAI through Codex, genmedia-assets).** Last resort, for abstract or generic illustration only (a generic commute, a concept). Never a real place, person, event, document or satellite view, never presented as evidence, always tagged "Illustration".
 7. **Gag cutaways (C16).** Memes, reaction images and short movie or TV clips used as commentary punchlines, never as evidence. Keep each under 1.5s, mute or replace any music in the clip, and log its origin in `docs/assets.md`.
 
 Real photos, records and satellite imagery are never generatively expanded, filled or upscaled; reframe with a blurred backing, a crop or a split (`toolchain.md`, Studio tools).
@@ -255,17 +255,16 @@ Before the final render, check the storyboard stills at full size for what viewe
 ## Framing and imagery
 
 - Frame the finding at the level the record covers. Use a labeled map or place shot when jurisdiction changes what someone pays or who qualifies. A company-specific order should visually read as company-specific.
-- Make archival, original, and illustrative transaction images identifiable by their source tags. Use original records for the decisive story beats. Cut generic footage that leaves the viewer with no additional information.
+- Make archival, original, and illustrative transaction images identifiable by their source tags. Cut generic footage that leaves the viewer with no additional information.
 
 ## Do / Don't
 
 **Do**
-- Perform the hook on screen by about 1.5s and make the charge or decision recognizable by 5s.
+- Perform the hook on screen by about 1.5s and make the situation recognizable by 3s.
 - Name things with icons and numbers; let captions carry the words.
 - Put a small bottom-left source tag on every sourced shot.
-- Show the limit on screen, not just in narration.
+- Put a limit on screen when leaving it out would mislead.
 - Keep one hero visual and give it time.
-- Show what the government did about it, with its source tag.
 
 **Don't**
 - Don't open on a globe that introduces the city or on a title card. Open on a map or chart only when it is the hook.

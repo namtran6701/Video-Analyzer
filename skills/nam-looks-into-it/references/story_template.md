@@ -1,102 +1,145 @@
-# Story Template
+# Story
 
-One recognizable transaction, one verified finding, one format, 45 to 60 seconds. Use this to check the consumer-investigations script or an approved draft and time it to a conversational read.
+How a topic becomes a script people finish. Read at steps 1 and 2. Entertainment gets people to stay; the insight is why it was worth it. A script needs both. Facts with no fun is a report, and fun with no point is a sketch nobody shares.
 
-## Intake checks
+## Stay on the topic
 
-Run these before the production sheet. Report each failure to Nam with the exact line; never patch it yourself.
+The topic Nam gives is the video. It is not a search area to find some other story in.
 
-1. **Every number and named fact has a source row.** Match each figure, date, place name and agency in the script to an entry in the brief's sources list (publisher, record, period, link). A figure with no row is a gap.
-2. **Calculated figures show their inputs.** A rate, share or change in the script needs its input values and calculation in the sources list, so the chart or on-screen number can be rebuilt from them.
-3. **Open claims stay out of the hook and the takeaway.** Anything the brief labels open or unverified can appear only as an open question, never as the factual hook or the conclusion.
-4. **The visual spec is complete.** Name the opening artifact, the decisive record line or comparison, the cue word, and any scope, period or units the viewer needs.
-5. **Length fits the read.** Leave pauses for figures and jokes and time for the evidence to register. Propose trimming secondary detail when the approved runtime requires it.
-6. **The takeaway pays off the hook.** Reread the first line after the last.
-7. **The response and result are sourced.** Check the status, coverage, date, and what the records show happened to the price, refund, or eligibility. Verify the specific step or contract line offered at the end.
-8. **Every beat hands off to the next.** Read the draft line by line and name the link between each pair (see Story flow). Report a gap with a proposed bridge line.
+1. **Write down what people picture.** Before any research, list five to ten things that come to mind when a stranger hears the topic: the moment it happens to them, what it looks like, what they say out loud, what they do next. The hook and most of the script come from this list.
+2. **Find what they'd ask.** Pick the one question people actually wonder about it. "Why does this keep happening to me?" beats "What did the agency do about it?"
+3. **Research to answer that question**, and stop when it's answered. Look for how it works, the weirdest true detail, and real people's stories about it. Go to an official record to confirm a fact you want to use, not to find the story.
+4. **Swap test.** Say the topic, then read the hook and the core idea. A stranger should say "yeah, that." If they'd say "wait, how did we get here?", it drifted.
 
-## Beats
+Signs it drifted:
+- The story became one company, one court case, one fine or one agency, and Nam didn't name it.
+- The most interesting part is who failed to enforce something.
+- The topic covers two things and the script dropped one without telling Nam.
+- An old case is standing in for something happening to people now.
+- The angle won because its records were the easiest to verify. Good paperwork is not a reason to pick a story.
+- A beat is there because the research turned it up. A great fact about something else goes in a leftover list for another episode.
 
-The format chosen in `viral_formats.md` decides the order. These are the jobs a script still has to do, in their usual order for a voice-and-visuals explainer. In a scene, several jobs can sit inside one exchange. Give the government response the time it earns: one line when it isn't the surprise. Land the main reveal by 30s.
+Government, law and policy get a beat only when the viewer would ask "isn't that illegal?" or when the answer is the joke. One beat, a line or two. No episode needs one unless Nam's topic is about it.
 
-| Beat | Time | Job | Visual |
-|---|---|---|---|
-| Hook | 0–5s | Open on a recognizable charge or trap and the question the story can answer. | The picture that performs the hook at 0s, a real photo, footage, map or the actual listing, lease or receipt, with a short `Hook` line by 2s. Keep the relevant price or clause visible. |
-| Wallet hit | 5–15s | Show who pays, when the charge appears, and how much it changes the total. | Compare the advertised and required amounts or show a sourced example. Distinguish required and optional lines. |
-| Government response | 15–35s | Show what the regulator, legislature or court did, when it applies, and what it requires. | Crop the decisive line of the rule, order, or exhibit. Hold it through the spoken reveal and reading time. |
-| Who still pays | 35–50s | Show what changed, who received relief where documented, and who still faces the charge. | Return to the transaction or add one comparison that establishes who is covered. Label the relevant jurisdiction when it matters. |
-| Takeaway | 50–60s | Answer the opening question with the exact detail to check, a verified action, or a clearer understanding of the charge. | Bring back the opening object (C18), highlight the specific line, and use a C12 resource card if it helps. |
+## Make it relatable
 
-Use the timing as a starting point. Protect reading time for the main evidence and trim secondary examples or statistics first. Flag any needed change to the approved script before the voiceover.
+People share a video because it's about them. Build it on what **most** people live with, not the dramatic version that happens to a few.
 
-## Story flow
+- **Find the common version.** For any topic there is a rare, dramatic case (the victim, the worst bill, the lawsuit) and the boring thing that happens to nearly everyone every week. The video is about the second one. The first gets a line or two at most.
+- **Get it from real people.** Before pitching, read what they say about the topic in forums, comments and reviews. Collect the habits, workarounds and complaints that keep repeating. Use a survey to check that it's common, not to find it.
+- **Most-of-the-room test.** Read each line in the first half to an imaginary room of ten strangers. At least eight should think "I do that" or "that happened to me." Replace any line that only a few would claim.
+- **Never make the viewer the fool.** "You" does what a normal, slightly tired person does. If the story needs "you" to make a mistake most people wouldn't, they stop believing it's about them. Give the mistake to someone else or change the story.
+- **Small and specific.** The tiny habit everyone has and nobody mentions gets the biggest nod. Look for the thing people do, not the thing they think.
+- **The payoff is theirs too.** The one thing they learn should explain something they've already wondered about their own life.
 
-Facts in a row read as a list; Nam called that "disconnected". Make the script one argument:
+## Give it a point
 
-- **One thread question.** Pick the question the viewer would ask and make every beat answer or raise it. The hook ends on it, the middle complicates it, the takeaway answers it.
-- **Bridge lines.** End each beat on the words that set up the next, and open the next on them (a consequence that raises "who decided that?", a rhetorical "why not just...?" that leads into the data).
-- **Give a consumer account a job.** Attribute who paid or complained and tie their experience to the receipt, rule, or outcome the story can verify.
-- **Gags carry the thread.** Build one running bit that escalates and let the ending call it back and resolve it (C18). Unrelated gags reset the viewer's attention.
-- **Voice the objection.** Have a character or the narrator say what the viewer is thinking, then let the record answer.
-- **Choose who delivers the joke.** A straight factual line can set up a visual punchline. Keep facts independently sourced and legible.
-- Read the draft aloud for handoffs before generating the voiceover; fixing flow afterward costs another generation.
+Before writing, fill in this sentence: **"This video is about ___, and you'll leave knowing ___."** If either blank is vague, there is no story yet.
 
-## Writing
+- **Say the point early.** By about 5 seconds a stranger can tell what the video is about and what they'll get. A scene can come first, but the claim lands right behind it. The strongest claims tell people something they do or believe is wrong.
+- **An insight, not a fact.** It explains why something in their life works the way it does, or changes what they'd do next time. "They already know this" and "so what?" both mean keep digging.
+- **Something to use.** Where the topic allows, include one move that works: a setting, a question to ask, a line to look for, a thing to stop doing. Check it against a current primary source, say it specifically enough to do, and make it part of the story instead of a tip stuck on the end.
+- **Every scene earns its place.** A relatable bit sets up the insight, proves it or pays it off. If a scene could be removed and the point still stands untouched, cut it.
 
-Drawn from the full transcripts behind `viral_formats.md` and our own scripts. Apply these to the draft before **Narration rhythm**.
+## Pitch before digging
 
-- **Say the finding in one plain sentence first.** Write it at the top of the draft as you'd tell a friend. Cut any line that doesn't set it up, prove it or twist it.
-- **Join lines with "so" or "but".** Read the draft and name the link between each pair. If the only honest link is "and then" or "meanwhile", reorder or cut. Tell it in the order a person would ask, not the order the events happened. A past proposal or vote earns a line only when it changes the answer.
-- **Start from the wrong belief.** Say what most people assume, in their words, and let it sound reasonable. Then break it.
-- **Put the viewer through it.** Keep "you" doing something (paying, clicking, signing) through the middle of the script, not only in the hook. Turn agency sentences around: what does the rule do to the person standing there?
-- **Explain with one worked example.** Walk one person through the mechanism with small round numbers, labeled as an example, then show the real figure once. Averages and ranges come after the mechanism makes sense.
-- **Mechanism first, name second.** Describe the thing in plain words, then give its official name only if the viewer needs it to search or ask.
-- **One figure per sentence.** Compare it to something in the same breath, or cut it. Lists of cities, years and amounts go on screen or in the description.
-- **Let the joke be the logic.** The strongest jokes state the consequence of the fact with a straight face. If a line only reacts ("Fantastic", "Great"), cut it or replace it with the consequence.
-- **Make each answer worse.** Order the middle so every reply raises the stakes or removes an excuse. Put the mildest point first.
-- **Move the paperwork to the screen.** Publisher, date and dataset belong in the source tag. Keep attribution in the spoken line when the claim is an allegation, a forecast, one person's account, or a company's own number, and whenever dropping it would make the claim sound more certain than it is.
-- **End one step past the fact.** The last line shows what it means for the viewer, or turns the opening line around. Advice, if any, is one short action.
+Give Nam three angles on the topic, all clearly about it and different from each other. If the topic has two halves, the recommended angle covers both, and any that doesn't says so. Keep each to about five lines:
 
-**Edit pass**
+- **What it's about and what you leave knowing**, in the one sentence above
+- **First line** as it would be spoken
+- **The ride:** what the viewer goes through, and the running bit
+- **Who it happens to:** nearly everyone, many or some, and how you know
+- **Last line** or how it ends
+- **Sure or not:** whether the core fact is confirmed, likely or a guess
 
-1. Cut the first line. If the script still works, leave it out.
-2. Circle every figure. Keep three.
-3. Replace each abstract noun ("affordability", "requirement", "eligibility") with who does what.
-4. Read only the first words of each line. If several start with the same agency or a date, rewrite from the viewer's side.
-5. Read it aloud to someone who doesn't know the story. Where they'd ask "wait, why?", the next line must answer.
+Recommend one and stop. No source tables, limits or shotlists yet. A light check that each core fact holds is enough at this point.
 
-## Narration rhythm
+## Shape
 
-Use a long–short–long–short pattern where the story turns. Give the longer sentence enough room to explain the setup, evidence or consequence. Follow it with a sentence of **five words or fewer** that advances the story as a question, pivot, dry reaction or payoff. Return to a longer line that follows through. Start with the hook and the main reveal, then listen for stretches in the middle where every sentence takes the same breath. Let the story guide where the pattern repeats.
+The viewer keeps watching for the next thing, so there always has to be one.
 
-Example for a hypothetical rental-fee story:
+**Write the last line first.** Find the few seconds where something flips for the viewer: what they believed, who's in control, whose side they're on. That's the ending. Then open on its opposite, so the first scene and the last one mirror each other.
 
-> I checked the lease to see whether the advertised rent covered everything I'd pay in a month.
->
-> There's another line.
->
-> The lease lists a required trash fee that goes on the bill every month.
->
-> Even on vacation.
+| Part | Job |
+|---|---|
+| **Hook** | Drop the viewer into a moment they know, and make it go wrong. By the second or third line they should be annoyed, laughing or needing the answer. |
+| **Oh no, it's worse** | Escalate the same situation with real examples and jokes. Each one tops the last. |
+| **Here's the trick** | Explain how it works in plain words, as if you're the one pulling it or walking through it. This is the one thing they learn. Give part of the answer early and hold the best part. |
+| **The twist** | The detail that changes how they see it. Best fact in the video, placed late. |
+| **Out** | Bring back the opening moment, now that they know, and stop at the peak. The useful move comes before it. |
 
-Read the passage aloud and mark where to breathe, where to stress a word and where to let a figure or punchline land. Keep dates, figures, source attribution and qualifiers attached to the claims they support when splitting a sentence. A factual short line needs the same evidence as a longer one.
+- **Overlap the questions.** One main question stays open from the hook to the twist. Under it, raise the next small question before answering the last one, so there's never a moment with nothing left to find out. If the explanation arrives cold in the second half, plant its question earlier.
+- **Something new every 8 to 10 seconds:** a turn, a bigger example, a joke, a change of scene. Mark these in the draft. A stretch without one gets cut or rebuilt.
+- **Hand off every beat.** Join lines with "so", "but" or the question the viewer just had. If the only link is "and also", cut one.
+- **One running bit** that grows and pays off at the end. Unrelated gags reset attention.
 
-## Laying the script against the visuals
+## Fact budget
 
-- Map every spoken line to a production-sheet row. Several rows can share one evolving scene. Split a line only when a new image adds information.
-- Use the stressed word for the cut or reveal, such as the amount, charge label, or verb that describes the government's action.
-- Keep the hero visual through the setup, reveal and reading time. Follow **Pace** in the style guide and time the hold after the figure settles.
-- The limit gets its own on-screen moment (a C6 callout on the record's footnote or coverage note) so it's visible, not buried in narration.
-- Every line that states a fact sits on a shot carrying that fact's source tag (C11).
-- Narration verbs match the record. If a slide counts "calls", the script says calls, not "police received" or "complaints", unless the record says who received them.
-- Viewer complaints (Reddit, reviews) are color, not evidence: tag them unverified, and when the site blocks automated access, ask Nam for screenshots or links early instead of relying on search snippets.
+- One thing they learn. Up to three more facts that make it funnier, worse or easier to believe. Steps of the trick being acted out don't count against the three. Everything else is cut or goes in `description.txt`.
+- Three numbers at most, one per sentence, and each turned into something people feel.
+- More time in the situation than in the explanation. If over half the lines are delivering information, it's a report. If you can't point to the lines that deliver the insight, it's a sketch.
+- Facts are the setup. The next line is what that means for you, said with a straight face.
+
+## Sound like a person
+
+Write it the way a funny friend tells it at a bar, slightly annoyed on the viewer's behalf.
+
+- **"You" is the main character**, and you're doing something: opening, paying, clicking, waiting, arguing. Stay in the scene past the hook.
+- **Say what the viewer is thinking**, including the swearing when it sharpens the line.
+- **Play it out instead of describing it.** Voice the scammer, the landlord, the app or the form. Let them be cheerful and awful. These are obviously skits, never invented quotes from a real person or company.
+- **Exaggerate the situation, never the fact.** An absurd comparison is a joke. A wrong number is a lie.
+- **Joke comes from the consequence.** Say what the fact leads to. Cut lines that only react ("Wow", "Great").
+- **Plain words.** No official term until the thing is already understood, and only if the viewer needs it.
+
+Report voice, rewrite on sight:
+- An agency, study or report as the subject of the sentence. Say what happened to people; the source goes in the corner tag.
+- "Proposed", "issued", "according to", "at last report", "as of", dates, case names.
+- A timeline of what officials did in order.
+- Lines that sound wise and say little.
+
+Keep attribution in the spoken line only when dropping it would make the claim untrue: an allegation, one person's story, a company's own number, a forecast. One short phrase does it ("they say", "one guy on Reddit").
+
+Vary the breath. After a longer line, land something in five words or fewer. A short line has to turn or pay off, not fill.
+
+## Before Nam sees the script
+
+Read it aloud once, then answer honestly:
+
+1. **Point:** ask "what was that about, and what did I learn?" Both answers are one clear sentence, and the second is worth knowing. If not, stop and fix this before anything else.
+2. **Topic and relatable:** does every beat pass the swap test, and does the first half pass the most-of-the-room test?
+3. **Skip test:** at which line would you scroll away? Fix that line first.
+4. **Retell test:** what would someone repeat to a friend? If it's nothing or a statistic, find a better core.
+5. **Laugh count:** mark each line that's actually funny. Fewer than four means another pass.
+6. **Report test:** could a news anchor read this without changing a word? Then rewrite it.
+7. **First and last:** does the ending land harder because of the opening, and is it the opening's opposite?
+8. **Peak test:** find the biggest moment and delete every line after it. Put one back only if the ending is worse without it.
+
+Tell Nam the weakest spot in one line. Don't claim it will go viral.
+
+## Keep it true
+
+This runs in the background and stays out of the script.
+
+- Every factual line has a source you opened, logged for the description and the corner tag. If it can't be checked, cut it or say it as the open question it is.
+- Don't upgrade: an allegation is not a finding, a proposal is not in force, one company is not the industry, one person's story is not a trend.
+- No claims about motive the evidence doesn't show. Aim jokes at whoever is pulling the trick, never at the people it happens to.
+- If a joke changes what the fact means, change the joke.
+- Two documented things can be joined into one skit. Tell Nam it's a composite, and don't present it as one real case.
+- Hedge once, in the shortest words that keep the line true. Scope, dates and place can sit in the corner tag when the spoken line isn't misleading without them.
+- If the check kills the core idea, tell Nam and offer another angle on the same topic. Don't quietly swap in a different story.
+
+## Script against pictures
+
+- Each line needs something to look at that adds to it. Let the picture deliver some of the jokes while the voice stays straight.
+- Cut or reveal on the stressed word.
+- Real complaints and posts are color. Attribute them, and don't use them to claim something is common.
 
 ## Titles and thumbnail
 
-Give three title options in the brief. Lead with the charge, question, or surprise, close to the "Did you know ___?" line that passed the premise gate. Use one idea on the thumbnail, anchored in a recognizable object or price from the story. Include the jurisdiction when it changes the promise made by the title.
+Give three title options that say the moment or the surprise in plain words. One idea on the thumbnail: a recognizable object or face from the story and a few words.
 
 - Build it during step 6 as a `Thumb` still in `Root.tsx` and overlay it on frame 0 of `Main` (one frame), so platforms that default to the first frame use it as the cover.
-- Keep every key element inside the center 3:4 (y 240 to 1680 at 1080x1920), which profile grids crop to. Lay the thumbnail out in that box, not the full frame: keep 60px of margin inside it (nothing above y 300 or below y 1620), center the stack vertically so the tile isn't top-heavy with an empty lower half, and keep the bottom-left of the box clear for the grid's view count.
-- Nothing covers the detail the hook depends on. A cursor, hand or sticker points at it from beside it.
-- Check it at grid size before the final render, and again on the rendered file: `ffmpeg -y -i out/final.mp4 -frames:v 1 -vf "crop=1080:1440:0:240,scale=360:-1" out/review/grid-tile.png`. Read the tile and fix the layout if any text is clipped, the subject reads small, or the key detail is hidden. Send the tile to Nam with `out/thumb.png`.
+- Keep every key element inside the center 3:4 (y 240 to 1680 at 1080x1920), which profile grids crop to. Keep 60px of margin inside it (nothing above y 300 or below y 1620), center the stack vertically, and keep the bottom-left of the box clear for the grid's view count.
+- Nothing covers the detail the hook depends on.
+- Check it at grid size before the final render, and again on the rendered file: `ffmpeg -y -i out/final.mp4 -frames:v 1 -vf "crop=1080:1440:0:240,scale=360:-1" out/review/grid-tile.png`. Fix clipped text or a small subject, then send the tile to Nam with `out/thumb.png`.
 - A CC BY photo's credit goes on the image itself (small, faint, bottom-left) so the post caption can stay short.
