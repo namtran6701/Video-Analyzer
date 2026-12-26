@@ -1,11 +1,11 @@
 ---
 name: genmedia-assets
-description: Generates images, voiceovers, music, transcripts and audio mixes through the local Google Genmedia MCP servers (genmedia-nanobanana, genmedia-gemini, genmedia-lyria, genmedia-avtool) without wasted calls, duplicate outputs or cloud uploads. Use when creating assets for a Remotion video or website, or when the user asks to generate an image, voiceover, narration, music bed, captions, or to mix audio.
+description: Generates images with OpenAI's model through Codex, and voiceovers, music, transcripts and audio mixes through the local Google Genmedia MCP servers (genmedia-gemini, genmedia-lyria, genmedia-avtool), without wasted calls, duplicate outputs or cloud uploads. Use when creating assets for a Remotion video or website, or when the user asks to generate an image, voiceover, narration, music bed, captions, or to mix audio.
 ---
 
 # Genmedia Assets
 
-Four local MCP servers backed by Vertex AI (project `sf-internal-495418`). Every call is billed. Outputs are **local only**: no bucket is configured.
+Local MCP servers backed by Vertex AI (project `sf-internal-495418`) for voice, music, transcripts and mixing. Images go through Codex instead. Every call is billed. Outputs are **local only**: no bucket is configured.
 
 ## Hard rules
 
@@ -17,20 +17,21 @@ Four local MCP servers backed by Vertex AI (project `sf-internal-495418`). Every
 6. **One request, one asset.** Don't fan out parallel variants or retry a successful call. Before generating anything (images, voiceover, music), tell the user what and how many, and wait for the OK. Regenerations count too.
 7. Video generation (`omni_video_generation`) is denied by settings. Don't attempt it.
 
-## Images: `nanobanana_image_generation`
+## Images: Codex (OpenAI)
 
-**Check Getty and Adobe Stock first** (see the Stock sourcing section in `motion-studio`, and the `getty-images` skill) when the image is a generic photo (objects, places, people, textures): Getty comps and free Adobe Stock only (never paid Adobe), and the user picks. Generate here when neither has a fit, or the image must be specific (the product, a brand scene, an edit of a reference).
+**Never use Google's image tools** (`nanobanana_image_generation`, `gemini_image_generation`). The user turned them off and settings deny them.
 
-**Always use the newest top model**, drafts included: `gemini-nano-banana-3` (GA, the server's default and flagship as of Dec 2026; up to 8K, transparent backgrounds, mask edits). It runs in the `global` location only; the nanobanana server defaults to `global` when `LOCATION` is unset, so leave it unset. Fall back to `gemini-nano-banana-2.1` only if a 3 call fails. Never use the lite or older flash tiers. Model lineups change fast: check the current docs before trusting this list.
+**Check Getty and Adobe Stock first** (see the Stock sourcing section in `motion-studio`, and the `getty-images` skill) when the image is a generic photo (objects, places, people, textures): Getty comps and free Adobe Stock only (never paid Adobe), and the user picks. Generate when neither has a fit, or the image must be specific (the product, a brand scene, an edit of a reference).
 
-**Duplicate risk:** thinking image models can return **2 images for one request**, doubling cost (`gemini-nano-banana-2.1` did it on 4 of 4 calls on 2026-10-24; `gemini-nano-banana-3` returned 1 of 1 on 2026-12-08). Mention the possible 2 when you tell the user the cost. To limit it:
-- End every prompt with: `Generate exactly one image. Do not produce variations.`
-- After the call, count the returned paths. If there are more than 1, keep `_1`, tell the user, and don't regenerate.
+```bash
+~/.claude/skills/genmedia-assets/scripts/codex_image.sh "<prompt>" public/images/<name>.png [reference images...]
+```
 
-- Always set `aspect_ratio` (`16:9` video, `9:16` vertical, `1:1` social). Default is `1:1`.
-- Leave `image_size` unset (1K) unless the user needs 2K/4K.
-- To edit or keep a product consistent, pass reference files in `images` (relative paths, up to 14).
-- Use `genmedia-nanobanana`, not `gemini_image_generation` on the gemini server. They do the same job, and a single tool avoids confusion.
+- Runs on the user's ChatGPT sign-in, so it draws on their Codex limits and then their credits. One image takes about 35 seconds. Inside Codex itself, use the built-in image tool directly.
+- State the shape in the prompt ("Vertical 9:16 portrait"); there is no size setting. A 9:16 request came back at about 940 x 1670, so check the size before a full-screen use.
+- Pass reference images to keep a subject consistent across shots.
+- For photos, ask for a candid phone photo in a normal place with natural light, and say "not a studio product shot".
+- If Codex is signed out or hits a limit, stop and tell the user. Don't switch to another provider.
 
 ## Voice: `gemini_audio_tts`
 
